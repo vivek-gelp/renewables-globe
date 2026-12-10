@@ -8,7 +8,7 @@ Combined from the dossiers `ideas/renewables-globe/v1.md`, `ideas/grid-availabil
 3. **Watch a substation**, get an email when a new declaration changes it.
 
 ## Out (by name)
-Site selection (version 1.1, Rajasthan first unless Vivek picks Gujarat), forecasting (separate product repo), plant twin and plant operations (`plant-ledger` repo), state STU margins, deep layers outside India, user portfolios, payments, mobile app, Cesium photoreal tiles.
+Site selection (version 1.1, states in this order: Tamil Nadu, Andhra Pradesh, Gujarat, Rajasthan), forecasting (separate product repo), plant twin and plant operations (`plant-ledger` repo), state STU margins, deep layers outside India, user portfolios, payments, mobile app, Cesium photoreal tiles.
 
 ## Success measure (counted on 8 Jan 2027, 4 weeks after the first public preview)
 - 1,000+ visits to the globe and 20+ clicks from the globe into India readiness cards (web analytics).
@@ -33,5 +33,5 @@ Site selection (version 1.1, Rajasthan first unless Vivek picks Gujarat), foreca
 | 1.1 | Site selection, one state | separate spec update | 5+ |
 
 ## Open (needs Vivek)
-- Five named users for readiness (gate 2), Rajasthan or Gujarat for 1.1.
+- Five named users for readiness (gate 2).
 - Gate 4: GEM licence on GEM's own page; CTUIL terms of use. Gate 6: DST sensitive-attribute list for substations.
