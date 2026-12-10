@@ -5,7 +5,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$ROOT"
-python3 -m pip install --quiet --target .pydeps numpy pandas
+python3 -m pip install --quiet --target .pydeps numpy pandas pdfplumber
 export PYTHONPATH="$ROOT/.pydeps:$ROOT"
 python3 -m services.jobs.build_globe --out apps/web/public/data
+# India readiness from the archived CTUIL Annex-C PDFs (a scheduled CTUIL job replaces this in milestone 4)
+python3 -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples --out apps/web/public/data
 cd apps/web && npx vite build

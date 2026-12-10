@@ -27,6 +27,7 @@ jobs:
       - name: Build served data (pinned GPPD) and the Python reference for the JS parity test
         run: |
           python -m services.jobs.build_globe
+          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples
           python scripts/make_clearsky_fixture.py apps/web/tests/fixtures/clearsky.json
           git diff --exit-code apps/web/tests/fixtures/clearsky.json
       - working-directory: apps/web
