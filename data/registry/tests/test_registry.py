@@ -132,7 +132,8 @@ def test_broken_links_do_not_crash():
 
 def test_ckan_github_zenodo_candidates():
     ck = R.ckan_candidates(json.loads((SAMPLES / "ckan_search.json").read_text()), "https://energydata.info/api/3/action/package_search",
-                           "KEN", set(), set())
+                           "", set(), set())
+    assert ck[0]["countries"] == "KEN"  # from the 'Kenya - ...' title
     assert [c["url"] for c in ck] == ["https://energydata.info/dataset/electricity-transmission-network-kenya",
                                       "https://example-utility.co.ke/data/solar"]
     zn = R.zenodo_candidates(json.loads((SAMPLES / "zenodo_search.json").read_text()), set())
@@ -149,8 +150,11 @@ def test_merge_keeps_best_per_site_and_skips_known():
     assert [o["url"] for o in out] == ["https://x.example/b"]
 
 
-def test_fingerprint_ignores_digits():
+def test_fingerprint_ignores_digits_scripts_and_tokens():
     assert R.fingerprint(b"Updated 10 Dec 2026") == R.fingerprint(b"Updated 17 Dec 2026")
+    a = b'<html><script>var n="a1"</script><input value="Zx9QpL2mN8rT4vW6yB1cD3eF5gH7"><p>Plant list</p></html>'
+    b = b'<html><script>var n="b2"</script><input value="Qa8WsE2rT5yU7iO9pA1sD3fG4hJ6"><p>Plant list</p></html>'
+    assert R.fingerprint(a) == R.fingerprint(b)
     assert R.fingerprint(b"a") != R.fingerprint(b"b")
 
 

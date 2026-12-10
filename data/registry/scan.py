@@ -126,7 +126,10 @@ def ckan_candidates(payload: dict, portal: str, country: str, known_sites: set[s
         s, why = score(f"{title} {pkg.get('notes') or ''}")
         if s < 3:
             continue
-        out.append({"url": url, "title": title[:120], "countries": country or guess_country(url), "found_via": "ckan",
+        cc = country
+        if not cc and " - " in title:  # energydata.info titles start with the country: 'Tanzania - ...'
+            cc = ";".join(to_iso3(title.split(" - ", 1)[0], load_country_names()))
+        out.append({"url": url, "title": title[:120], "countries": cc or guess_country(url), "found_via": "ckan",
                     "found_on": base, "score": s, "reason": why})
     return out
 
@@ -165,8 +168,12 @@ def zenodo_candidates(payload: dict, known_urls: set[str]) -> list[dict]:
 
 
 def fingerprint(body: bytes) -> str:
-    """Hash of a page with digits removed, so dates and counters alone do not count as a change."""
-    return hashlib.sha256(re.sub(rb"\d+", b"", body)).hexdigest()[:16]
+    """Hash of a page's visible text, without scripts, tags, digits or long tokens, so session ids, nonces,
+    dates and counters alone do not count as a change."""
+    t = re.sub(rb"(?is)<(script|style|noscript)\b.*?</\1>", b" ", body)
+    t = re.sub(rb"(?s)<[^>]*>", b" ", t)
+    t = re.sub(rb"[A-Za-z0-9_+/=-]{24,}|\d+", b"", t)
+    return hashlib.sha256(b" ".join(t.split())).hexdigest()[:16]
 
 
 def merge_candidates(lists: list[list[dict]], known_sites: set[str]) -> list[dict]:
