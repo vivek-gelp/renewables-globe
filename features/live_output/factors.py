@@ -28,6 +28,7 @@ WS_SCALE = 10.0
 NONE = 255
 MIN_CLEARSKY_W = 20.0
 SUBSTEPS = 6  # clear-sky samples per interval for its mean
+MAX_RUN_AGE_H = 30  # older runs count as stale: no weather estimate, the app falls back to clear-sky
 
 
 def served_rows(plants: pd.DataFrame) -> pd.DataFrame:
@@ -87,7 +88,7 @@ def estimate_from_factors(plants: pd.DataFrame, valid_at: dt.datetime, run_at: d
     h = (valid_at - run_at).total_seconds() / 3600.0
     steps = np.asarray(steps_h, float)
     est = np.full(len(rows), np.nan)
-    if not (steps[0] <= h <= steps[-1]):
+    if not (steps[0] <= h <= steps[-1]) or h > MAX_RUN_AGE_H:
         return pd.DataFrame({"plant_id": rows["plant_id"].to_numpy(), "est_mw": est})
 
     zen = solar.solar_zenith(lat, lon, valid_at.timestamp() - 1800)

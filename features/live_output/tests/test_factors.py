@@ -72,3 +72,30 @@ def test_outside_forecast_window_gives_no_estimate():
     f = weather_factors(PLANTS, run_with(0.0, 8.0))
     got = estimate_from_factors(PLANTS, RUN + dt.timedelta(hours=30), RUN, STEPS, f)
     assert got["est_mw"].isna().all()
+
+
+def test_stale_run_gives_no_estimate():
+    steps = np.arange(0, 49, 3)
+    n = len(steps)
+    shape = (len(LATS), len(LONS))
+    run = IfsRun(RUN, steps, LATS, LONS, np.zeros((n - 1, *shape), np.float32), np.zeros((n, *shape), np.float32),
+                 np.full((n, *shape), 8.0, np.float32))
+    f = weather_factors(PLANTS, run)
+    assert estimate_from_factors(PLANTS, RUN + dt.timedelta(hours=29), RUN, steps, f)["est_mw"].notna().any()
+    assert estimate_from_factors(PLANTS, RUN + dt.timedelta(hours=31), RUN, steps, f)["est_mw"].isna().all()
+
+
+def test_real_rajasthan_run_gives_plausible_clearness_and_wind():
+    """10 Dec 2026 06 UTC IFS run, Rajasthan cut (layers/weather/samples). A clear winter day."""
+    from pathlib import Path
+
+    from layers.weather import load_npz
+
+    r = load_npz(Path(__file__).parents[3] / "layers" / "weather" / "samples" / "ifs_rajasthan_2026121006.npz")
+    p = pd.DataFrame({"plant_id": ["bhadla", "jaisalmer"], "technology": ["solar", "wind"],
+                      "capacity_ac_mw": [2245.0, 300.0], "lat": [27.54, 26.9], "lon": [71.91, 70.9]})
+    f = weather_factors(p, r)
+    midday = list(r.steps_h).index(3)          # interval 06-09 UTC = 11:30-14:30 IST
+    assert 0.6 < f[0, midday] / 200 < 1.1
+    assert f[0, list(r.steps_h).index(15)] == NONE   # night
+    assert (f[1] != NONE).all() and f[1].max() < 120  # 100 m wind under 12 m/s all day

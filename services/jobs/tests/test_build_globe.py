@@ -36,3 +36,26 @@ def test_build_readiness_on_real_samples(tmp_path):
     assert [d["as_of"] for d in doc["declarations"]] == ["2026-08-13", "2026-10-01", "2026-11-16"]
     c = next(s for s in doc["substations"] if s["name"] == "Bhadla PS")
     assert c["solar"]["status"] == "red" and c["nonsolar"]["margin_mw"] == 2830
+
+
+WX = Path(__file__).parents[3] / "layers/weather/samples/ifs_rajasthan_2026121006.npz"
+
+
+def test_build_with_weather_sample(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_globe, "MIN_PLANTS", 1)
+    meta = build_globe.build(str(SAMPLE), str(tmp_path), weather=str(WX))
+    w = meta["weather"]
+    gj = json.loads((tmp_path / "plants.geojson").read_text())
+    rows = [f for f in gj["features"] if f["properties"]["technology"] in ("solar", "wind")
+            and (f["properties"]["capacity_ac_mw"] or 0) > 0]
+    assert w["rows"] == len(rows)
+    assert (tmp_path / "weather.bin").stat().st_size == w["rows"] * len(w["steps_h"])
+    assert meta["estimate"]["method"] == "ecmwf-ifs-v1" and any(s["source_id"] == "ecmwf-ifs" for s in meta["sources"])
+
+
+def test_weather_failure_still_builds_clearsky(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_globe, "MIN_PLANTS", 1)
+    meta = build_globe.build(str(SAMPLE), str(tmp_path), weather=str(tmp_path / "missing.npz"))
+    assert "weather" not in meta and "weather_error" in meta
+    assert meta["estimate"]["method"] == "clearsky-v1"
+    assert (tmp_path / "plants.geojson").exists() and not (tmp_path / "weather.bin").exists()

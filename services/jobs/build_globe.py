@@ -1,12 +1,16 @@
 """Job: build the static data the globe serves. Safe to re-run; prints what it read.
 
     python -m services.jobs.build_globe [--gppd data/raw/gppd/gppd.csv] [--out apps/web/public/data]
+                                        [--weather auto|off|<ifs.grib2|run.npz>]
 
-Steps: data/sources/gppd (pinned, hash-checked) -> layers/plants (validate) -> served GeoJSON + meta.json.
-No output estimate is frozen into the files: the browser computes the clear-sky estimate for the
-current hour (apps/web/src/clearsky.js, checked against features/live_output by a parity test).
-Milestone 2 adds hourly weather-based estimates written by a scheduled job.
-Fails, and publishes nothing, if validation fails.
+Steps: data/sources/gppd (pinned, hash-checked) -> layers/plants (validate) -> served GeoJSON + meta.json,
+then (unless --weather off) the latest ECMWF IFS run -> layers/weather -> features/live_output
+weather factors -> weather.bin + meta.weather.
+No MW value is frozen into the files: the browser computes the current hour from clear-sky
+(apps/web/src/clearsky.js) times the weather factors (apps/web/src/weather.js), both checked against
+features/live_output by parity tests. If the weather step fails the site still builds, with
+clear-sky only and meta.weather_error saying why.
+Fails, and publishes nothing, if plant validation fails.
 """
 from __future__ import annotations
 
@@ -15,8 +19,13 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from data.sources import gppd
+import numpy as np
+
+from data.sources import ecmwf_open, gppd
+from features.live_output import ENABLED as LIVE_ENABLED
+from features.live_output import KT_SCALE, WS_SCALE, served_rows, weather_factors
 from layers.plants import to_geojson, validate
+from layers.weather import load_ifs, load_npz
 
 MIN_PLANTS = 10_000  # validation floor for a world build; a broken download fails here
 # Countries whose law restricts publishing plant and grid locations. Plants there are dropped from
@@ -24,7 +33,29 @@ MIN_PLANTS = 10_000  # validation floor for a world build; a broken download fai
 HIDDEN_COUNTRIES = {"RUS"}
 
 
-def build(gppd_path: str, out: str) -> dict:
+WEATHER_FILE = "weather.bin"
+
+
+def load_weather(spec: str, raw_dir: str = "data/raw/ecmwf"):
+    """IfsRun from 'auto' (fetch the latest run), a .npz sample or a GRIB file."""
+    if spec == "auto":
+        return load_ifs(ecmwf_open.fetch_latest(raw_dir))
+    return load_npz(spec) if spec.endswith(".npz") else load_ifs(spec)
+
+
+def write_weather(slim, run, out_dir: Path) -> dict:
+    f = weather_factors(slim, run)
+    if f.shape[0] != len(served_rows(slim)):
+        raise RuntimeError("weather rows do not match served solar and wind plants")
+    (out_dir / WEATHER_FILE).write_bytes(np.ascontiguousarray(f, dtype=np.uint8).tobytes())
+    return {
+        "file": WEATHER_FILE, "method": f"{run.model}-v1", "model": run.model,
+        "run": run.run.isoformat(), "steps_h": [int(h) for h in run.steps_h], "rows": int(f.shape[0]),
+        "kt_scale": KT_SCALE, "ws_scale": WS_SCALE, "none": 255,
+    }
+
+
+def build(gppd_path: str, out: str, weather: str = "off") -> dict:
     plants = validate(gppd.load(gppd_path))
     if len(plants) < MIN_PLANTS:
         raise RuntimeError(f"only {len(plants)} plants, expected >= {MIN_PLANTS}; not publishing")
@@ -46,6 +77,16 @@ def build(gppd_path: str, out: str) -> dict:
         "sources": [gppd.SOURCE],
         "estimate": {"method": "clearsky-v1", "computed": "in the browser for the current hour"},
     }
+    if weather != "off" and LIVE_ENABLED:
+        try:
+            run = load_weather(weather)
+            meta["weather"] = write_weather(slim, run, out_dir)
+            meta["sources"].append(ecmwf_open.SOURCE)
+            meta["estimate"] = {"method": meta["weather"]["method"],
+                                "computed": "in the browser: clear-sky for the current hour times the forecast factors"}
+        except Exception as e:  # noqa: BLE001 - the site still builds with clear-sky; the error is shown in meta
+            meta["weather_error"] = f"{type(e).__name__}: {e}"[:300]
+            (out_dir / WEATHER_FILE).unlink(missing_ok=True)
     (out_dir / "plants.geojson").write_text(json.dumps(gj, separators=(",", ":"), default=str))
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, default=str))
     return meta
@@ -55,10 +96,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gppd", default="data/raw/gppd/gppd.csv", help="fetched (pinned + hash-checked) if missing")
     ap.add_argument("--out", default="apps/web/public/data")
+    ap.add_argument("--weather", default="off", help="auto (fetch latest ECMWF run), off, or a .grib2/.npz path")
     a = ap.parse_args()
     gppd.fetch(a.gppd)
-    meta = build(a.gppd, a.out)
-    print(json.dumps({k: meta[k] for k in ("plants", "by_technology", "hidden_countries")}, indent=2))
+    meta = build(a.gppd, a.out, a.weather)
+    keys = ("plants", "by_technology", "hidden_countries", "estimate", "weather_error")
+    print(json.dumps({k: meta[k] for k in keys if k in meta}, indent=2, default=str))
+    if "weather" in meta:
+        print(f"weather: run {meta['weather']['run']}, {meta['weather']['rows']} rows x {len(meta['weather']['steps_h'])} steps")
 
 
 if __name__ == "__main__":

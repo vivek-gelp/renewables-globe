@@ -6,8 +6,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$ROOT"
 python3 -m pip install --quiet --target .pydeps numpy pandas pdfplumber
+# weather step (ECMWF IFS open data); if anything here fails the site still builds with clear-sky only
+python3 -m pip install --quiet --target .pydeps ecmwf-opendata xarray cfgrib eccodes || echo "weather deps failed; clear-sky only"
 export PYTHONPATH="$ROOT/.pydeps:$ROOT"
-python3 -m services.jobs.build_globe --out apps/web/public/data
+WEATHER="${GLOBE_WEATHER:-auto}"  # set GLOBE_WEATHER=off in Vercel to skip
+python3 -m services.jobs.build_globe --out apps/web/public/data --weather "$WEATHER"
 # India readiness from the archived CTUIL Annex-C PDFs (a scheduled CTUIL job replaces this in milestone 4)
 python3 -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples --out apps/web/public/data
 cd apps/web && npx vite build
