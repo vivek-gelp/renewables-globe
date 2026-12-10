@@ -1,0 +1,29 @@
+# Data spikes that need network access Claude's cloud sessions do not have.
+# Run by hand (Actions -> spikes -> Run workflow) or by pushing a spike/* branch.
+# Results are committed to a spike-results/* branch, because artifacts cannot be read from those sessions.
+name: spikes
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+  push:
+    branches: ['spike/**']
+jobs:
+  ctuil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: python -m services.jobs.ctuil_spike --raw data/raw/ctuil --report spike_ctuil
+      - name: Commit results to a spike-results branch
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}-ctuil"
+          git checkout -b "$B"
+          git add -f spike_ctuil data/raw/ctuil
+          git commit -m "CTUIL spike results from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"

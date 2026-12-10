@@ -2,6 +2,7 @@ import * as maplibregl from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import countries from './data/countries_ne_ind.json';
 import { currentHour, estimateClearsky } from './clearsky.js';
+import { renderReadiness } from './readiness.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -161,5 +162,13 @@ function renderPanel(meta, plants, validAt, totals) {
   }
   window.__globePanelReady = true;
 }
+
+// India readiness (optional file: present once the CTUIL job has run)
+fetch(`${DATA}/readiness.json`).then((r) => (r.ok ? r.json() : null)).then((doc) => {
+  if (!doc) return;
+  const el = document.getElementById('readiness');
+  el.hidden = false;
+  renderReadiness(el, doc);
+}).catch(() => {});
 
 map.on('load', load);
