@@ -29,3 +29,16 @@ a { color: #7fb4ff; }
 .popup .row span:first-child { color: var(--muted); }
 .popup .est { font-size: 12px; color: #ffd166; margin-top: 6px; }
 @media (max-width: 640px) { #panel { width: auto; right: 16px; top: auto; bottom: 16px; max-height: 45%; } }
+
+#readiness { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 4px; }
+.decls li span { display: block; color: var(--muted); font-size: 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 6px; }
+.seg button { flex: 1; background: rgba(255,255,255,0.05); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px; cursor: pointer; font: inherit; font-size: 12px; }
+.seg button.on { background: #1d2a44; border-color: #3a5180; }
+#ss-q { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 6px; color: var(--fg); padding: 6px 8px; font: inherit; }
+.cards { list-style: none; padding: 0; margin: 6px 0; }
+.cards .card { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.cards .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.chip { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-right: 4px; }
+.chip.green { background: #1f4d36; color: #8ff0b6; } .chip.amber { background: #4d3d14; color: #ffd166; }
+.chip.red { background: #4d1f24; color: #ff8f9a; } .chip.grey { background: #2a2f3a; color: #aab; }
