@@ -9,3 +9,4 @@ apps/web/dist/
 apps/web/public/data/
 .env*
 !.env.example
+.pydeps/

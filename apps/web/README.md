@@ -10,7 +10,7 @@ The globe web app: MapLibre globe with plants coloured by technology and lit by 
 
 ## Outputs
 
-Static site for Vercel.
+Static site for Vercel (`vercel.json`, build script `scripts/vercel-build.sh` regenerates the data on each deploy).
 
 ## How to run and test
 
