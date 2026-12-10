@@ -1,0 +1,95 @@
+{
+  "hosts": {
+    "https://ctuil.in/": "HTTP 200",
+    "https://grid-india.in/": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+    "https://report.grid-india.in/": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "https://cea.gov.in/": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "https://cercind.gov.in/": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+    "https://data.gov.in/": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "https://merit-india.in/": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "https://vidyutpravah.in/": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+  },
+  "run": "2026-12-10T06:00:00+00:00",
+  "steps_h": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48
+  ],
+  "grid": {
+    "lats": [
+      -90.0,
+      90.0,
+      721
+    ],
+    "lons": [
+      -180.0,
+      179.75,
+      1440
+    ]
+  },
+  "ranges": {
+    "ghi_max": 1228.800048828125,
+    "ghi_min": 0.0,
+    "t2m_c": [
+      -56.646026611328125,
+      45.952728271484375
+    ],
+    "ws100_max": 67.40330505371094
+  },
+  "factors": {
+    "rows": 16009,
+    "steps": 17,
+    "none_share": 0.411,
+    "bytes": 272153
+  },
+  "germany": [
+    {
+      "valid_at": "2026-12-10T09:00:00+00:00",
+      "solar": {
+        "our_cf": 0.043,
+        "plants_mw": 6771,
+        "actual_mw": 1617,
+        "installed_gw": 0,
+        "actual_cf": null
+      },
+      "wind": {
+        "our_cf": 0.353,
+        "plants_mw": 5059,
+        "actual_mw": 30794,
+        "installed_gw": 84.389,
+        "actual_cf": 0.365
+      }
+    },
+    {
+      "valid_at": "2026-12-10T12:00:00+00:00",
+      "solar": {
+        "our_cf": 0.061,
+        "plants_mw": 6771,
+        "actual_mw": 3038,
+        "installed_gw": 0,
+        "actual_cf": null
+      },
+      "wind": {
+        "our_cf": 0.435,
+        "plants_mw": 5059,
+        "actual_mw": 35636,
+        "installed_gw": 84.389,
+        "actual_cf": 0.422
+      }
+    }
+  ]
+}
