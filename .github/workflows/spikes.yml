@@ -1,0 +1,35 @@
+# Gate-5 spikes that need network access this repo's cloud sessions do not have.
+# Run by hand (Actions tab -> spikes -> Run workflow). Results come back as artifacts.
+name: spikes
+on:
+  workflow_dispatch:
+jobs:
+  ctuil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Archive CTUIL margin PDFs and parse them
+        run: python -m services.jobs.ctuil_spike --raw data/raw/ctuil --report spike_ctuil
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ctuil-spike, path: "spike_ctuil\ndata/raw/ctuil" }
+  live-output:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y libeccodes-dev
+      - run: pip install -e ".[weather]"
+      - name: Fetch ECMWF, estimate every plant, country totals
+        run: |
+          mkdir -p data/raw/gppd
+          curl -sSfL -o data/raw/gppd/gppd.csv https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv
+          python -c "from data.sources.ecmwf_open.adapter import fetch_latest; print(fetch_latest('data/raw/ecmwf'))" > grib_path.txt
+          python -m services.jobs.build_globe --gppd data/raw/gppd/gppd.csv --ifs "$(tail -1 grib_path.txt)" --out spike_live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: live-output-spike, path: spike_live/meta.json }

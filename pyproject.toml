@@ -1,0 +1,23 @@
+[project]
+name = "renewables-globe"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pdfplumber>=0.11", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+weather = ["ecmwf-opendata>=0.3", "xarray>=2024.1", "cfgrib>=0.9"]
+
+[tool.setuptools.packages.find]
+include = ["data*", "layers*", "features*", "services*", "shared*"]
+
+[tool.pytest.ini_options]
+testpaths = ["data", "layers", "features", "services", "shared"]
+
+[tool.ruff]
+line-length = 130
+exclude = ["apps/web/node_modules", "ideas"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

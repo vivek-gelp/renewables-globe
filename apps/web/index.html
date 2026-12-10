@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live renewables globe</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="map"></div>
+  <aside id="panel">
+    <h1>Live renewables globe</h1>
+    <p class="sub" id="when">Loading…</p>
+    <div id="stats"></div>
+    <div class="legend" id="legend"></div>
+    <label class="toggle"><input type="checkbox" id="only-live" /> Only solar and wind</label>
+    <h2>Estimated output now, top countries</h2>
+    <ol id="top"></ol>
+    <p class="note" id="method"></p>
+    <details>
+      <summary>Sources and licences</summary>
+      <ul id="sources"></ul>
+    </details>
+    <p class="note">Wrong plant or number? <a id="report" href="#">Report it</a>.</p>
+  </aside>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
