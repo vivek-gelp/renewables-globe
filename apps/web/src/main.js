@@ -34,12 +34,14 @@ const CAP_SQRT = ['sqrt', ['coalesce', ['get', 'capacity_ac_mw'], 1]];
 const LIVE_SCALE = ['case', ['in', ['get', 'technology'], ['literal', ['solar', 'wind']]], 1, 0.45];
 const techMatch = ['match', ['get', 'technology'], ...Object.entries(TECH_COLORS).flat(), '#adb5bd'];
 
+// data loads in parallel with the map, so the panel works even where WebGL is slow
+const dataReady = Promise.all([
+  fetch(`${DATA}/meta.json`).then((r) => r.json()),
+  fetch(`${DATA}/plants.geojson`).then((r) => r.json()),
+]).then(([meta, plants]) => { renderPanel(meta, plants); return [meta, plants]; });
+
 async function load() {
-  const [meta, plants] = await Promise.all([
-    fetch(`${DATA}/meta.json`).then((r) => r.json()),
-    fetch(`${DATA}/plants.geojson`).then((r) => r.json()),
-  ]);
-  renderPanel(meta, plants);
+  const [meta, plants] = await dataReady;
 
   map.addSource('plants', {
     type: 'geojson',
@@ -94,6 +96,8 @@ async function load() {
   });
   map.on('mouseenter', 'plants', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'plants', () => { map.getCanvas().style.cursor = ''; });
+
+  map.once('idle', () => { window.__globeReady = true; });
 
   document.getElementById('only-live').addEventListener('change', (ev) => {
     const f = ev.target.checked ? ['in', ['get', 'technology'], ['literal', ['solar', 'wind']]] : null;
