@@ -124,6 +124,12 @@ def test_outbound_links_become_candidates():
     assert ro["countries"] == "ROU"
 
 
+def test_broken_links_do_not_crash():
+    html = '<a href="http://[broken">Transmission data</a><a href="https://grid.example-tso.pl/plants">Power plant register</a>'
+    cands = R.outbound_candidates(html, "https://portal.example.org/", set(), "test")
+    assert [c["url"] for c in cands] == ["https://grid.example-tso.pl/plants"]
+
+
 def test_ckan_github_zenodo_candidates():
     ck = R.ckan_candidates(json.loads((SAMPLES / "ckan_search.json").read_text()), "https://energydata.info/api/3/action/package_search",
                            "KEN", set(), set())

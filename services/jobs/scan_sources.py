@@ -72,6 +72,15 @@ def fetch_json(url: str, headers: dict | None = None) -> dict:
         return {}
 
 
+def safe(fn, *args, label: str = "") -> list[dict]:
+    """Run one discovery step; a crash in one site's page or one portal must not stop the scan."""
+    try:
+        return fn(*args)
+    except Exception as e:  # noqa: BLE001 - logged and skipped by design
+        print(f"  discovery step failed ({label}): {type(e).__name__}: {e}", file=sys.stderr)
+        return []
+
+
 def read_csv(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -118,7 +127,7 @@ def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
         return registry.outbound_candidates(body.decode("utf-8", "replace"), final, known_sites, r["id"])
 
     with ThreadPoolExecutor(max_workers=8) as ex:
-        found.extend(ex.map(links, rows[:html_pages]))
+        found.extend(ex.map(lambda r: safe(links, r, label=r["id"]), rows[:html_pages]))
 
     # 2. Curated lists kept by others (new entries there are usually new national sources). The full lead list
     #    is rewritten to out/leads.csv; leads not in the committed data/registry/leads.csv go in new_leads.csv.
@@ -129,8 +138,8 @@ def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
             code, _, body, _ = fetch(r["api_docs"])
             if code == 200:
                 md = body.decode("utf-8", "replace")
-                leads.extend(registry.list_leads(md, r["id"], names))
-                found.append(registry.markdown_candidates(md, r["id"], known_sites, names))
+                leads.extend(safe(registry.list_leads, md, r["id"], names, label=r["id"]))
+                found.append(safe(registry.markdown_candidates, md, r["id"], known_sites, names, label=r["id"]))
     if leads:
         old = {lead["url"] for lead in registry.load_leads()}
         write_csv(out / "leads.csv", registry.LEAD_COLUMNS, leads)
@@ -140,7 +149,8 @@ def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
     for portal, country in CKAN_PORTALS:
         for q in CKAN_QUERIES:
             url = portal + "?" + urllib.parse.urlencode({"q": q, "rows": 50, "sort": "metadata_modified desc"})
-            found.append(registry.ckan_candidates(fetch_json(url), portal, country, known_sites, known_urls))
+            found.append(safe(lambda u=url, p=portal, c=country: registry.ckan_candidates(fetch_json(u), p, c, known_sites, known_urls),
+                              label=portal))
 
     # 4. GitHub repositories updated in the last 60 days.
     since = (dt.date.today() - dt.timedelta(days=60)).isoformat()
@@ -148,12 +158,12 @@ def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
     for q in GITHUB_QUERIES:
         url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
             {"q": f"{q} pushed:>{since}", "sort": "updated", "per_page": 30})
-        found.append(registry.github_candidates(fetch_json(url, gh_headers), known_urls))
+        found.append(safe(lambda u=url: registry.github_candidates(fetch_json(u, gh_headers), known_urls), label="github"))
 
     # 5. Zenodo records, newest first.
     for q in ZENODO_QUERIES:
         url = "https://zenodo.org/api/records?" + urllib.parse.urlencode({"q": q, "sort": "mostrecent", "size": 25})
-        found.append(registry.zenodo_candidates(fetch_json(url), known_urls))
+        found.append(safe(lambda u=url: registry.zenodo_candidates(fetch_json(u), known_urls), label="zenodo"))
 
     candidates = registry.merge_candidates(found, known_sites)
     write_csv(out / "candidates.csv", registry.CANDIDATE_COLUMNS, candidates)
@@ -168,10 +178,14 @@ def export(rows: list[dict], out: Path) -> dict:
 
 
 def summary(status: list[dict], candidates: list[dict], new_leads: int = 0) -> str:
-    dead = [s for s in status if str(s["http"]) not in {"200", "301", "302"}]
+    ok = {"200", "201", "202", "203", "204"}
+    dead = [s for s in status if str(s["http"]) not in ok]
+    blocked = [s for s in dead if str(s["http"]) in {"401", "403", "429"}]
+    gone = [s for s in dead if str(s["http"]) in {"404", "410"} or "address" in s["error"] or "not known" in s["error"]]
     changed = [s for s in status if str(s["changed"]) == "True"]
     lines = [f"# Source scan {dt.date.today().isoformat()}", "",
-             f"- Registered URLs checked: {len(status)}; answering: {len(status) - len(dead)}; not answering: {len(dead)}",
+             f"- Registered URLs checked: {len(status)}; answering: {len(status) - len(dead)}; not answering: {len(dead)} "
+             f"(blocks bots: {len(blocked)}; gone or moved: {len(gone)}; timeouts, resets, TLS: {len(dead) - len(blocked) - len(gone)})",
              f"- Changed since last scan: {len(changed)}", f"- New candidates: {len(candidates)}", f"- New leads in curated lists: {new_leads}", ""]
     if dead:
         lines += ["## Not answering", ""] + [f"- {s['id']}: {s['url']} ({s['error'] or s['http']})" for s in dead] + [""]

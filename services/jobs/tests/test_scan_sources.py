@@ -20,7 +20,7 @@ def test_check_records_status_and_changes(tmp_path, monkeypatch):
     second = S.check(rows, tmp_path / "2", previous=tmp_path / "status.csv")
     assert second[0]["changed"] is True and second[1]["changed"] is False
     text = S.summary(second, [], 3)
-    assert "not answering: 1" in text and "Changed since last scan: 1" in text and "New leads in curated lists: 3" in text
+    assert "not answering: 1 " in text and "Changed since last scan: 1" in text and "New leads in curated lists: 3" in text
 
 
 def test_leads_command(tmp_path):

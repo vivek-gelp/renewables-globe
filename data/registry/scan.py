@@ -93,7 +93,11 @@ def outbound_candidates(html: str, page_url: str, known_sites: set[str], found_o
         pass
     out, seen = [], set()
     for href, text in p.links:
-        url = urljoin(page_url, href).split("#")[0]
+        try:
+            url = urljoin(page_url, href).split("#")[0]
+            host(url)
+        except ValueError:  # e.g. 'http://[broken' in a page
+            continue
         if not url.startswith(("http://", "https://")) or url.lower().endswith(SKIP_EXT):
             continue
         h = host(url)
