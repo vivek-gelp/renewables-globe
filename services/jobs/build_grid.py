@@ -17,7 +17,7 @@ import pandas as pd
 
 from data.sources import osm_power
 from layers.grid import keep_inside, lines_geojson, substations_geojson
-from layers.substations_india import match, match_rate
+from layers.substations_india import apply_aliases, match, match_rate
 from services.jobs.india_boundary import inside_india
 
 
@@ -43,6 +43,8 @@ def build(osm: str, out: str, readiness: str | None = None, min_lines: int = 2_0
         cards = json.loads(rp.read_text())["substations"]
         names = pd.DataFrame({"name": [c["display_name"] for c in cards if c.get("in_latest")], "voltage_kv": None})
         m = match(names, None, subs[["substation_id", "name", "voltage_kv", "lat", "lon"]])
+        m = apply_aliases(m, subs[["substation_id", "osm_id", "lat", "lon"]])
+        # bus sections of one CTUIL substation share an OSM substation; the card opened is the first section's
         hit = m.dropna(subset=["substation_id"]).drop_duplicates("substation_id")
         subs = subs.merge(hit[["substation_id", "display_name", "match_method"]].rename(columns={"display_name": "ctuil_name"}),
                           on="substation_id", how="left")

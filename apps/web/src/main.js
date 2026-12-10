@@ -32,6 +32,7 @@ const map = new maplibregl.Map({
     ],
   },
 });
+window.__map = map; // for the smoke test
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
 const CAP_SQRT = ['sqrt', ['coalesce', ['get', 'capacity_ac_mw'], 1]];
@@ -83,6 +84,7 @@ async function loadGrid() {
   const [lines, subs, gmeta] = await Promise.all(['grid_lines.geojson', 'grid_substations.geojson', 'grid_meta.json']
     .map((f) => fetch(`${DATA}/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
   if (!lines || !subs) return;
+  window.__gridLoading = true;
   const attribution = gmeta ? gmeta.source.attribution : '(c) OpenStreetMap contributors (ODbL)';
   map.addSource('grid-lines', { type: 'geojson', data: lines, attribution });
   map.addSource('grid-subs', { type: 'geojson', data: subs });
@@ -103,6 +105,7 @@ async function loadGrid() {
   });
   map.on('mouseenter', 'grid-subs', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'grid-subs', () => { map.getCanvas().style.cursor = ''; });
+  window.__gridReady = true;
   const note = document.getElementById('grid-note');
   if (note && gmeta) {
     note.hidden = false;

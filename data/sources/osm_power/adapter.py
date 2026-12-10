@@ -73,6 +73,43 @@ def fetch(dest_dir: str | Path, tries: int = 3) -> Path:
     raise RuntimeError(f"Overpass failed after {tries} tries: {last}")
 
 
+KEEP_TAGS = ("power", "voltage", "name", "operator", "circuits")
+CLEANED_DIR = Path(__file__).parent / "cleaned"
+
+
+def compact(doc: dict) -> dict:
+    """Same Overpass shape, only the tags and fields `parse` reads, coordinates at 5 decimals (~1 m)."""
+    els = []
+    for el in doc.get("elements", []):
+        e = {"type": el["type"], "id": el["id"], "tags": {k: v for k, v in el.get("tags", {}).items() if k in KEEP_TAGS}}
+        if el["type"] == "node":
+            e["lat"], e["lon"] = round(el["lat"], 5), round(el["lon"], 5)
+        if el.get("bounds"):
+            e["bounds"] = {k: round(v, 5) for k, v in el["bounds"].items()}
+        if el.get("geometry") and el["type"] == "way":
+            e["geometry"] = [{"lat": round(p["lat"], 5), "lon": round(p["lon"], 5)} for p in el["geometry"] if p]
+        els.append(e)
+    return {"osm3s": doc.get("osm3s", {}), "elements": els}
+
+
+def write_cleaned(raw_path: str | Path, dest_dir: str | Path = CLEANED_DIR) -> Path:
+    """Raw response -> compact copy committed for the build, with a meta file naming the raw file's hash."""
+    raw_path = Path(raw_path)
+    raw_meta = json.loads(raw_path.with_name(raw_path.name.replace(".json.gz", ".meta.json")).read_text())
+    raw = gzip.decompress(raw_path.read_bytes())
+    if hashlib.sha256(raw).hexdigest() != raw_meta["sha256"]:
+        raise RuntimeError(f"{raw_path.name}: sha256 does not match its meta file")
+    body = json.dumps(compact(json.loads(raw)), separators=(",", ":")).encode()
+    dest_dir = Path(dest_dir)
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    out = dest_dir / raw_path.name
+    out.write_bytes(gzip.compress(body, mtime=0))
+    meta = {**{k: v for k, v in raw_meta.items() if k != "sha256"}, "raw_sha256": raw_meta["sha256"],
+            "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body), "cleaned": "adapter.compact"}
+    out.with_name(out.name.replace(".json.gz", ".meta.json")).write_text(json.dumps(meta, indent=2))
+    return out
+
+
 def voltages_kv(tag: str | None) -> list[int]:
     """'400000;220000' -> [400, 220]. Unparseable parts are dropped."""
     out = []

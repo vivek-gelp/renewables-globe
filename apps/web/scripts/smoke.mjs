@@ -18,6 +18,17 @@ try {
 }
 await page.waitForTimeout(4000);
 await page.screenshot({ path: process.argv[2] || 'smoke.png' });
+// India grid (milestone 3): when its files are served, zoom to Rajasthan and check the layers are drawn
+const gridServed = await page.evaluate(() => fetch('/data/grid_meta.json').then((r) => r.ok));
+if (gridServed) {
+  await page.waitForFunction(() => window.__gridReady === true, null, { timeout: 60000 });
+  await page.evaluate(() => window.__map.jumpTo({ center: [72.2, 27.4], zoom: 7 }));
+  await page.waitForTimeout(5000);
+  const drawn = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ['grid-subs'] }).length);
+  await page.screenshot({ path: (process.argv[2] || 'smoke.png').replace('.png', '-grid.png') });
+  if (!drawn) { console.error('grid substations not drawn near Bhadla'); process.exit(1); }
+  console.log(`grid ok: ${drawn} substations drawn near Bhadla`);
+}
 await browser.close();
 if (errors.length) { console.error('Console errors:', errors); process.exit(1); }
 console.log('smoke ok');
