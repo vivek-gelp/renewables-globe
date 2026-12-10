@@ -3,6 +3,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import countries from './data/countries_ne_ind.json';
 import { currentHour, estimateClearsky } from './clearsky.js';
 import { renderReadiness } from './readiness.js';
+import { kvColor, substationHtml } from './grid.js';
 import { estimateRow, weatherFor } from './weather.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
 
@@ -76,6 +77,39 @@ const dataReady = Promise.all([
   return [meta, plants, wxBytes];
 });
 
+// India grid (optional files: present once the grid job has run). Drawn under the plants.
+const readinessReady = fetch(`${DATA}/readiness.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+async function loadGrid() {
+  const [lines, subs, gmeta] = await Promise.all(['grid_lines.geojson', 'grid_substations.geojson', 'grid_meta.json']
+    .map((f) => fetch(`${DATA}/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  if (!lines || !subs) return;
+  const attribution = gmeta ? gmeta.source.attribution : '(c) OpenStreetMap contributors (ODbL)';
+  map.addSource('grid-lines', { type: 'geojson', data: lines, attribution });
+  map.addSource('grid-subs', { type: 'geojson', data: subs });
+  const before = map.getLayer('plants-glow') ? 'plants-glow' : undefined;
+  map.addLayer({ id: 'grid-lines', type: 'line', source: 'grid-lines', minzoom: 3,
+    paint: { 'line-color': kvColor('voltage_kv'), 'line-opacity': 0.55,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.4, 8, ['step', ['get', 'voltage_kv'], 1, 400, 1.6, 600, 2.4]] } }, before);
+  map.addLayer({ id: 'grid-subs', type: 'circle', source: 'grid-subs', minzoom: 4,
+    paint: { 'circle-color': '#0b1220', 'circle-stroke-color': kvColor('max_kv'),
+      'circle-stroke-width': ['case', ['has', 'ctuil_name'], 2.2, 1.2],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 9, ['case', ['has', 'ctuil_name'], 6, 4]] } });
+  const doc = await readinessReady;
+  map.on('click', 'grid-subs', (e) => {
+    new maplibregl.Popup({ closeButton: false, maxWidth: '320px' })
+      .setLngLat(e.features[0].geometry.coordinates)
+      .setHTML(substationHtml(e.features[0].properties, doc))
+      .addTo(map);
+  });
+  map.on('mouseenter', 'grid-subs', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'grid-subs', () => { map.getCanvas().style.cursor = ''; });
+  const note = document.getElementById('grid-note');
+  if (note && gmeta) {
+    note.hidden = false;
+    note.textContent = `India grid: ${gmeta.lines.toLocaleString()} lines and ${gmeta.substations.toLocaleString()} substations at ${gmeta.min_kv} kV and above from OpenStreetMap (as of ${gmeta.as_of}). Zoom in to see them; outlined substations open their CTUIL readiness card.`;
+  }
+}
+
 async function load() {
   const [meta, plants, wxBytes] = await dataReady;
 
@@ -130,6 +164,7 @@ async function load() {
   });
   map.on('mouseenter', 'plants', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'plants', () => { map.getCanvas().style.cursor = ''; });
+  loadGrid().catch(() => {});
   map.once('idle', () => { window.__globeReady = true; });
 
   // keep it live: recompute when the hour turns
@@ -183,7 +218,7 @@ function renderPanel(meta, plants, validAt, { totals, method, run }) {
 }
 
 // India readiness (optional file: present once the CTUIL job has run)
-fetch(`${DATA}/readiness.json`).then((r) => (r.ok ? r.json() : null)).then((doc) => {
+readinessReady.then((doc) => {
   if (!doc) return;
   const el = document.getElementById('readiness');
   el.hidden = false;

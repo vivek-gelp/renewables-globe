@@ -33,15 +33,13 @@ SOURCE = {
 ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 BBOX = (6.0, 68.0, 37.5, 97.5)  # south, west, north, east
 MIN_KV = 220
-VOLTAGE_RE = r"^(2[2-9][0-9]|[3-9][0-9][0-9]|1[0-9]{3})[0-9]{3}([;,].*)?$"  # 220 kV .. 1999 kV, first value
+VOLTAGE_RE = r"(^|;)(2[2-9][0-9]|[3-9][0-9][0-9]|1[0-9]{3})000(;|$)"  # any listed value from 220 kV to 1999 kV
 MIN_LINES, MIN_SUBS = 2_000, 500  # floors: a truncated download stops the job
 
-QUERY = f"""[out:json][timeout:900][maxsize:2000000000];
+QUERY = f"""[out:json][timeout:600][maxsize:1073741824];
 (
   way["power"="line"]["voltage"~"{VOLTAGE_RE}"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
-  way["power"="substation"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
-  node["power"="substation"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
-  relation["power"="substation"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
+  nwr["power"="substation"]["voltage"~"{VOLTAGE_RE}"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
 );
 out tags geom qt;"""
 
