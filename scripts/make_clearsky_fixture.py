@@ -28,7 +28,7 @@ def main(out: str):
         e = estimate(PLANTS, t).set_index("plant_id")["est_mw"]
         for p in PLANTS.itertuples():
             rows.append({"valid_at": t.isoformat(), "lat": p.lat, "lon": p.lon, "cap": p.capacity_ac_mw,
-                         "est_mw": float(e.get(p.plant_id, 0.0))})
+                         "est_mw": round(float(e.get(p.plant_id, 0.0)), 6)})
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(rows, indent=1))
     print(f"{len(rows)} reference rows -> {out}")
