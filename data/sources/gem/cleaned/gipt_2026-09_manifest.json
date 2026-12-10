@@ -1,0 +1,33 @@
+{
+  "source": {
+    "source_id": "gem-gipt",
+    "name": "Global Energy Monitor, Global Integrated Power Tracker (September 2026)",
+    "url": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/",
+    "licence": "CC BY 4.0",
+    "attribution": "Global Energy Monitor, Global Integrated Power Tracker, September 2026 release (CC BY 4.0)",
+    "commercial_ok": true
+  },
+  "release": "2026-09",
+  "as_of": "2026-09-01",
+  "raw_file": "Global Integrated Power September 2026 V2.xlsx",
+  "raw_sha256": "34749042643b15cac4423ae67864ad36c391013aa2d5acc65ae7492c5e33ee27",
+  "raw_location": "project files (downloaded by Vivek via GEM's form, 10 Dec 2026)",
+  "extracted_at": "2026-12-10T16:01:02+00:00",
+  "cleaned_sha256": "0ebd10dc2a658c160febf3b95ddcb44f1433ce6fd2329eca15384bf1fbf3d90f",
+  "counts": {
+    "units_in": 183404,
+    "operating_renewable_units": 110323,
+    "dropped_noncommercial_units": 18730,
+    "unmapped_countries": [],
+    "plants_out": 83020,
+    "by_technology": {
+      "solar": 59094,
+      "wind": 15507,
+      "hydro": 4589,
+      "biomass": 3228,
+      "storage": 316,
+      "geothermal": 286
+    }
+  },
+  "dc_ac_ratio": 1.25
+}

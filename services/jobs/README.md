@@ -24,6 +24,8 @@ All layers and features above.
 
 Any validation failure stops the job before writing (exit code 1 in Actions, which alerts by email).
 
+`build_globe` drops plants in `HIDDEN_COUNTRIES` (Russia) and plants inside India's point-of-view outline (`apps/web/src/data/countries_ne_ind.json`) that the source codes to another country; `meta.json` lists both. If a plant looks missing near India's borders, check `hidden_inside_india` first.
+
 ## Data freshness
 
 Driven by the workflows in `.github/workflows/` (source-scan.yml: Mondays 08:00 IST).
