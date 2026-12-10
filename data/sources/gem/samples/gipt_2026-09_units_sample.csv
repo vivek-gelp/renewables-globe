@@ -1,0 +1,139 @@
+Type,Country/area,Plant / Project name,Capacity (MW),Status,Start year,Technology,Capacity rating (solar only),Latitude,Longitude,Location accuracy,"Subnational unit (state, province)",Other IDs (unit/phase),GEM location ID,GEM unit/phase ID
+utility-scale solar,India,Amazon Solar Farm India - Rajasthan Bhadla,100.0,operating,2023.0,PV,MWac,27.5109,72.4402,exact,Rajasthan,,L100000829427,G100000833217
+utility-scale solar,India,Bhadla (ACME) Solar Park,200.0,operating,2018.0,PV,MWac,27.483,71.926,exact,Rajasthan,WKSL: 69344,L100000800409,G100000800502
+utility-scale solar,India,Bhadla (Aditya Birla) Solar Park,20.0,operating,,PV,MWac,27.519,71.931,exact,Rajasthan,WKSL: 62571,L100000800461,G100000800554
+utility-scale solar,India,Bhadla (Avaada) Solar Park,100.0,operating,2018.0,PV,MWac,27.481,71.977,exact,Rajasthan,WKSL: 69342,L100000800372,G100000800453
+utility-scale solar,India,Bhadla (Azure) Solar Park,262.0,operating,2019.0,PV,MWp/dc,25.1862,75.8589,approximate,Rajasthan,,L100000800492,G100000800594
+utility-scale solar,India,Bhadla (Charisma) Solar Park,70.0,operating,2017.0,PV,MWac,27.492,71.948,exact,Rajasthan,WKSL: 66891,L100000800375,G100000800458
+utility-scale solar,India,Bhadla (Charisma) Solar Park,70.0,operating,2017.0,PV,MWac,27.489,71.958,exact,Rajasthan,WKSL: 66892,L100000800375,G100000800459
+utility-scale solar,India,Bhadla (Engie) Solar Park,190.0,operating,2018.0,PV,MWp/dc,27.5182,71.9306,approximate,Rajasthan,"WKSL: 66893,WKSL: 66894",L100000800508,G100000800611
+utility-scale solar,India,Bhadla (Fortum) Solar Park,70.0,operating,2017.0,PV,MWac,27.484,71.957,exact,Rajasthan,WKSL: 66889,L100000800522,G100000800627
+utility-scale solar,India,Bhadla (Hero) Solar Park,300.0,operating,2020.0,PV,MWac,27.488,72.005,exact,Rajasthan,WKSL: 71361,L100000800555,G100000800664
+utility-scale solar,India,Jodhpur (Mahindra) solar farm,145.0,operating,2021.0,PV,MWp/dc,27.378,72.213,exact,Rajasthan,WKSL: 72474,L100000800573,G100000800684
+utility-scale solar,India,Erach solar farm,82.5,operating,2025.0,Assumed PV,MWp/dc,25.788,79.088,approximate,Uttar Pradesh,,L100001064521,G100001074273
+utility-scale solar,India,Chandigarh N.A. Others solar project,6.3,operating,,Assumed PV,unknown,30.7334,76.7797,approximate,Chandigarh,,L100000829542,G100000833332
+utility-scale solar,India,Sattur solar farm,50.0,operating,2016.0,PV,MWp/dc,9.411,78.005,exact,Tamil Nadu,WKSL: 66504,L100000830107,G100000833950
+utility-scale solar,India,Katol (Vector) II solar farm,20.0,operating,2017.0,PV,MWac,21.1776,79.0458,approximate,Maharashtra,,L100000800756,G100000800879
+utility-scale solar,India,Zuka solar farm,74.0,operating,,PV,MWp/dc,17.4086,78.5986,approximate,Telangana,,L100000800548,G100000800655
+utility-scale solar,India,Mansa (Vector) I solar farm,20.0,operating,2015.0,PV,MWac,29.796,75.523,exact,Punjab,WKSL: 62427,L100000800759,G100000800882
+utility-scale solar,India,Sikkim N.A. Rooftop solar project,2.8,operating,,Assumed PV,unknown,27.601,88.4541,approximate,Sikkim,,L100000830135,G100000833978
+utility-scale solar,India,Kemwadi solar project,16.0,operating,2013.0,Assumed PV,MWp/dc,17.8701,75.869,exact,Maharashtra,WKSL: 81930,L100000829805,G100000833637
+utility-scale solar,India,Narketpalli (Adani) II solar farm,50.0,operating,2017.0,PV,MWac,17.2815,79.1896,exact,Telangana,WKSL: 73162,L100000800444,G100000800537
+utility-scale solar,India,Byadagi solar farm,20.0,operating,2018.0,PV,MWac,14.675,75.515,exact,Karnataka,WKSL: 67025,L100000800418,G100000800511
+utility-scale solar,India,Shajapur solar park,105.0,operating,2024.0,PV,unknown,23.228,76.2145,approximate,Madhya Pradesh,,L100000808946,G100000811249
+utility-scale solar,India,Chegunta MEI solar project,15.0,operating,2017.0,Assumed PV,MWac,17.991,78.433,exact,Telangana,WKSL: 77625,L100000829545,G100000833335
+utility-scale solar,India,Bhadla (Renew) Solar Park,60.0,operating,2019.0,PV,MWac,27.4498,71.9981,exact,Rajasthan,WKSL: 71364,L100000800636,G100000800748
+utility-scale solar,India,Pachora hybrid solar farm,185.0,operating,2025.0,Assumed PV,MWp/dc,23.7363,76.1132,approximate,Madhya Pradesh,,L100001020474,G100001023348
+utility-scale solar,India,Vemulapadu solar farm,70.0,operating,2014.0,PV,unknown,15.234,78.201,exact,Andhra Pradesh,WKSL: 70827,L100000830253,G100000834102
+utility-scale solar,India,Phalodi (Tata) solar farm,55.0,operating,2013.0,PV,MWp/dc,27.415,72.157,exact,Rajasthan,WKSL: 65995,L100000800739,G100000800862
+utility-scale solar,India,ChSP NKG solar project,10.0,operating,2012.0,Assumed PV,MWac,23.8994,71.1935,exact,Gujarat,WKSL: 61220,L100000829569,G100000833359
+utility-scale solar,India,ChSP GSPC solar project,5.0,operating,2012.0,Assumed PV,MWac,23.8829,71.1915,exact,Gujarat,WKSL: 61232,L100000829566,G100000833356
+utility-scale solar,India,Thoppalaakkarai solar farm,100.0,operating,2018.0,PV,MWac,9.359,78.217,exact,Tamil Nadu,WKSL: 74067,L100000800585,G100000800697
+utility-scale solar,India,Prayagraj solar farm,50.0,operating,2018.0,PV,MWac,25.4741,81.8495,approximate,Uttar Pradesh,,L100000800762,G100000800885
+utility-scale solar,India,Andhra Pradesh Visakhapatnam solar project,9.3,operating,,Assumed PV,unknown,15.9241,80.1864,approximate,Andhra Pradesh,,L100000829439,G100000833229
+utility-scale solar,India,Cochin COK II solar project,10.0,operating,2016.0,Assumed PV,MWac,10.149,76.3907,exact,Kerala,WKSL: 69741,L100000829582,G100000833372
+utility-scale solar,India,Badisid solar farm,20.0,operating,,PV,MWac,25.1862,75.8589,approximate,Rajasthan,,L100000800634,G100000800746
+utility-scale solar,India,Kurnool (SBG Cleantech) Ultra Mega Solar Park,100.0,operating,2017.0,PV,unknown,15.6765,78.2901,exact,Andhra Pradesh,,L100000800694,G100000800814
+utility-scale solar,India,Sattur solar project I,1.4,operating,2024.0,Assumed PV,MWac,9.2853,77.9783,exact,Tamil Nadu,"OpenStreetMap: 1003158316,GVP: 42270",L100001041739,G100001047037
+utility-scale solar,India,Rajasthan 3 solar farm,23.0,operating,2015.0,Assumed PV,MWp/dc,26.6345,73.9344,approximate,Rajasthan,,L100000808931,G100000811231
+utility-scale solar,India,Kankua (Universal) solar farm,37.0,operating,2016.0,PV,MWp/dc,25.312,79.413,exact,Uttar Pradesh,WKSL: 81690,L100000800404,G100000800491
+utility-scale solar,India,Birmani SRI solar project,5.0,operating,2013.0,Assumed PV,MWp/dc,25.337,73.221,exact,Rajasthan,WKSL: 64341,L100000829528,G100000833318
+utility-scale solar,India,Mandsaur (Virescent) II solar farm,24.0,operating,2016.0,PV,MWp/dc,24.0397,75.3452,exact,Madhya Pradesh,WKSL: 68020,L100000800773,G100000800896
+utility-scale solar,India,Uttar Pradesh Bareilly solar project,2.0,operating,,Assumed PV,unknown,27.1303,80.8597,approximate,Uttar Pradesh,,L100000830228,G100000834077
+utility-scale solar,India,Chikkodi BGP solar farm,20.0,operating,2018.0,PV,MWac,16.449,74.551,exact,Karnataka,WKSL: 76597,L100000829553,G100000833343
+utility-scale solar,India,Kawas solar farm,56.0,operating,,PV,MWac,21.175,72.684,exact,Gujarat,WKSL: 84555,L100000800600,G100000800712
+utility-scale solar,India,Gagorni solar project,14.8,operating,2012.0,Assumed PV,MWp/dc,23.9801,76.732,exact,Madhya Pradesh,WKSL: 62047,L100000829654,G100000833445
+utility-scale solar,India,Omkareshwar Floating Solar Park,100.0,operating,2024.0,PV,MWac,23.8143,77.5341,approximate,Madhya Pradesh,,L100000800686,G100000800804
+utility-scale solar,India,Dhamnod solar farm,20.0,operating,2017.0,PV,MWp/dc,25.712,79.359,exact,Uttar Pradesh,WKSL: 76783,L100000829622,G100000833413
+utility-scale solar,India,Siddipet (Skypower) solar farm,50.0,operating,2017.0,PV,MWac,18.225,78.995,exact,Telangana,WKSL: 67101,L100000800703,G100000800825
+utility-scale solar,India,Mahbubnagar (Renew) solar farm,100.0,operating,2017.0,PV,MWac,16.544,77.935,exact,Telangana,WKSL: 74077,L100000800655,G100000800767
+utility-scale solar,India,Shekhata Tehsil solar project I,1.5,operating,2023.0,Assumed PV,MWac,26.6533,72.5377,exact,Rajasthan,"OpenStreetMap: 999202775,GVP: 14820",L100001041445,G100001046743
+utility-scale solar,India,Idihalli CMS solar farm,30.0,operating,2016.0,PV,MWac,13.84,77.352,exact,Karnataka,WKSL: 69239,L100000829729,G100000833520
+utility-scale solar,Estonia,Rapla Maakond solar project III,2.4,operating,2023.0,Assumed PV,MWac,58.7386,24.2915,exact,,"TZ: 294238,TZ: 918277",L100001007054,G100001008203
+utility-scale solar,South Korea,Buyeo A solar project,9.9,operating,2018.0,Assumed PV,MWac,36.2747,127.041,exact,Chungcheongbuk,"TZ: 1336461,GVP: 59826,TZ: 1477358,TZ: 568133,GVP: 26836,TZ: 1410221,TZ: 1430503,TZ: 568132,TZ: 1336463,TZ: 1131583,TZ: 568134,GVP: 21976,TZ: 1260431,OpenStreetMap: 1211022550,WKSL: 77666,TZ: 1477357",L100000830964,G100000834857
+utility-scale solar,Czech Republic,Southwest solar project XXIII,2.0,operating,2018.0,Assumed PV,MWac,49.5063,13.9806,exact,Southwest,"TZ: 891910,OpenStreetMap: 194467527,TZ: 258496,Dunnett: 24845,GVP: 54448,TZ: 1309194,TZ: 891911",L100001007963,G100001009333
+utility-scale solar,Belgium,Mons solar project VII,3.4,operating,2023.0,Assumed PV,MWac,50.4052,3.7789,exact,Hainaut,"TZ: 1347153,TZ: 1380149",L100001074161,G100001083947
+utility-scale solar,Hungary,Szabolcs-Szatmár-Bereg solar project IX,4.1,operating,2020.0,Assumed PV,MWac,48.3984,22.1635,exact,,"OpenStreetMap: 1196718606,TZ: 1244091,TZ: 284236,OpenStreetMap: 1099610352,OpenStreetMap: 1196718605,OpenStreetMap: 566149745,TZ: 284237,OpenStreetMap: 1196718607",L100001005819,G100001006968
+utility-scale solar,India,Bareilly solar project,1.4,operating,2020.0,Assumed PV,MWac,28.424,79.46,exact,Uttar Pradesh,"TZ: 1443880,TZ: 1376357,TZ: 222758,TZ: 1250468,TZ: 859523,TZ: 1290750",L100001068078,G100001077864
+utility-scale solar,Cambodia,Banteay Meas solar project II,1.6,operating,2025.0,Assumed PV,MWac,10.5693,104.6119,exact,Kampot,"GVP: 21864,TZ: 1220987,TZ: 1430892,TZ: 575821,TZ: 1136109,TZ: 1337178",L100001066550,G100001076336
+utility-scale solar,Bulgaria,Ruse solar project IV,3.5,operating,2022.0,Assumed PV,MWac,43.6895,26.2489,exact,,"TZ: 300554,TZ: 923956,TZ: 1258899",L100001008407,G100001009777
+utility-scale solar,South Korea,Haenam-Gun solar project XVII,2.9,operating,2017.0,Assumed PV,MWac,34.4547,126.4918,exact,,"TZ: 1335038,OpenStreetMap: 1209200516,OpenStreetMap: 1209200517,OpenStreetMap: 1075500953,OpenStreetMap: 1075500954,OpenStreetMap: 1209200515,OpenStreetMap: 1209200513,GVP: 21884,OpenStreetMap: 1209200514,OpenStreetMap: 1075500955,TZ: 1126673,TZ: 563165,TZ: 1389640",L100001028808,G100001034079
+utility-scale solar,Türkiye,Kilis solar project VI,3.6,operating,2017.0,Assumed PV,MWac,36.8591,36.8634,exact,Kilis,"TZ: 1126800,TZ: 1335109,GVP: 53652",L100001079431,G100001089261
+utility-scale solar,Thailand,Thailand solar project CLXXII,5.1,operating,2018.0,Assumed PV,MWac,18.219,100.1268,exact,,"TZ: 1315064,OpenStreetMap: 1028830964,TZ: 1460257,TZ: 1202752,OpenStreetMap: 1028832393,TZ: 453025,OpenStreetMap: 1028830965,TZ: 1383606,TZ: 1018993",L100001024525,G100001029206
+utility-scale solar,Slovakia,District Of Lučenec solar project I,7.2,operating,2017.0,Assumed PV,MWac,48.2492,19.7739,exact,Region of Banská Bystrica,"OpenStreetMap: 720166134,TZ: 1196389,GVP: 67168,TZ: 1228191,Dunnett: 30546,TZ: 1196388,TZ: 905172,TZ: 905173,TZ: 279039",L100001006809,G100001007958
+utility-scale solar,South Korea,Gunsan-Si solar project XVII,1.5,operating,2017.0,Assumed PV,MWac,36.0434,126.8423,exact,,"TZ: 400959,TZ: 988352,TZ: 1303188,TZ: 1379604,TZ: 1452873",L100001066052,G100001075838
+utility-scale solar,United Arab Emirates,Dubai solar project VI,5.4,operating,2019.0,Assumed PV,MWac,25.033,55.4187,exact,Dubai,"TZ: 371057,TZ: 1264088,TZ: 1419805,TZ: 1452548,TZ: 1200477,OpenStreetMap: 1057118544,TZ: 970585,TZ: 1302571",L100001025523,G100001030204
+utility-scale solar,India,Manawar Tahsil solar project,13.0,operating,2019.0,Assumed PV,MWac,22.2711,75.1431,exact,Madhya Pradesh,"TZ: 1342778,TZ: 1371811",L100001068495,G100001078281
+utility-scale solar,Germany,LHI Solar Deutschland V GmbH & Co. KG I solar farm,9.4,operating,2011.0,PV,MWp/dc,53.551,12.568,exact,Mecklenburg-Vorpommern,MaStR: SEE926965089648,L100000818831,G100000821818
+utility-scale solar,Pakistan,Jhang Bahtar solar project,12.5,operating,2019.0,Assumed PV,MWp/dc,33.691,72.723,approximate,Punjab,WKSL: 74153,L100000830763,G100000834635
+utility-scale solar,Greece,Kilkis Agr.462 Akropotamias solar project,1.0,operating,2023.0,PV,MWp/dc,40.9365,22.9765,exact,Macedonia and Thrace,RAE: EX-9549,L100001058847,G100001067251
+utility-scale solar,Germany,EA181770 solar farm,1.0,operating,2011.0,PV,MWp/dc,50.8546,6.4407,exact,Nordrhein-Westfalen,MaStR: SEE991066108413,L100000818093,G100000821071
+utility-scale solar,Türkiye,Karaalan solar farm,5.8,operating,2017.0,PV,MWp/dc,39.6277,30.4319,exact,Eskisehir,,L100000831373,G100000835300
+utility-scale solar,Greece,Larisa Almuroneria Tem. 6 Agr. Skotousas solar project,1.0,operating,2024.0,PV,MWp/dc,39.3714,22.4832,exact,Thessaly and Central Greece,RAE: EX-25866,L100001059436,G100001068023
+utility-scale solar,China,Jiangsu Duotai Industrial solar project,1.6,operating,2017.0,PV,MWp/dc,33.0,120.0,approximate,Jiangsu,,L100001012450,G100001013830
+utility-scale solar,Germany,Solarpark Jerchel West Teilanlage 4 solar project,18.7,operating,2024.0,PV,MWp/dc,52.4798,12.3335,exact,Brandenburg,MaStR: SEE985300640159,L100001044772,G100001050289
+utility-scale solar,Greece,Evros Agr. 805 solar project,1.0,operating,2023.0,PV,MWp/dc,40.9586,26.2202,exact,Macedonia and Thrace,RAE: EX-18749,L100001058261,G100001066629
+utility-scale solar,Germany,PVA Frankenberg solar farm,2.9,operating,2010.0,PV,MWp/dc,50.9451,13.0775,exact,Sachsen,MaStR: SEE900202559255,L100000820004,G100000823007
+utility-scale solar,Germany,Solarpark Freirachdorf solar farm,1.4,operating,2020.0,PV,MWp/dc,50.5817,7.7256,exact,Rheinland-Pfalz,MaStR: SEE945012701081,L100000821158,G100000824175
+utility-scale solar,Germany,Bobingen 2 solar farm,5.4,operating,2022.0,PV,MWp/dc,48.2568,10.8327,exact,Bayern,MaStR: SEE976009337501,L100000817875,G100000820852
+utility-scale solar,Greece,Kavala O.T. 24A Vi.Pe. Kavalas solar project,1.0,operating,2023.0,PV,MWp/dc,40.9842,24.5992,exact,Macedonia and Thrace,RAE: EX-14142,L100001058728,G100001067131
+utility-scale solar,Germany,PVFreifläche Häuslfeld solar project,4.3,operating,2025.0,PV,MWp/dc,49.6,11.5,exact,Bayern,MaStR: SEE904052334215,L100001057137,G100001065271
+utility-scale solar,Greece,Stenolivada - Kalyves solar farm,1.5,operating,,PV,MWp/dc,39.1648,20.8988,exact,Epirus,RAE: 11484,L100000822686,G100000825750
+wind,Germany,Radlinghausen wind farm,17.0,operating,2023.0,Onshore,,51.4522,8.6794,exact,,MaStR: SEE976215202877,L100000920216,G100000924837
+wind,Germany,Kyritz wind farm,10.0,operating,2006.0,Onshore,,52.9063,12.381,exact,Brandenburg,,L100000907953,G100000910629
+wind,Germany,Hohe See wind farm,497.0,operating,2019.0,Offshore hard mount,,54.4393,6.3327,exact,,,L100000916210,G100000920008
+wind,Germany,Friesoythe wind farm,15.0,operating,2017.0,Onshore,,53.0578,7.5484,exact,Lower Saxony,,L100000910231,G100000913065
+wind,Germany,Thedinghausen wind farm,11.0,operating,2003.0,Onshore,,52.9433,9.0285,exact,,,L100000920252,G100000924895
+wind,Germany,Dersekow wind farm,20.0,operating,2009.0,Onshore,,54.0531,13.2583,exact,Mecklenburg-Vorpommern,MaStR: SEE904325076378,L100000911528,G100000914516
+wind,Germany,Schuby (EFI) wind farm,20.0,operating,2001.0,Onshore,,54.5295,9.4127,exact,Schleswig-Holstein,,L100000911688,G100000914700
+wind,Germany,Bobritzsch-Schmohlhöhe wind farm,10.0,operating,2012.0,Onshore,,50.9176,13.4138,exact,Saxony,,L100000907743,G100000910411
+wind,Germany,Saubusch wind farm,23.0,operating,2000.0,Onshore,,51.0358,13.1989,exact,Saxony,,L100000908518,G100000915360
+wind,Germany,Madfeld-Radlinghausen wind farm,12.0,operating,,Onshore,,51.4328,8.6793,exact,North Rhine-Westphalia,,L100000909069,G100000911803
+wind,Germany,Hausfirste wind farm,30.0,operating,2016.0,Onshore,,51.2976,9.7676,exact,Hesse,MaStR: SEE918071327738,L100000913268,G100000916509
+wind,Germany,NOBO wind farm,24.0,operating,2017.0,Onshore,,53.4126,8.1085,approximate,Lower Saxony,,L100000912482,G100000915596
+wind,Germany,Oberkochen wind farm,10.0,operating,2015.0,Onshore,,48.7701,10.121,exact,Baden-Württemberg,MaStR: SEE989191308082,L100000908069,G100000910756
+wind,Germany,Trebitz wind farm,20.0,operating,2004.0,Onshore,,52.0544,14.3313,exact,Brandenburg,MaStR: SEE953915610485,L100000908207,G100000910898
+wind,Germany,Sande wind farm,16.0,operating,1999.0,Onshore,,53.5061,7.9886,exact,Lower Saxony,,L100000910643,G100000913529
+wind,Germany,Kandrich wind farm,18.0,operating,2014.0,Onshore,,49.9973,7.7288,exact,Rhineland-Palatinate,MaStR: SEE954648572606,L100000911096,G100000914036
+wind,Germany,Arneburg wind farm,86.0,operating,2001.0,Onshore,,52.6745,12.0035,approximate,Sachsen-Anhalt,,L100000913483,G100000919268
+wind,Germany,Görike-Söllenthin wind farm,20.0,operating,2003.0,Onshore,,52.9521,12.1734,exact,Brandenburg,,L100000911557,G100000914550
+wind,Germany,Kambacher Eck wind farm,12.0,operating,2016.0,Onshore,,48.2869,7.9929,exact,Baden-Württemberg,MaStR: SEE955086072680,L100000908983,G100000911713
+wind,Germany,Schinne wind farm,10.0,operating,2009.0,Onshore,,52.6616,11.7066,exact,Saxony-Anhalt,MaStR: SEE906843901644,L100000908152,G100000910843
+hydropower,India,Kadana hydroelectric plant,240.0,operating,1990.0,pumped storage,,23.3045,73.8254,exact,Gujarat,,L100000601895,G100000601915
+hydropower,Germany,Rönkhausen hydroelectric plant,140.0,operating,1969.0,pumped storage,,51.2247,7.9932,exact,North Rhine-Westphalia,,L100000601738,G100000601757
+hydropower,China,Yangjiang hydroelectric plant,2400.0,operating,2021.0,pumped storage,,21.948,111.414,approximate,Guangdong,,L100000601327,G100000601344
+hydropower,Ireland,Turlough Hill hydroelectric plant,292.0,operating,1974.0,pumped storage,,53.031,-6.397,exact,,,L100000602187,G100000602213
+hydropower,Israel,Kokhav Hayarden hydroelectric plant,344.0,operating,2025.0,pumped storage,,32.5083,35.4935,exact,North District,,L100000602188,G100000602214
+hydropower,Austria,Innerfragant Oschenik hydroelectric plant,114.0,operating,1965.0,pumped storage,,46.9773,13.0517,exact,Carinthia,,L100000600109,G100000600109
+hydropower,China,Shazui hydroelectric plant,38.0,operating,2014.0,run-of-river,,29.6202,102.1429,exact,Sichuan,,L100001062788,G100001072126
+hydropower,India,Chanju I hydroelectric plant,36.0,operating,2017.0,run-of-river,,32.7369,76.2477,exact,Himachal Pradesh,,L100001054729,G100001062621
+hydropower,China,Longtan hydroelectric plant,4900.0,operating,2009.0,conventional storage,,25.0287,107.0467,exact,Guangxi,,L100000600980,G100000600989
+hydropower,Honduras,Francisco Morazan hydroelectric plant,300.0,operating,1986.0,conventional storage,,15.0293,-87.7455,exact,Cortés,,L100000601788,G100000601807
+hydropower,Russia,Vilyuisk-1 hydroelectric plant,340.0,operating,1970.0,conventional storage,,63.0315,112.474,exact,Sakha Republic,,L100000603288,G100000603323
+hydropower,China,Silin hydroelectric plant,1050.0,operating,2009.0,conventional storage,,27.8016,108.1899,exact,Guizhou,,L100000601165,G100000601179
+hydropower,Italy,Boazzo hydroelectric plant,95.0,operating,1959.0,conventional storage,,45.9956,10.523,exact,Trentino-Alto Adige/Südtirol,,L100000602195,G100000602221
+hydropower,India,Mukerian IV hydroelectric plant,59.0,operating,1989.0,run-of-river,,31.8904,75.6652,exact,Punjab,,L100001046148,G100001052069
+hydropower,Canada,Seven Sisters hydroelectric plant,180.0,operating,1931.0,conventional storage,,50.1204,-96.0178,exact,Manitoba,,L100000600520,G100000600521
+bioenergy,China,Hebei Zhangbei power station,15.0,operating,2022.0,,,41.131086,114.659546,exact,Hebei,,L100001018814,G100001021095
+geothermal,United States,Lightning Dock geothermal power plant,1.0,operating,2013.0,binary cycle,,32.1447,-108.838,exact,New Mexico,,L100000700275,G100000700501
+bioenergy,Vietnam,An Khe Sugar power station,95.0,operating,,,,13.9858256,108.6610361,exact,Gia Lai,,L100001047634,G100001054257
+bioenergy,Brazil,Usina da Serra power station,16.2,operating,2002.0,,,-22.950967,-47.9926346,exact,São Paulo,,L100000201043,G100000201149
+bioenergy,China,Heilongjiang Tailai power station,40.0,operating,2022.0,,,46.3498,123.4284,exact,Heilongjiang,,L100000201459,G100000201770
+bioenergy,Brazil,Suzano Mucuri power station,61.0,operating,2014.0,,,-18.0425,-39.9197,exact,Bahia,,L100000200598,G100000200687
+geothermal,Costa Rica,Miravalles geothermal power plant,29.0,operating,2000.0,flash steam - single,,10.7181,-85.1814,exact,,,L100000700107,G100000700329
+geothermal,Türkiye,PamukÖren geothermal power plant,22.0,operating,2013.0,binary cycle,,37.9167,28.5305,exact,Aydın,,L100000700137,G100000700452
+bioenergy,Brazil,UJU power station,30.0,operating,1995.0,,,-22.9312,-51.9514,exact,Paraná,,L100000200604,G100000200693
+bioenergy,Brazil,AVG power station,4.8,operating,2009.0,,,-19.4668542,-44.2966544,exact,Minas Gerais,,L100000200903,G100000200997
+coal,China,Changxing Island Hengli Petrochemical power station,100.0,shelved,,subcritical,,39.574197,121.254736,exact,Liaoning,,L100000101124,G100001054798
+coal,China,Jiaozuo Aluminum power station,135.0,operating,2004.0,subcritical,,35.2498268,113.3724988,exact,Henan,,L100000100678,G100000105129
+coal,Poland,Katowice PKE power station,135.0,operating,1999.0,subcritical,,50.28568,19.05438,exact,Śląskie,,L100000103263,G100000105620
+coal,China,Henan Mengdian power station,300.0,operating,2011.0,subcritical,,35.43126,113.83293,exact,Henan,,L100000100661,G100000103760
+coal,China,Shenhua Golmud power station,660.0,cancelled,,ultra-supercritical,,36.3564,95.0369,exact,Qinghai,,L100000101227,G100000109181
+wind,China,Chongqing Wuxi wind farm,20.0,construction,,Onshore,,31.4081,109.0573,approximate,Chongqing,,L100001003854,G100001004435
+wind,India,Jaisalmer wind farm,126.0,construction,2027.0,Onshore,,26.9152,70.9112,approximate,Rajasthan,,L100001055940,G100001063890
+wind,China,Guangxi Qinnan Nadong wind farm,50.0,construction,,Onshore,,21.8877,108.9161,approximate,Guangxi,,L100001056231,G100001064245
+wind,China,Tianjin Ninghe Banqiao (Jingneng) wind farm,70.0,construction,,Onshore,,39.4869,117.802,approximate,Tianjin,,L100000918947,G100000923357
+wind,China,Hebei Hejian (Hongxin) wind farm,80.0,construction,,Onshore,,38.4281,116.3923,approximate,Hebei,,L100000922513,G100000928061
+wind,Egypt,Ras Ghareb wind farm,263.0,operating,2019.0,Onshore,,28.4005,32.9572,exact,Red Sea,,L100000900026,G100000900028
+wind,Egypt,Ras Ghareb wind farm,306.0,operating,2025.0,Onshore,,28.1338,33.2602,approximate,Red Sea,,L100000900026,G100000900064
+wind,Egypt,Ras Ghareb wind farm,344.0,operating,2025.0,Onshore,,28.1338,33.2602,approximate,Red Sea,,L100000900026,G100001050895

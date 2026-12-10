@@ -59,3 +59,10 @@ def test_weather_failure_still_builds_clearsky(tmp_path, monkeypatch):
     assert "weather" not in meta and "weather_error" in meta
     assert meta["estimate"]["method"] == "clearsky-v1"
     assert (tmp_path / "plants.geojson").exists() and not (tmp_path / "weather.bin").exists()
+
+
+def test_build_from_committed_gem_extract(tmp_path):
+    meta = build_globe.build(None, str(tmp_path), source="gem")
+    assert meta["plants"] > 80_000 and meta["sources"][0]["source_id"] == "gem-gipt"
+    gj = json.loads((tmp_path / "plants.geojson").read_text())
+    assert all(f["properties"]["country_code"] != "RUS" for f in gj["features"])

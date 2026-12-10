@@ -4,7 +4,7 @@ Designed for 100x the first load, built for the first load. Upgrade only when th
 
 | What grows | Day-one choice | Upgrade when |
 |---|---|---|
-| Map data | Postgres + PostGIS as the store (`data/schema`). v1 serves one compact GeoJSON (~25k plants, 7 MB, gzip ~1.5 MB) from the CDN | A layer passes 100k features (GEM will) or the globe takes over 2 s to load: build PMTiles with tippecanoe in the refresh job and serve from the CDN |
+| Map data | Postgres + PostGIS as the store (`data/schema`). v1 serves one compact GeoJSON from the CDN (GEM, PR 5: 82.8k plants, 22.7 MB, gzip ~1.5 MB) | A layer passes 100k features (GEM will) or the globe takes over 2 s to load: build PMTiles with tippecanoe in the refresh job and serve from the CDN |
 | Users | Static site + CDN; the API (later) holds no state; public data cached | p95 response over 500 ms |
 | Countries and sources | Every record carries `country_code` and `source_id`; each source is an adapter folder with the same output shape | A new country or source is a new folder under `data/sources/`; nothing else changes |
 | Features | Each feature behind its `__init__.py` and an `ENABLED` switch | A feature needs its own scaling, then it becomes its own service |

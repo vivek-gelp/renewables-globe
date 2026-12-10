@@ -3,8 +3,8 @@ country totals within 30%). Germany only for now: Energy-Charts gives 15-min act
 capacity. India waits for a source reachable from the runners (Grid-India refuses GitHub-hosted
 runners, checked 10 Dec 2026).
 
-Capacity factors are compared, not MW: GPPD (2021) lists only part of each country's plants, so
-our MW total is far below the national one while the weather signal (capacity factor) is comparable.
+Capacity factors are compared, not MW: GEM (operating, CC BY rows only) lists most but not all of a
+country's plants, while the weather signal (capacity factor) is comparable.
 
     python -m services.jobs.check_accuracy --log checks/accuracy.csv [--weather auto|<npz>] [--raw-out DIR]
 
@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data.sources import energy_charts, gppd
+from data.sources import energy_charts, gem
 from features.live_output import estimate_from_factors, served_rows, weather_factors
 from layers.plants import validate
 from services.jobs.build_globe import HIDDEN_COUNTRIES, load_weather
@@ -60,12 +60,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", default="checks/accuracy.csv")
     ap.add_argument("--weather", default="auto")
-    ap.add_argument("--gppd", default="data/raw/gppd/gppd.csv")
     ap.add_argument("--raw-out", default="data/raw/energy_charts")
     a = ap.parse_args()
     now = dt.datetime.now(dt.UTC)
-    gppd.fetch(a.gppd)
-    plants = validate(gppd.load(a.gppd))
+    plants = validate(gem.load())
     plants = plants[~plants["country_code"].isin(HIDDEN_COUNTRIES)].reset_index(drop=True)
     run = load_weather(a.weather)
     rows = []
