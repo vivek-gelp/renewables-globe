@@ -5,6 +5,8 @@ network stays a few MB. Every feature keeps its source and as-of date.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -78,3 +80,28 @@ def keep_inside(lines: pd.DataFrame, subs: pd.DataFrame, inside) -> tuple[pd.Dat
     hit = np.zeros(len(lines), dtype=bool)
     np.logical_or.at(hit, owner, inside(pts[:, 1], pts[:, 0]))
     return lines[hit].reset_index(drop=True), s.reset_index(drop=True)
+
+
+EXCLUSIONS = Path(__file__).parent / "exclusions.csv"
+
+
+def drop_foreign(lines: pd.DataFrame, subs: pd.DataFrame, in_foreign, exclusions: pd.DataFrame | None = None):
+    """Hide grid that is not India's although it lies inside India's outline (PoK, Aksai Chin).
+
+    Two rules, both needed: any line with a vertex in `in_foreign(lat, lon)` (Pakistan or China proper) is
+    dropped, and a reviewed list (exclusions.csv) catches stations and short lines wholly inside PoK or
+    Aksai Chin. Hidden, never relabelled. Returns (lines, subs, report).
+    """
+    ex = pd.read_csv(EXCLUSIONS) if exclusions is None else exclusions
+    ex_ids = set(ex["osm_id"])
+    foreign = np.zeros(len(lines), dtype=bool)
+    if len(lines):
+        owner = np.repeat(np.arange(len(lines)), lines["coords"].map(len).to_numpy())
+        pts = np.concatenate([np.asarray(c, dtype=float) for c in lines["coords"]])
+        np.logical_or.at(foreign, owner, in_foreign(pts[:, 1], pts[:, 0]))
+    drop_l = foreign | lines["osm_id"].isin(ex_ids).to_numpy()
+    drop_s = subs["osm_id"].isin(ex_ids).to_numpy()
+    report = {"count": int(drop_l.sum() + drop_s.sum()), "lines": int(drop_l.sum()), "substations": int(drop_s.sum()),
+              "by_rule": int(foreign.sum()), "osm_ids": sorted(lines.loc[drop_l, "osm_id"].tolist() + subs.loc[drop_s, "osm_id"].tolist()),
+              "reason": "inside India's outline but part of Pakistan's or China's grid (PoK, Aksai Chin)"}
+    return lines[~drop_l].reset_index(drop=True), subs[~drop_s].reset_index(drop=True), report

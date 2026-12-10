@@ -106,6 +106,10 @@ async function loadGrid() {
   map.on('mouseenter', 'grid-subs', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'grid-subs', () => { map.getCanvas().style.cursor = ''; });
   window.__gridReady = true;
+  const srcList = document.getElementById('sources');
+  if (srcList && gmeta) {
+    srcList.insertAdjacentHTML('beforeend', `<li><a href="${escapeHtml(gmeta.source.url)}" target="_blank" rel="noopener">${escapeHtml(gmeta.source.name)}</a>: ${escapeHtml(gmeta.source.licence)} (India grid layer)</li>`);
+  }
   const note = document.getElementById('grid-note');
   if (note && gmeta) {
     note.hidden = false;

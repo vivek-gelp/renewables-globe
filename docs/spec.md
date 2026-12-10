@@ -26,7 +26,7 @@ Site selection (version 1.1, states in this order: Tamil Nadu, Andhra Pradesh, G
 | 0 | World plants from GPPD -> clear-sky estimate in the browser -> globe with India boundary (PR 1) | Preview link + screenshot | 1 |
 | 1 | (PR 2) CTUIL: archive all margin PDFs since 2022 -> parse the Aug 2025 summary and 13 Aug 2026 Annex-C -> totals check -> match 90% to coordinates -> one readiness card on the globe | Totals check report, match rate, card on preview | 3 |
 | 2 | (PR 4) ECMWF 3-hourly weather factors -> browser estimate for every solar and wind plant -> daily capacity-factor check against Energy-Charts (Germany; India once a reachable source exists) | Accuracy table for 3 days on branch checks/accuracy | 2 |
-| 3 | OSM India lines and substations on the globe; substation click opens readiness card (PR 7: 22,895 lines and 3,069 substations at 220 kV+, 52 of 101 CTUIL substations linked) | Preview | 1 |
+| 3 | OSM India lines and substations on the globe; substation click opens readiness card (PR 7: 22,895 lines and 3,069 substations at 220 kV+, 37 of 101 CTUIL substations linked; PoK and Aksai Chin grid hidden) | Preview | 1 |
 | 4 | All ISTS substations with history chart, MW and hour inputs, data into Supabase, API | Preview | 3 |
 | 5 | Sign-in, watch, email on change | Test alert email | 2 |
 | 6 | Launch checklist: licences shown, dates shown, error tracking, analytics, report-wrong-data | Checklist ticked | 1 |
