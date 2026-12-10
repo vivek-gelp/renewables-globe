@@ -4,6 +4,15 @@
   "buildCommand": "bash scripts/vercel-build.sh",
   "outputDirectory": "dist",
   "headers": [
-    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=900, stale-while-revalidate=3600" }] }
-  ]
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=900, stale-while-revalidate=3600"
+        }
+      ]
+    }
+  ],
+  "ignoreCommand": "bash scripts/vercel-ignore.sh"
 }
