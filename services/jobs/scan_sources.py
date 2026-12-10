@@ -1,0 +1,218 @@
+"""Job: weekly scan of the source register, plus the served sources.json.
+
+    python -m services.jobs.scan_sources check    [--out scan_out]   # is every registered URL alive? did it change?
+    python -m services.jobs.scan_sources discover [--out scan_out]   # look for new sources not yet registered
+    python -m services.jobs.scan_sources export   [--out apps/web/public/data]  # sources/v1 JSON for the web and API
+
+check and discover run in GitHub Actions (.github/workflows/source-scan.yml), because Claude's cloud sessions
+cannot reach most of these hosts. They never edit data/registry/sources.csv: they write CSV reports that a
+person (or a Claude session) reviews, then good candidates are added to sources.csv in a normal PR.
+Read-only towards every site: GET requests only, one per URL, polite user agent, timeouts.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from data import registry
+
+UA = "renewables-globe-source-scan/1.0 (+https://github.com/vivek-gelp/renewables-globe)"
+TIMEOUT = 25
+MAX_BYTES = 2_000_000
+
+# CKAN portals searched for new datasets: (package_search URL, ISO3 or '' for many countries).
+CKAN_PORTALS = [
+    ("https://energydata.info/api/3/action/package_search", ""),
+    ("https://catalog.data.gov/api/3/action/package_search", "USA"),
+    ("https://open.canada.ca/data/api/3/action/package_search", "CAN"),
+    ("https://ckan.publishing.service.gov.uk/api/action/package_search", "GBR"),
+    ("https://api.neso.energy/api/3/action/package_search", "GBR"),
+    ("https://data.gov.au/data/api/3/action/package_search", "AUS"),
+    ("https://opendata.swiss/api/3/action/package_search", "CHE"),
+    ("https://dadosabertos.aneel.gov.br/api/3/action/package_search", "BRA"),
+    ("https://dados.ons.org.br/api/3/action/package_search", "BRA"),
+]
+CKAN_QUERIES = ["power plant", "transmission line", "substation", "solar farm", "wind farm", "generation capacity"]
+GITHUB_QUERIES = ["power plant database", "transmission grid dataset", "renewable capacity dataset",
+                  "solar farm locations", "interconnection queue data", "electricity grid open data"]
+ZENODO_QUERIES = ["power plant database", "transmission network dataset", "solar farm dataset", "wind farm dataset"]
+# Curated Markdown lists in the register whose links are read every week (row id; raw file is the row's api_docs).
+SEED_LISTS = ["awesome-grid-mapping", "emaps-data-sources"]
+STATUS_COLUMNS = ["id", "url", "checked_at", "http", "final_url", "fingerprint", "previous_fingerprint", "changed", "error"]
+
+
+def fetch(url: str, headers: dict | None = None) -> tuple[int, str, bytes, str]:
+    """(http status, final url, body, error). Never raises."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return r.status, r.geturl(), r.read(MAX_BYTES), ""
+    except urllib.error.HTTPError as e:
+        return e.code, url, b"", f"HTTP {e.code}"
+    except Exception as e:  # DNS, TLS, timeout
+        return 0, url, b"", type(e).__name__ + ": " + str(e)[:150]
+
+
+def fetch_json(url: str, headers: dict | None = None) -> dict:
+    code, _, body, err = fetch(url, {"Accept": "application/json", **(headers or {})})
+    if code != 200:
+        print(f"  skip {url}: {err or code}", file=sys.stderr)
+        return {}
+    try:
+        return json.loads(body)
+    except ValueError:
+        return {}
+
+
+def read_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path: Path, columns: list[str], rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=columns, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def check(rows: list[dict], out: Path, previous: Path | None = None) -> list[dict]:
+    """One GET per registered URL; compare a digit-free page hash with the last run."""
+    prev = {r["id"]: r for r in read_csv(previous)} if previous else {}
+    now = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+    def one(r):
+        code, final, body, err = fetch(r["url"])
+        fp = registry.fingerprint(body) if body else ""
+        old = prev.get(r["id"], {}).get("fingerprint", "")
+        return {"id": r["id"], "url": r["url"], "checked_at": now, "http": code, "final_url": final, "fingerprint": fp,
+                "previous_fingerprint": old, "changed": bool(fp and old and fp != old), "error": err}
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        status = list(ex.map(one, rows))
+    write_csv(out / "status.csv", STATUS_COLUMNS, status)
+    return status
+
+
+def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
+    known_urls = {r["url"].rstrip("/") for r in rows} | {r["api_docs"].rstrip("/") for r in rows if r["api_docs"]}
+    known_sites = {registry.site_key(u) for u in known_urls}
+    found: list[list[dict]] = []
+
+    # 1. Links on registered pages (data portals often link to their peers and new national portals).
+    def links(r):
+        code, final, body, _ = fetch(r["url"])
+        if code != 200 or not body:
+            return []
+        return registry.outbound_candidates(body.decode("utf-8", "replace"), final, known_sites, r["id"])
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        found.extend(ex.map(links, rows[:html_pages]))
+
+    # 2. Curated lists kept by others (new entries there are usually new national sources). The full lead list
+    #    is rewritten to out/leads.csv; leads not in the committed data/registry/leads.csv go in new_leads.csv.
+    names = registry.load_country_names()
+    leads: list[dict] = []
+    for r in rows:
+        if r["id"] in SEED_LISTS and r["api_docs"]:
+            code, _, body, _ = fetch(r["api_docs"])
+            if code == 200:
+                md = body.decode("utf-8", "replace")
+                leads.extend(registry.list_leads(md, r["id"], names))
+                found.append(registry.markdown_candidates(md, r["id"], known_sites, names))
+    if leads:
+        old = {lead["url"] for lead in registry.load_leads()}
+        write_csv(out / "leads.csv", registry.LEAD_COLUMNS, leads)
+        write_csv(out / "new_leads.csv", registry.LEAD_COLUMNS, [x for x in leads if x["url"] not in old])
+
+    # 3. Open-data portals (CKAN).
+    for portal, country in CKAN_PORTALS:
+        for q in CKAN_QUERIES:
+            url = portal + "?" + urllib.parse.urlencode({"q": q, "rows": 50, "sort": "metadata_modified desc"})
+            found.append(registry.ckan_candidates(fetch_json(url), portal, country, known_sites, known_urls))
+
+    # 4. GitHub repositories updated in the last 60 days.
+    since = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+    gh_headers = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}
+    for q in GITHUB_QUERIES:
+        url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
+            {"q": f"{q} pushed:>{since}", "sort": "updated", "per_page": 30})
+        found.append(registry.github_candidates(fetch_json(url, gh_headers), known_urls))
+
+    # 5. Zenodo records, newest first.
+    for q in ZENODO_QUERIES:
+        url = "https://zenodo.org/api/records?" + urllib.parse.urlencode({"q": q, "sort": "mostrecent", "size": 25})
+        found.append(registry.zenodo_candidates(fetch_json(url), known_urls))
+
+    candidates = registry.merge_candidates(found, known_sites)
+    write_csv(out / "candidates.csv", registry.CANDIDATE_COLUMNS, candidates)
+    return candidates
+
+
+def export(rows: list[dict], out: Path) -> dict:
+    doc = registry.served(rows, as_of=dt.date.today().isoformat(), leads=registry.load_leads())
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "sources.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    return doc
+
+
+def summary(status: list[dict], candidates: list[dict], new_leads: int = 0) -> str:
+    dead = [s for s in status if str(s["http"]) not in {"200", "301", "302"}]
+    changed = [s for s in status if str(s["changed"]) == "True"]
+    lines = [f"# Source scan {dt.date.today().isoformat()}", "",
+             f"- Registered URLs checked: {len(status)}; answering: {len(status) - len(dead)}; not answering: {len(dead)}",
+             f"- Changed since last scan: {len(changed)}", f"- New candidates: {len(candidates)}", f"- New leads in curated lists: {new_leads}", ""]
+    if dead:
+        lines += ["## Not answering", ""] + [f"- {s['id']}: {s['url']} ({s['error'] or s['http']})" for s in dead] + [""]
+    if changed:
+        lines += ["## Changed", ""] + [f"- {s['id']}: {s['url']}" for s in changed] + [""]
+    if candidates:
+        lines += ["## Top candidates", ""] + [f"- [{c['score']}] {c['url']} ({c['countries'] or '?'}, via {c['found_via']} "
+                                               f"{c['found_on']}): {c['title']}" for c in candidates[:40]]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("command", choices=["check", "discover", "export", "all", "leads"])
+    ap.add_argument("--lists", nargs="*", help="leads: local Markdown files as list_id=path (offline import)")
+    ap.add_argument("--register", default=str(registry.DEFAULT_PATH))
+    ap.add_argument("--out", default="scan_out")
+    ap.add_argument("--previous", help="status.csv from the last run, to detect changed pages")
+    a = ap.parse_args(argv)
+    rows = registry.validate(registry.load(a.register))  # an invalid register stops every command
+    out = Path(a.out)
+    if a.command == "leads":  # offline: rebuild data/registry/leads.csv from saved copies of the seed lists
+        names, leads = registry.load_country_names(), []
+        for spec in a.lists or []:
+            list_id, path = spec.split("=", 1)
+            leads.extend(registry.list_leads(Path(path).read_text(encoding="utf-8"), list_id, names))
+        write_csv(Path(a.out), registry.LEAD_COLUMNS, leads)
+        print(f"{len(leads)} leads -> {a.out}")
+        return 0
+    if a.command == "export":
+        doc = export(rows, out)
+        print(f"sources.json: {doc['count']} sources, {doc['lead_count']} leads")
+        return 0
+    status = check(rows, out, Path(a.previous) if a.previous else None) if a.command in {"check", "all"} else []
+    candidates = discover(rows, out) if a.command in {"discover", "all"} else []
+    new_leads = len(read_csv(out / "new_leads.csv"))
+    text = summary(status, candidates, new_leads)
+    (out / "summary.md").write_text(text)
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

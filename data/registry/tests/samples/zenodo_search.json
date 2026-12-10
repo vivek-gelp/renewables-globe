@@ -1,0 +1,4 @@
+{"hits": {"total": 2, "hits": [
+  {"links": {"self_html": "https://zenodo.org/records/1234567"}, "metadata": {"title": "Open power plant database for Southeast Asia", "keywords": ["power plant", "solar", "wind", "installed capacity"]}},
+  {"links": {"self_html": "https://zenodo.org/records/7654321"}, "metadata": {"title": "Bird migration counts", "keywords": ["ecology"]}}
+]}}
