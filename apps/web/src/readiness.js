@@ -20,7 +20,7 @@ export function renderReadiness(el, doc, hour = 'solar', query = '') {
   const list = subs.slice(0, 60).map((s) => {
     const c = s[hour];
     const trendTxt = c.trend_mw_per_month != null && c.trend_mw_per_month < 0
-      ? ` · falling ${mw(-c.trend_mw_per_month)}/month${c.months_to_full != null ? `, full in ~${c.months_to_full} months` : ''}` : '';
+      ? ` · falling ${mw(-c.trend_mw_per_month)}/month${c.months_to_full != null ? `, full in ~${c.months_to_full} months at that rate (from ${c.history.length} declarations)` : ''}` : '';
     return `<li class="card">${statusChip(c.status)} <b>${escapeHtml(s.display_name)}</b> <small>${escapeHtml(s.state || '')}</small>
       <div class="sub">${c.margin_mw != null ? `${mw(c.margin_mw)} ${hour === 'solar' ? 'solar-hour' : 'non-solar-hour'} margin` : 'Margin not yet determined'}${trendTxt}</div>
       <div class="sub">${c.reasons.map(escapeHtml).join('; ')} · <a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL ${escapeHtml(c.as_of)}, p.${c.source_page}</a></div></li>`;

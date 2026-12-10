@@ -52,6 +52,9 @@ def _margin_for(row: pd.Series, hour: str) -> float | None:
     return None if v is None or pd.isna(v) else float(v)
 
 
+FLAT_MW_PER_MONTH = 0.5  # slopes smaller than this are "no change", not a trend
+
+
 def trend_per_month(history: pd.DataFrame, value_col: str = "margin") -> float | None:
     h = history.dropna(subset=[value_col])
     if len(h) < 3:
@@ -60,8 +63,8 @@ def trend_per_month(history: pd.DataFrame, value_col: str = "margin") -> float |
     months = np.array([(d - t0).days / 30.44 for d in h["as_of"]])
     if months.max() - months.min() < 2:
         return None
-    slope = np.polyfit(months, h[value_col].to_numpy(dtype=float), 1)[0]
-    return float(slope)
+    slope = float(np.polyfit(months, h[value_col].to_numpy(dtype=float), 1)[0])
+    return 0.0 if abs(slope) < FLAT_MW_PER_MONTH else slope
 
 
 def card(history: pd.DataFrame, requested_mw: float = 50.0, hour: str = "solar", today: dt.date | None = None) -> dict:

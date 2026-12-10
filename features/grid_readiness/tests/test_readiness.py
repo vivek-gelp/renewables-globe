@@ -42,6 +42,15 @@ def test_trend_and_months_to_full():
     assert c["source_url"] == "u11" and len(c["history"]) == 11
 
 
+def test_flat_history_is_not_falling():
+    """Real case: Anantapur-II PS margin unchanged across the three 2026 declarations. Float noise in
+    the fit (slope about -1e-14) must not read as falling with months_to_full near 3e16."""
+    rows = [[d, 1500, 2000, None, None, None, "u", 1] for d in (D(2026, 8, 13), D(2026, 10, 1), D(2026, 11, 16))]
+    for hour in ("solar", "nonsolar"):
+        c = card(hist(rows), 50, hour, D(2026, 12, 10))
+        assert c["trend_mw_per_month"] == 0 and c["months_to_full"] is None
+
+
 def test_card_from_real_ctuil_history():
     """Three real Annex-C declarations (data/sources/ctuil/samples) for one substation."""
     from pathlib import Path
