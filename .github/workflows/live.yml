@@ -1,0 +1,61 @@
+# Live estimate: rebuild the site after each ECMWF run, and check accuracy once a day.
+# The site build (apps/web/scripts/vercel-build.sh) fetches the latest IFS run itself; this workflow
+# only triggers it through a Vercel deploy hook (secret VERCEL_DEPLOY_HOOK, production branch).
+name: live
+permissions:
+  contents: read
+on:
+  schedule:
+    - cron: "40 3,9,15,21 * * *"   # IFS runs 00/06/12/18 UTC are published about 7-9 h later
+    - cron: "10 22 * * *"          # daily accuracy check
+  workflow_dispatch:
+    inputs:
+      job: { description: "refresh or check", default: refresh }
+jobs:
+  refresh:
+    if: github.event.schedule != '10 22 * * *' && (github.event_name != 'workflow_dispatch' || inputs.job == 'refresh')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a production rebuild (fetches the latest ECMWF run)
+        env: { HOOK: "${{ secrets.VERCEL_DEPLOY_HOOK }}" }
+        run: |
+          if [ -z "$HOOK" ]; then echo "::warning::VERCEL_DEPLOY_HOOK not set; nothing to trigger"; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "rebuild triggered"
+  check:
+    if: github.event.schedule == '10 22 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the log to the checks/accuracy branch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[weather]" eccodes
+      - name: Restore the accuracy log
+        run: |
+          git fetch origin checks/accuracy:checks-accuracy 2>/dev/null && git show checks-accuracy:checks/accuracy.csv > /tmp/accuracy.csv || true
+          mkdir -p checks && [ -s /tmp/accuracy.csv ] && cp /tmp/accuracy.csv checks/accuracy.csv || true
+      - run: python -m services.jobs.check_accuracy --log checks/accuracy.csv
+      - name: Summary
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import pandas as pd
+          d = pd.read_csv("checks/accuracy.csv").tail(12)
+          print("## Accuracy, last rows\n")
+          print("```\n" + d.to_string(index=False) + "\n```")
+          PY
+      - name: Commit log and raw responses to the checks/accuracy branch
+        run: |
+          git config user.name "checks-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp checks/accuracy.csv /tmp/accuracy.csv
+          cp -r data/raw/energy_charts /tmp/ec_raw
+          git checkout --orphan checks-new
+          git rm -rfq . > /dev/null
+          if git rev-parse -q --verify checks-accuracy > /dev/null; then git checkout checks-accuracy -- . ; fi
+          mkdir -p checks data/raw/energy_charts
+          cp /tmp/accuracy.csv checks/accuracy.csv
+          cp /tmp/ec_raw/* data/raw/energy_charts/
+          git add -f checks data/raw/energy_charts
+          git commit -qm "Accuracy check $(date -u +%F)"
+          git push -f origin checks-new:checks/accuracy

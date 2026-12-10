@@ -5,8 +5,8 @@ Deliberately simple and explainable (v1 method 'clearsky-v1' / 'nwp-v1'):
   clear-sky GHI: Haurwitz model, GHI = 1098 * cos(z) * exp(-0.057 / cos(z))
   PV output: P = P_dc * (POA_proxy / 1000) * PR * temp_factor, clipped at AC capacity
              POA_proxy = GHI * tilt_gain(lat) for fixed-tilt (most Indian utility plants are fixed or 1-axis)
-Per-plant detailed modelling (pvlib, real tilt/azimuth/tracker) belongs to shared/pv-model, owned by
-the plant operations product.
+Per-plant detailed modelling (real tilt, azimuth, trackers) belongs to the plant operations product,
+in its own repo; no code is shared between product repos.
 """
 from __future__ import annotations
 

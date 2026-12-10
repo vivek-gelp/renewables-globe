@@ -3,6 +3,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import countries from './data/countries_ne_ind.json';
 import { currentHour, estimateClearsky } from './clearsky.js';
 import { renderReadiness } from './readiness.js';
+import { estimateRow, weatherFor } from './weather.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -36,34 +37,47 @@ const CAP_SQRT = ['sqrt', ['coalesce', ['get', 'capacity_ac_mw'], 1]];
 const LIVE_SCALE = ['case', ['in', ['get', 'technology'], ['literal', ['solar', 'wind']]], 1, 0.45];
 const techMatch = ['match', ['get', 'technology'], ...Object.entries(TECH_COLORS).flat(), '#adb5bd'];
 
-// Fill est_mw / est_cf on every solar plant for the hour ending at validAt. Returns country totals.
-function applyEstimates(plants, validAt) {
+// Fill est_mw / est_cf on every solar and wind plant for the hour ending at validAt, from the
+// ECMWF factors when they cover this hour, else clear-sky (solar only). Rows are numbered in served
+// order over solar and wind plants with capacity, as in features/live_output/factors.py.
+// Returns { totals by country, method actually used }.
+function applyEstimates(meta, plants, validAt, wxBytes) {
+  const wx = weatherFor(meta, wxBytes, validAt);
   const totals = {};
+  let row = -1;
   for (const f of plants.features) {
     const p = f.properties;
-    if (p.technology !== 'solar' || !(p.capacity_ac_mw > 0)) continue;
+    if (!(p.technology === 'solar' || p.technology === 'wind') || !(p.capacity_ac_mw > 0)) continue;
+    row += 1;
     const [lon, lat] = f.geometry.coordinates;
-    const est = estimateClearsky(lat, lon, p.capacity_ac_mw, validAt);
+    let est = null;
+    if (wx) est = estimateRow(p.technology, lat, lon, p.capacity_ac_mw, row, validAt, wx);
+    else if (p.technology === 'solar') est = estimateClearsky(lat, lon, p.capacity_ac_mw, validAt);
+    if (est == null) { delete p.est_mw; delete p.est_cf; continue; }
     p.est_mw = Math.round(est * 100) / 100;
     p.est_cf = Math.round((est / p.capacity_ac_mw) * 1000) / 1000;
     totals[p.country_code] = (totals[p.country_code] || 0) + est;
   }
-  return totals;
+  return { totals, method: wx ? meta.weather.method : 'clearsky-v1', run: wx ? wx.run : null };
 }
 
 // data loads in parallel with the map, so the panel works even where WebGL is slow
+const loadWeather = (meta) => (meta.weather
+  ? fetch(`${DATA}/${meta.weather.file}`).then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => (b ? new Uint8Array(b) : null)).catch(() => null)
+  : Promise.resolve(null));
 const dataReady = Promise.all([
   fetch(`${DATA}/meta.json`).then((r) => r.json()),
   fetch(`${DATA}/plants.geojson`).then((r) => r.json()),
-]).then(([meta, plants]) => {
+]).then(async ([meta, plants]) => {
+  const wxBytes = await loadWeather(meta);
   const validAt = currentHour();
-  const totals = applyEstimates(plants, validAt);
-  renderPanel(meta, plants, validAt, totals);
-  return [meta, plants];
+  const est = applyEstimates(meta, plants, validAt, wxBytes);
+  renderPanel(meta, plants, validAt, est);
+  return [meta, plants, wxBytes];
 });
 
 async function load() {
-  const [meta, plants] = await dataReady;
+  const [meta, plants, wxBytes] = await dataReady;
 
   map.addSource('plants', {
     type: 'geojson',
@@ -99,8 +113,9 @@ async function load() {
 
   map.on('click', 'plants', (e) => {
     const p = e.features[0].properties;
+    const label = plants.__method === 'clearsky-v1' ? 'Clear-sky estimate this hour' : 'Estimated output this hour';
     const est = p.est_mw != null && p.est_mw !== 'null'
-      ? `<div class="est">Clear-sky estimate this hour: ${mw(+p.est_mw)} (${Math.round(+p.est_cf * 100)}% of capacity)</div>` : '';
+      ? `<div class="est">${label}: ${mw(+p.est_mw)} (${Math.round(+p.est_cf * 100)}% of capacity)</div>` : '';
     const src = meta.sources.find((s) => s.source_id === p.source_id);
     new maplibregl.Popup({ closeButton: false, maxWidth: '300px' })
       .setLngLat(e.lngLat)
@@ -122,9 +137,9 @@ async function load() {
     const validAt = currentHour();
     if (validAt.getTime() === plants.__validAt) return;
     plants.__validAt = validAt.getTime();
-    const totals = applyEstimates(plants, validAt);
+    const est = applyEstimates(meta, plants, validAt, wxBytes);
     map.getSource('plants').setData(plants);
-    renderPanel(meta, plants, validAt, totals);
+    renderPanel(meta, plants, validAt, est);
   }, REFRESH_MS);
   plants.__validAt = currentHour().getTime();
 
@@ -134,7 +149,8 @@ async function load() {
   });
 }
 
-function renderPanel(meta, plants, validAt, totals) {
+function renderPanel(meta, plants, validAt, { totals, method, run }) {
+  plants.__method = method;
   document.getElementById('when').textContent =
     `Hour ending ${validAt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })} (your time)`;
   const totalNow = Object.values(totals).reduce((a, v) => a + v, 0);
@@ -142,7 +158,7 @@ function renderPanel(meta, plants, validAt, totals) {
   document.getElementById('stats').innerHTML = `
     <div class="stat"><b>${meta.plants.toLocaleString()}</b><span>plants shown</span></div>
     <div class="stat"><b>${mw(cap)}</b><span>capacity</span></div>
-    <div class="stat"><b>${mw(totalNow)}</b><span>solar now, clear-sky estimate</span></div>
+    <div class="stat"><b>${mw(totalNow)}</b><span>${method === 'clearsky-v1' ? 'solar now, clear-sky estimate' : 'solar and wind now, estimated'}</span></div>
     <div class="stat"><b>${(meta.by_technology.solar || 0).toLocaleString()}</b><span>solar plants</span></div>`;
   document.getElementById('legend').innerHTML = Object.entries(TECH_COLORS)
     .filter(([k]) => meta.by_technology[k])
@@ -150,7 +166,10 @@ function renderPanel(meta, plants, validAt, totals) {
   document.getElementById('top').innerHTML = Object.entries(totals)
     .sort((a, b) => b[1] - a[1]).slice(0, 8)
     .map(([c, v]) => `<li>${escapeHtml(c)}<span>${mw(v)}</span></li>`).join('');
-  document.getElementById('method').textContent = methodLabel(meta.estimate.method);
+  const stale = meta.weather && method === 'clearsky-v1'
+    ? ' The weather forecast on file does not cover this hour, so the clear-sky estimate is shown instead.' : '';
+  const runNote = run ? ` Forecast run: ${new Date(run).toUTCString().replace(' GMT', ' UTC')}.` : '';
+  document.getElementById('method').textContent = methodLabel(method) + runNote + stale;
   document.getElementById('sources').innerHTML = meta.sources
     .map((s) => `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.name)}</a>: ${escapeHtml(s.licence)}</li>`).join('')
     + (meta.hidden_countries?.length ? `<li>Not shown: ${meta.hidden_countries.map(escapeHtml).join(', ')} (national rules on publishing grid and plant locations)</li>` : '');

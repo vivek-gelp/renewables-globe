@@ -15,6 +15,7 @@ test('age label marks stale data', () => {
 
 test('clear-sky is labelled as an upper bound', () => {
   assert.match(methodLabel('clearsky-v1'), /upper bound/i);
+  assert.match(methodLabel('ecmwf-ifs-v1'), /India accuracy is not yet checked/);
 });
 
 test('escapeHtml neutralises markup in any field', () => {
