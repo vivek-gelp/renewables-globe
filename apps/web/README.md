@@ -24,6 +24,8 @@ maplibre-gl (BSD-3), vite (MIT), Natural Earth India point-of-view outlines (pub
 
 Blank globe with a console error: check `public/data` exists and the MapLibre worker URL. Style errors name the layer and property.
 
+A push that made no Vercel deployment: `scripts/vercel-ignore.sh` skips job data branches (`spike/*`, `spike-results/*`, `source-scan*/*`, `checks/*`) to stay under the free plan's 100 deployments a day. Every other branch and main still build.
+
 ## Data freshness
 
 Shows the as-of date of every record and the hour of the estimate. The estimate never goes stale between deploys.
