@@ -24,7 +24,7 @@ numpy, pandas. Plant-level modelling for the plant product lives in that product
 
 ## How it fails
 
-No weather, a stale run (over 30 h) or an hour outside the forecast window: the app falls back to clear-sky (solar only), labelled as an upper bound, and says why. Clearness is only computed where the clear-sky interval mean is at least 20 W/m2; at dawn and dusk the ratio is noisy. Naive datetimes raise.
+No weather, a stale run (over 30 h) or an hour outside the forecast window: the app falls back to clear-sky (solar only), labelled as an upper bound, and says why. Clearness is only computed where the clear-sky interval mean is at least 20 W/m2; at dawn and dusk the ratio is noisy, so those hours use kt = 1 (the clear-sky upper bound, a small share of daily energy) and the app's method note says so. Naive datetimes raise.
 
 ## Data freshness
 

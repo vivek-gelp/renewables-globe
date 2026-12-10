@@ -27,7 +27,7 @@ export function ageLabel(isoDate, now = new Date()) {
 
 export function methodLabel(method) {
   if (method === 'clearsky-v1') return 'Clear-sky estimate: what solar plants would make under a cloudless sky this hour, recomputed in your browser as the hour turns. It is an upper bound, and wind is not estimated yet. A weather-based estimate replaces it in a later release.';
-  if (method && method.startsWith('ecmwf-ifs')) return 'Estimate from ECMWF IFS open-data forecast (irradiance, temperature, 100 m wind) and each plant\'s capacity. Not metered output.';
+  if (method && method.startsWith('ecmwf-ifs')) return 'Estimate from the ECMWF IFS open-data forecast (3-hourly irradiance and 100 m wind) and each plant\'s capacity, recomputed in your browser every hour. Not metered output. Checked daily against actual output in Germany; India accuracy is not yet checked. At dawn and dusk, solar shows the clear-sky value.';
   return 'Estimate method unknown.';
 }
 

@@ -3,7 +3,7 @@
 # only triggers it through a Vercel deploy hook (secret VERCEL_DEPLOY_HOOK, production branch).
 name: live
 permissions:
-  contents: write
+  contents: read
 on:
   schedule:
     - cron: "40 3,9,15,21 * * *"   # IFS runs 00/06/12/18 UTC are published about 7-9 h later
@@ -24,6 +24,8 @@ jobs:
   check:
     if: github.event.schedule == '10 22 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job == 'check')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the log to the checks/accuracy branch
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
