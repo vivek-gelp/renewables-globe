@@ -15,7 +15,7 @@ jobs:
       - run: python scripts/check_readmes.py
       - run: python -m pytest -q
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.57 has no chromium build for ubuntu 26.04 yet
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
