@@ -1,0 +1,5 @@
+{"success": true, "result": {"count": 3, "results": [
+  {"name": "electricity-transmission-network-kenya", "title": "Kenya - Electricity Transmission Network", "notes": "Existing and planned transmission lines and substations from KETRACO.", "url": ""},
+  {"name": "solar-pv-installations-nairobi", "title": "Solar PV installed capacity by county", "notes": "Installed capacity of solar power plants.", "url": "https://example-utility.co.ke/data/solar"},
+  {"name": "school-locations", "title": "School locations", "notes": "Primary schools.", "url": ""}
+]}}

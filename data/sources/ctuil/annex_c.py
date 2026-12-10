@@ -129,6 +129,11 @@ def parse_tables(pages: list[list[list[list]]]) -> dict:
                     elif f != "name":
                         rec[f] = (cells.get(f) or "").strip() or None
                 low = name.lower()
+                # page titles ("Details of solar and non-solar hour access...", "(Date: 13.08.2026)")
+                # repeat on every page of some PDFs and land in the name column: no region, no numbers
+                if not rec.get("region") and all(rec.get(f) is None for f in mapping.values() if f in NUMERIC) \
+                        and low not in ("total",) and not low.startswith(("subtotal", "sub-total")):
+                    continue
                 if low == "total":
                     total = rec
                 elif low.startswith("subtotal") or low.startswith("sub-total"):

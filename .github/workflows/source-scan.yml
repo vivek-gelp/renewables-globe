@@ -1,0 +1,44 @@
+# Weekly scan of the source register (data/registry): is every registered site still answering, did it change,
+# and are there new grid or plant data sources (curated lists, links on registered pages, CKAN portals, GitHub,
+# Zenodo)? Runs here because Claude's cloud sessions cannot reach most of these hosts. Never edits the register:
+# results are committed to the source-scan-results/latest branch, and a person adds good finds in a normal PR.
+name: source-scan
+permissions:
+  contents: write  # results are pushed to a results branch (artifacts can't be read from Claude's sessions)
+on:
+  schedule:
+    - cron: "30 2 * * 1"  # Mondays 02:30 UTC = 08:00 IST
+  workflow_dispatch:
+  push:
+    branches: ['source-scan/**']  # pushing a source-scan/* branch runs it without a merge to main
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Previous results (for change detection)
+        run: |
+          git fetch --depth=1 origin source-scan-results/latest && git show FETCH_HEAD:scan_out/status.csv > previous_status.csv || true
+      - name: Check every registered URL and look for new sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # GitHub search rate limit only; read-only use
+        run: |
+          PREV=""; [ -s previous_status.csv ] && PREV="--previous previous_status.csv"
+          python -m services.jobs.scan_sources all --out scan_out $PREV
+          cat scan_out/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: source-scan, path: scan_out }
+      - name: Commit results to source-scan-results/latest
+        if: always()
+        run: |
+          git config user.name "source-scan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b source-scan-results/latest
+          git add -f scan_out
+          git commit -m "Source scan results from ${GITHUB_SHA::7} ($(date -u +%F))" || exit 0
+          git push -f origin source-scan-results/latest

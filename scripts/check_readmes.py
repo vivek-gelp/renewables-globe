@@ -4,7 +4,7 @@ from pathlib import Path
 
 REQUIRED = ["Purpose", "Inputs", "Outputs", "How to run and test", "Depends on", "How it fails", "Data freshness", "Owner and status"]
 PARENTS = ["data/sources", "layers", "features", "apps", "services", "shared"]
-SINGLE = ["data/schema", "infra"]
+SINGLE = ["data/schema", "data/registry", "infra"]
 SKIP = {"tests", "samples", "__pycache__", "node_modules", "dist", "public", "src"}
 
 

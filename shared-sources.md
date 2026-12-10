@@ -1,5 +1,7 @@
 # Shared source register
 
+Per-country websites (where each country publishes grid and plant data) are in `data/registry/` (sources/v1). This file keeps the detailed licence findings.
+
 One line per source checked by any idea thread. Licence column says what was actually read.
 
 | Source | Used by | Licence finding | Checked |

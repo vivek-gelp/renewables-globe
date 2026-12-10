@@ -9,7 +9,7 @@ from data.sources.ctuil import classify, date_in_name, list_pdfs, parse_pdf, par
 SAMPLES = Path(__file__).parents[1] / "samples"
 # as_of, substation rows, India-wide solar-hour and non-solar-hour margin printed in the Total row
 EXPECTED = {
-    "7f83d9f79dbaeac7.pdf": (dt.date(2026, 8, 13), 109, 22424, 116988),
+    "7f83d9f79dbaeac7.pdf": (dt.date(2026, 8, 13), 101, 22424, 116988),  # title repeated per page is not a row
     "466c1091ebea578c.pdf": (dt.date(2026, 10, 1), 102, 18098, 116425),
     "cb7fba27fcdb69f4.pdf": (dt.date(2026, 11, 16), 101, 9163, 87758),
 }
@@ -28,6 +28,12 @@ def test_real_pdf_parses_and_matches_its_own_totals(parsed):
     assert r["checks"]["ok"], r["checks"]
     assert r["total"]["margin_solar_mw"] == solar_total
     assert r["total"]["margin_nonsolar_mw"] == nonsolar_total
+
+
+def test_repeated_page_titles_are_not_substations(parsed):
+    _, r = parsed
+    junk = [x["name"] for x in r["rows"] if x["name"].startswith(("Details of", "(Date"))]
+    assert junk == []
 
 
 def test_real_pdf_known_row(parsed):

@@ -22,7 +22,7 @@ numpy, pandas.
 
 ## How it fails
 
-No declaration in 180 days gives grey, never green. Fewer than 3 points or under 2 months gives no trend.
+No declaration in 180 days gives grey, never green. Fewer than 3 points or under 2 months gives no trend. A slope under 0.5 MW/month counts as flat (0), so float noise on an unchanged margin never reads as falling. The app says how many declarations a "full in N months" rests on.
 
 ## Data freshness
 

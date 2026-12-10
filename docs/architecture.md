@@ -15,4 +15,12 @@ milestone-2-weather: data/sources/ecmwf_open -> layers/weather -> features/live_
 ```
 
 Tier order (checked by `scripts/check_imports.py`): shared <- data/sources <- layers <- features <- services. Apps read served files only.
+
+Source register (tier 1, `data/registry`): per-country websites for grid and plant data, plus leads from curated lists.
+
+```
+data/registry/{sources,leads}.csv -> services/jobs/scan_sources export -> apps/web/public/data/sources.json (sources/v1)
+                                  -> services/jobs/scan_sources all (weekly, .github/workflows/source-scan.yml) -> branch source-scan-results/latest
+```
+
 Raw data: `data/raw/<source>/` (gitignored). Served data: `apps/web/public/data/` now, Supabase + CDN tiles later. The plants column names are the contract with the other product repos.
