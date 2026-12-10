@@ -27,3 +27,23 @@ jobs:
           git add -f spike_ctuil data/raw/ctuil
           git commit -m "CTUIL spike results from ${GITHUB_SHA::7}" || exit 0
           git push -f origin "$B"
+
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[weather]" eccodes
+      - run: python -c "import cfgrib, eccodes; print('eccodes', eccodes.__version__)"
+      - run: python -m services.jobs.weather_spike --out spike_weather
+      - name: Commit results to a spike-results branch
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}-weather"
+          git checkout -b "$B"
+          git add -f spike_weather
+          git commit -m "Weather spike results from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"
