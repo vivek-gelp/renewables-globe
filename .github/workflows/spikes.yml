@@ -3,6 +3,8 @@
 name: spikes
 on:
   workflow_dispatch:
+  push:
+    branches: ['spike/**']  # pushing a spike branch runs it without a merge to main
 jobs:
   ctuil:
     runs-on: ubuntu-latest
