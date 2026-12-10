@@ -1,7 +1,7 @@
 """Job: build the data the globe serves. Safe to re-run; records what it read and when.
 
     python -m services.jobs.build_globe --gppd data/raw/gppd/gppd.csv [--gem data/raw/gem/GIPT.xlsx --gem-as-of 2026-09-01]
-                                        [--ifs data/raw/ecmwf/<run>/ifs.grib2] [--out apps/globe/public/data]
+                                        [--ifs data/raw/ecmwf/<run>/ifs.grib2] [--out apps/web/public/data]
 
 Steps: sources -> layers/plants (validate) -> features/live_output (estimate for the current hour)
 -> served files (GeoJSON + meta.json). Fails, and publishes nothing, if validation fails.
@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--gem-as-of")
     ap.add_argument("--ifs")
     ap.add_argument("--at", help="ISO time UTC, default = this hour")
-    ap.add_argument("--out", default="apps/globe/public/data")
+    ap.add_argument("--out", default="apps/web/public/data")
     a = ap.parse_args()
     at = dt.datetime.fromisoformat(a.at).replace(tzinfo=dt.UTC) if a.at else None
     meta = build(a.gppd, a.out, a.gem, a.gem_as_of, a.ifs, at)

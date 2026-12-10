@@ -34,7 +34,6 @@ jobs:
           npm test
           npm run build
           npx playwright install --with-deps chromium
-          ls -la public/data dist/data
           (npx vite preview --port 4173 --strictPort &) && sleep 5
           curl -sS -o /dev/null -w 'meta.json %{http_code} %{content_type}\n' http://localhost:4173/data/meta.json
           npm run smoke -- smoke.png
