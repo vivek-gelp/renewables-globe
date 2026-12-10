@@ -1,7 +1,7 @@
 """Decode ECMWF/GFS GRIB into hourly WeatherGrid objects (the one weather feed for every product).
 
-ssrd is accumulated from the run start in J/m2, so hourly mean GHI (W/m2) for the hour ending at
-step s is (ssrd[s] - ssrd[s-1]) / 3600. Longitudes are shifted to [-180, 180) and latitudes sorted
+ssrd is accumulated from the run start in J/m2, so mean GHI (W/m2) over the interval ending at
+step s is (ssrd[s] - ssrd[s-1]) / (seconds between the steps); IFS open data steps are 3-hourly. Longitudes are shifted to [-180, 180) and latitudes sorted
 ascending, which is what features/live_output.WeatherGrid expects.
 """
 from __future__ import annotations
@@ -12,9 +12,13 @@ from pathlib import Path
 import numpy as np
 
 
-def hourly_from_accumulated(acc: np.ndarray) -> np.ndarray:
-    """acc shaped (steps, ...) in J/m2 since run start -> mean W/m2 for each hour ending at step 1..n."""
-    rate = np.diff(acc, axis=0) / 3600.0
+def hourly_from_accumulated(acc: np.ndarray, steps_h: np.ndarray | None = None) -> np.ndarray:
+    """acc shaped (steps, ...) in J/m2 since run start -> mean W/m2 over each interval ending at step 1..n.
+
+    steps_h gives the step hours (IFS open data is 3-hourly); default assumes hourly steps.
+    """
+    dt_s = np.ones(acc.shape[0] - 1) * 3600.0 if steps_h is None else np.diff(np.asarray(steps_h, float)) * 3600.0
+    rate = np.diff(acc, axis=0) / dt_s.reshape((-1,) + (1,) * (acc.ndim - 1))
     return np.clip(rate, 0, None)
 
 
@@ -45,7 +49,7 @@ def load_ifs(grib_path: str | Path):
     lats = ssrd.latitude.values
     lons = ssrd.longitude.values
     steps_h = (ssrd.step.values / np.timedelta64(1, "h")).astype(int)
-    ghi_h = hourly_from_accumulated(ssrd["ssrd"].values)
+    ghi_h = hourly_from_accumulated(ssrd["ssrd"].values, steps_h)
     for k in range(1, len(steps_h)):
         _, _, ghi = normalise_grid(lats, lons, ghi_h[k - 1])
         _, _, t2m = normalise_grid(lats, lons, t2["t2m"].values[k] - 273.15)

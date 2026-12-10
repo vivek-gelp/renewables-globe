@@ -15,3 +15,8 @@ def test_normalise_grid_sorts_and_wraps():
     la, lo, g = normalise_grid(lats, lons, f)
     assert la.tolist() == [0.0, 10.0] and lo.tolist() == [-180.0, -90.0, 0.0, 90.0]
     assert g[0].tolist() == [6.0, 7.0, 4.0, 5.0]
+
+
+def test_three_hourly_steps():
+    acc = np.array([[0.0], [3 * 3600 * 200.0], [6 * 3600 * 300.0]])
+    assert hourly_from_accumulated(acc, np.array([0, 3, 6]))[:, 0].tolist() == [200.0, 400.0]

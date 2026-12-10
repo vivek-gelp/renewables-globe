@@ -2,7 +2,7 @@
 
 Licence: CC BY 4.0 since 1 Oct 2025 (https://www.ecmwf.int/node/29328). Attribution required.
 Runs 00/06/12/18 UTC; open data appears ~7-9 h after the run time. We fetch the latest run's
-first 24 hourly steps of: ssrd (surface solar radiation downwards, accumulated J/m2),
+first 24 h, 3-hourly steps of: ssrd (surface solar radiation downwards, accumulated J/m2),
 2t (2 m temperature, K), 100u / 100v (100 m wind, m/s).
 
 Needs `pip install ecmwf-opendata` (fetch) and `cfgrib` + eccodes (decode, in layers/weather).

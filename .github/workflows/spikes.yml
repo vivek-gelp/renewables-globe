@@ -1,6 +1,8 @@
 # Gate-5 spikes that need network access this repo's cloud sessions do not have.
 # Run by hand (Actions tab -> spikes -> Run workflow). Results come back as artifacts.
 name: spikes
+permissions:
+  contents: write  # results are committed to a spike-results/* branch (artifacts can't be read from Claude's sessions)
 on:
   workflow_dispatch:
   push:
@@ -18,6 +20,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ctuil-spike, path: "spike_ctuil\ndata/raw/ctuil" }
+      - name: Commit results to spike-results branch
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}-${{ github.job }}"
+          git checkout -b "$B"
+          git add -f spike_ctuil data/raw/ctuil
+          git commit -m "Spike results (${{ github.job }}) from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"
   live-output:
     runs-on: ubuntu-latest
     steps:
@@ -35,3 +47,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: live-output-spike, path: spike_live/meta.json }
+      - name: Commit results to spike-results branch
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}-${{ github.job }}"
+          git checkout -b "$B"
+          git add -f spike_live/meta.json
+          git commit -m "Spike results (${{ github.job }}) from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"
