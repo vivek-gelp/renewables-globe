@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The globe web app: MapLibre globe with plants coloured by technology and lit by estimated output, popups with source and record age, sources panel, report-wrong-data link.
+The globe web app: MapLibre globe with plants coloured by technology and lit by estimated output, popups with source and record age, sources panel, and a report-wrong-data email link (shown only when `VITE_REPORT_EMAIL` is set; the repo is private, so visitors cannot file issues).
 
 ## Inputs
 
-`public/data/plants.geojson` and `public/data/meta.json` built by `services/jobs/build_globe.py` (later: vector tiles and the API).
+`public/data/plants.geojson` and `public/data/meta.json` built by `services/jobs/build_globe.py`; country outlines in `src/data/`. The clear-sky estimate for the current hour is computed in the browser (`src/clearsky.js`) and refreshed as the hour turns.
 
 ## Outputs
 
@@ -18,7 +18,7 @@ Static site for Vercel (`vercel.json`, build script `scripts/vercel-build.sh` re
 
 ## Depends on
 
-maplibre-gl (BSD-3), topojson-client (ISC), world-atlas (ISC, Natural Earth public domain), vite (MIT).
+maplibre-gl (BSD-3), vite (MIT), Natural Earth India point-of-view outlines (public domain, `src/data/README.md`).
 
 ## How it fails
 
@@ -26,7 +26,7 @@ Blank globe with a console error: check `public/data` exists and the MapLibre wo
 
 ## Data freshness
 
-Shows the as-of date of every record and the hour of the estimate.
+Shows the as-of date of every record and the hour of the estimate. The estimate never goes stale between deploys.
 
 ## Owner and status
 

@@ -26,7 +26,11 @@ export function ageLabel(isoDate, now = new Date()) {
 }
 
 export function methodLabel(method) {
-  if (method === 'clearsky-v1') return 'Clear-sky estimate: what solar plants would make under a cloudless sky this hour. Upper bound; weather-based estimate replaces it when the ECMWF feed runs.';
+  if (method === 'clearsky-v1') return 'Clear-sky estimate: what solar plants would make under a cloudless sky this hour, recomputed in your browser as the hour turns. It is an upper bound, and wind is not estimated yet. A weather-based estimate replaces it in a later release.';
   if (method && method.startsWith('ecmwf-ifs')) return 'Estimate from ECMWF IFS open-data forecast (irradiance, temperature, 100 m wind) and each plant\'s capacity. Not metered output.';
   return 'Estimate method unknown.';
+}
+
+export function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }

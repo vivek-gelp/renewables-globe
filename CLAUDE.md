@@ -15,16 +15,17 @@ A free, live 3D globe of the world's renewable plants (estimated output now, per
 - Import a folder only through its `__init__.py` (Python) or `src/` entry (web), never its internals.
 - A feature can be removed by deleting its folder; each feature has an `ENABLED` switch.
 - Tests and sample data live in the folder they test.
-- Every unit folder has a README with: Purpose; Inputs; Outputs; How to run and test; Depends on; How it fails; Data freshness; Owner and status. `python scripts/check_readmes.py` enforces this in CI. Update the README in the same PR as the code.
+- Every unit folder has a README with: Purpose; Inputs; Outputs; How to run and test; Depends on; How it fails; Data freshness; Owner and status. `python scripts/check_readmes.py` and `python scripts/check_imports.py` (tier order and entry-file imports) enforce this in CI. Update the README in the same PR as the code.
 
 ## Run and test
 ```
 pip install -e ".[dev]"
 python -m pytest -q
 python scripts/check_readmes.py
+python scripts/check_imports.py
 ruff check .
-# build served data (needs data/raw/gppd/gppd.csv, see data/sources/gppd/README.md)
-python -m services.jobs.build_globe --gppd data/raw/gppd/gppd.csv
+python -m services.jobs.build_globe            # fetches pinned GPPD if missing
+python scripts/make_clearsky_fixture.py        # Python reference for the browser estimate
 cd apps/web && npm ci && npm run build && npm test && npm run dev
 ```
 
@@ -33,6 +34,7 @@ cd apps/web && npm ci && npm run build && npm test && npm run dev
 - Every parser and calculation has tests with real sample files; one smoke test per screen; a bug fix starts with a failing test.
 - Secrets only in environment settings (GitHub secrets, Vercel, Supabase), never in the repo.
 - Every PR gets a preview link; production changes only by merging to main.
+- Maps of India use the India point-of-view boundary (`apps/web/src/data/README.md`); never a default world outline.
 - Data: raw, cleaned and served data kept apart; raw files stored untouched with fetch date and URL; validate counts, required fields and ranges on ingest and stop on failure; every record shows its source and as-of date; stale data must look stale; PDF extraction is checked against the PDF's own totals.
 - A milestone is done when tests pass and the deployed preview shows it, with a link or screenshot.
 - One thread per milestone, started from `docs/spec.md` and the dossier.

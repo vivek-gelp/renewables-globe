@@ -10,11 +10,11 @@ Raw files under `data/raw/`.
 
 ## Outputs
 
-`apps/web/public/data/*` now; Supabase tables once connected.
+`apps/web/public/data/plants.geojson` and `meta.json`. No estimate is frozen in them; the browser computes the current hour.
 
 ## How to run and test
 
-`python -m services.jobs.build_globe --gppd data/raw/gppd/gppd.csv`
+`python -m services.jobs.build_globe` (fetches the pinned GPPD file if missing); `python -m pytest services/jobs`.
 
 ## Depends on
 

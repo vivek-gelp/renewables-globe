@@ -6,7 +6,7 @@ WRI Global Power Plant Database adapter. Bootstrap plants source so the globe wo
 
 ## Inputs
 
-`global_power_plant_database.csv` from the WRI GitHub repo (URL in `adapter.py`), saved untouched to `data/raw/gppd/`.
+`global_power_plant_database.csv` from the WRI GitHub repo at a pinned commit, checked against a pinned sha256 (`COMMIT`, `SHA256` in `adapter.py`), saved untouched to `data/raw/gppd/`.
 
 ## Outputs
 
@@ -22,7 +22,7 @@ pandas, `shared/py/ids`.
 
 ## How it fails
 
-Column rename upstream gives a KeyError naming the column. Missing coordinates are dropped (counted in the job log).
+A changed upstream file fails the sha256 check in `fetch` and nothing is used. Column rename gives a KeyError naming the column. Missing coordinates are dropped (counted in the job log).
 
 ## Data freshness
 

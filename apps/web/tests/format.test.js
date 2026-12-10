@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ageLabel, methodLabel, mw } from '../src/format.js';
+import { ageLabel, escapeHtml, methodLabel, mw } from '../src/format.js';
 
 test('mw formats MW and GW', () => {
   assert.equal(mw(12.34), '12.3 MW');
@@ -14,5 +14,10 @@ test('age label marks stale data', () => {
 });
 
 test('clear-sky is labelled as an upper bound', () => {
-  assert.match(methodLabel('clearsky-v1'), /Upper bound/);
+  assert.match(methodLabel('clearsky-v1'), /upper bound/i);
+});
+
+test('escapeHtml neutralises markup in any field', () => {
+  assert.equal(escapeHtml('<img src=x onerror=1>'), '&lt;img src=x onerror=1&gt;');
+  assert.equal(escapeHtml(null), '');
 });

@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from data.sources.gppd import adapter as gppd
+from data.sources import gppd
 from layers.plants import PlantValidationError, to_geojson, validate
 
 SAMPLE = Path(__file__).parents[3] / "data/sources/gppd/samples/gppd_sample.csv"

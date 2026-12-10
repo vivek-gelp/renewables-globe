@@ -6,7 +6,7 @@ Estimated output now for every solar and wind plant: the free globe's wedge. Vec
 
 ## Inputs
 
-Plants (`layers/plants`) and an optional `WeatherGrid` (`layers/weather`).
+Plants (`layers/plants`) and, from milestone 2, a `WeatherGrid` from the weather feed.
 
 ## Outputs
 
@@ -14,7 +14,7 @@ One row per plant per hour: est_mw, est_cf, method, weather run. Country totals 
 
 ## How to run and test
 
-`python -m pytest features/live_output`.
+`python -m pytest features/live_output`. The browser port (`apps/web/src/clearsky.js`) is checked against this code by `scripts/make_clearsky_fixture.py` + `apps/web/tests/clearsky.test.js` in CI.
 
 ## Depends on
 
@@ -26,7 +26,7 @@ Without weather it falls back to `clearsky-v1` (labelled as an upper bound). Nai
 
 ## Data freshness
 
-Hourly with each ECMWF run.
+Clear-sky: recomputed in the browser every hour. Weather method (milestone 2): with each ECMWF run.
 
 ## Owner and status
 
