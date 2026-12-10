@@ -20,6 +20,9 @@ from features import live_output
 from layers.plants import model as plants_model
 
 MIN_PLANTS = 10_000  # validation floor for a world build; a broken download fails here
+# Countries whose law restricts publishing plant/grid locations (Russia banned it in Dec 2026).
+# Plants there are dropped from served files; add a country here, never edit the data.
+HIDDEN_COUNTRIES = {"RUS"}
 
 
 def build(gppd_path: str, out: str, gem_path: str | None = None, gem_as_of: str | None = None,
@@ -33,6 +36,7 @@ def build(gppd_path: str, out: str, gem_path: str | None = None, gem_as_of: str 
     if len(plants) < MIN_PLANTS:
         raise RuntimeError(f"only {len(plants)} plants, expected >= {MIN_PLANTS}; not publishing")
 
+    plants = plants[~plants["country_code"].isin(HIDDEN_COUNTRIES)].reset_index(drop=True)
     at = at or dt.datetime.now(dt.UTC).replace(minute=0, second=0, microsecond=0)
     weather = None
     if ifs_path:
