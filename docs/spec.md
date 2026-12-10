@@ -1,0 +1,37 @@
+# Version 1 spec (gate 7)
+
+Combined from the dossiers `ideas/renewables-globe/v1.md`, `ideas/grid-availability-map/brief.md` and `ideas/site-selection-map/v1.md`. Scope changes edit this file first.
+
+## In
+1. **Free globe.** Every solar, wind and hydro plant we can source (WRI GPPD now, GEM once its licence is confirmed), India transmission lines and substations from OSM, and the estimated output this hour for every solar and wind plant from ECMWF open data. Source, licence and record date on every plant. Country totals compared daily with Grid-India (India) and Energy-Charts (Germany).
+2. **India connection readiness (paid).** Every ISTS RE substation in CTUIL's declarations: solar-hour and non-solar-hour margin, queue under process, free bays, history since 2022, 12-month trend and months until full, with each number linked to its PDF page. A user enters MW and hour type and gets green, amber, red or grey with reasons. Every Indian substation on the globe links to its card.
+3. **Watch a substation**, get an email when a new declaration changes it.
+
+## Out (by name)
+Site selection (version 1.1, states in this order: Tamil Nadu, Andhra Pradesh, Gujarat, Rajasthan), forecasting (separate product repo), plant twin and plant operations (`plant-ledger` repo), state STU margins, deep layers outside India, user portfolios, payments, mobile app, Cesium photoreal tiles.
+
+## Success measure (counted on 8 Jan 2027, 4 weeks after the first public preview)
+- 1,000+ visits to the globe and 20+ clicks from the globe into India readiness cards (web analytics).
+- Estimated country totals within 30% of Grid-India and Energy-Charts for 7 consecutive days (the `live_output_checks` table).
+- 5 named users look at the readiness cards twice in two weeks, and 2 say they would pay (Vivek's interviews).
+
+## Stop condition
+- Estimates off by more than 30%: drop the live wedge, keep a plain base map.
+- Under 20 clicks into India layers: park the global front end.
+- None of the 5 users return, or CTUIL terms forbid reuse: park readiness.
+
+## Milestones (riskiest first; each ends deployed)
+| # | Slice | Shown working by | Days |
+|---|---|---|---|
+| 0 | World plants from GPPD -> clear-sky estimate in the browser -> globe with India boundary (PR 1) | Preview link + screenshot | 1 |
+| 1 | (branch `milestone-1-ctuil`) CTUIL: archive all margin PDFs since 2022 -> parse the Aug 2025 summary and 13 Aug 2026 Annex-C -> totals check -> match 90% to coordinates -> one readiness card on the globe | Totals check report, match rate, card on preview | 3 |
+| 2 | (branch `milestone-2-weather`) ECMWF 3-hourly -> weather estimate for all plants -> globe glow -> India and Germany totals check | Accuracy table for 3 days | 2 |
+| 3 | OSM India lines and substations on the globe; substation click opens readiness card | Preview | 1 |
+| 4 | All ISTS substations with history chart, MW and hour inputs, data into Supabase, API | Preview | 3 |
+| 5 | Sign-in, watch, email on change | Test alert email | 2 |
+| 6 | Launch checklist: licences shown, dates shown, error tracking, analytics, report-wrong-data | Checklist ticked | 1 |
+| 1.1 | Site selection, one state | separate spec update | 5+ |
+
+## Open (needs Vivek)
+- Five named users for readiness (gate 2).
+- Gate 4: GEM licence on GEM's own page; CTUIL terms of use. Gate 6: DST sensitive-attribute list for substations.

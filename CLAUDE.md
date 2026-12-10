@@ -1,0 +1,44 @@
+# renewables-globe
+
+## Purpose
+A free, live 3D globe of the world's renewable plants (estimated output now, per plant, with source and date on every record) that is the front door to paid India layers: connection readiness per ISTS substation from CTUIL margins, then site selection for one state. Spec: `docs/spec.md`. Validation dossiers: `ideas/`.
+
+## Stack
+- Data jobs: Python 3.12+, pandas, numpy, pdfplumber; run in GitHub Actions.
+- Database: Supabase (Postgres + PostGIS), migrations in `data/schema/`.
+- Web: Vite + MapLibre GL (globe projection) in `apps/web`, hosted on Vercel.
+- No AGPL code in this repo (World Monitor, Open-Meteo server excluded). No Cesium ion free-tier assets.
+
+## Layout and folder rules
+`data/sources/<source>` -> `layers/<layer>` -> `features/<feature>` -> `apps/web`, plus `services/jobs`, `shared/py`, `infra`.
+- Dependencies run one way: sources, layers, features, apps. Never back up the chain.
+- Import a folder only through its `__init__.py` (Python) or `src/` entry (web), never its internals.
+- A feature can be removed by deleting its folder; each feature has an `ENABLED` switch.
+- Tests and sample data live in the folder they test.
+- Every unit folder has a README with: Purpose; Inputs; Outputs; How to run and test; Depends on; How it fails; Data freshness; Owner and status. `python scripts/check_readmes.py` and `python scripts/check_imports.py` (tier order and entry-file imports) enforce this in CI. Update the README in the same PR as the code.
+
+## Run and test
+```
+pip install -e ".[dev]"
+python -m pytest -q
+python scripts/check_readmes.py
+python scripts/check_imports.py
+ruff check .
+python -m services.jobs.build_globe            # fetches pinned GPPD if missing
+python scripts/make_clearsky_fixture.py        # Python reference for the browser estimate
+cd apps/web && npm ci && npm run build && npm test && npm run dev
+```
+
+## Build rules
+- Small pull requests, one change each, opened as drafts, reviewed (code review + security review) before merge.
+- Every parser and calculation has tests with real sample files; one smoke test per screen; a bug fix starts with a failing test.
+- Secrets only in environment settings (GitHub secrets, Vercel, Supabase), never in the repo.
+- Every PR gets a preview link; production changes only by merging to main.
+- Maps of India use the India point-of-view boundary (`apps/web/src/data/README.md`); never a default world outline.
+- Data: raw, cleaned and served data kept apart; raw files stored untouched with fetch date and URL; validate counts, required fields and ranges on ingest and stop on failure; every record shows its source and as-of date; stale data must look stale; PDF extraction is checked against the PDF's own totals.
+- A milestone is done when tests pass and the deployed preview shows it, with a link or screenshot.
+- One thread per milestone, started from `docs/spec.md` and the dossier.
+- Decisions a later session would have to ask again go in `docs/decisions/`. Dropping a rule needs its reason written there.
+
+## Other product repos
+Vivek wants one repo per product (10 Dec 2026) and, since the same day, a separate database per product with no shared code between repos. This repo owns the plants, grid and weather base. Other products (forecasting, `plant-ledger`) keep their own database, store our `plant_id` as a foreign key, and pull plant data from this repo's API or MCP server under the `plants/v1` contract (`docs/contracts/plants-v1.md`). Never copy code between repos and never point another product at this database. A contract change is versioned (`plants/v2`), never edited in place.

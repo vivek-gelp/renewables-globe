@@ -1,0 +1,31 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root { --bg: #05070d; --fg: #e8ecf4; --muted: #8b93a7; --panel: rgba(12, 16, 26, 0.88); --line: #222a3a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#map { position: absolute; inset: 0; }
+#panel { position: absolute; top: 16px; left: 16px; width: 320px; max-height: calc(100% - 32px); overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; backdrop-filter: blur(6px); }
+h1 { font-size: 18px; margin: 0 0 2px; }
+h2 { font-size: 13px; margin: 16px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.sub, .note { color: var(--muted); font-size: 12px; margin: 4px 0; }
+#stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.stat { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 10px; }
+.stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0; font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+ol { margin: 0; padding-left: 20px; font-variant-numeric: tabular-nums; }
+ol li span { float: right; color: var(--muted); }
+.toggle { display: block; font-size: 12px; margin: 6px 0; color: var(--muted); }
+details { margin-top: 12px; font-size: 12px; color: var(--muted); }
+details li { margin: 4px 0; }
+a { color: #7fb4ff; }
+.maplibregl-popup-content { background: #0e1422; color: var(--fg); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.maplibregl-popup-tip { display: none; }
+.popup h3 { margin: 0 0 4px; font-size: 14px; }
+.popup .row { display: flex; justify-content: space-between; gap: 16px; }
+.popup .row span:first-child { color: var(--muted); }
+.popup .est { font-size: 12px; color: #ffd166; margin-top: 6px; }
+@media (max-width: 640px) { #panel { width: auto; right: 16px; top: auto; bottom: 16px; max-height: 45%; } }
