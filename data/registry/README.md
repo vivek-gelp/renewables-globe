@@ -40,7 +40,7 @@ Python standard library only.
 
 `sources.csv` rows were written from desk research on 10 Dec 2026 and none is sampled yet unless `status` says so. The weekly scan (`.github/workflows/source-scan.yml`) checks every URL still answers, flags changed pages, re-reads the curated lists and looks for new sources; results land on the `source-scan-results/latest` branch for review.
 
-First scan (10 Dec 2026, GitHub's US runners): 129 of 160 URLs answered. 11 returned 403 or 429 (sites that block bots, e.g. IRENA, Ember, AEMO), and 14 failed on DNS, timeout, reset or TLS. Six Indian government sites (Grid-India, Vidyut PRAVAH, MERIT, CERC, SRPC, data.gov.in) reset or refused connections from the US runner. That points to a block on foreign traffic, so Indian sources should be fetched from an India-hosted runner, which the CEA rules for Indian data hosting also favour. Dead URLs found in that scan were corrected (HIFLD, Ofgem, GSE, CAMMESA, REE).
+First scan (10 Dec 2026, GitHub's US runners): 129 of 160 URLs answered. 11 returned 403 or 429 (sites that block bots, e.g. IRENA, Ember, AEMO), and 14 failed on DNS, timeout, reset or TLS. Six Indian government sites (Grid-India, Vidyut PRAVAH, MERIT, CERC, SRPC, data.gov.in) reset, refused or timed out from that runner, while other Indian sites (CTUIL, CEA, NPP, ERPC, SECI, IEX) answered. The cause is untested: it may be a block on foreign IPs, on data-centre IPs or on our user agent. Test from a browser-like user agent and from an India-hosted machine before deciding where Indian jobs run. Dead URLs found in that scan were corrected (HIFLD, Ofgem, GSE, CAMMESA, REE).
 
 ## Owner and status
 
