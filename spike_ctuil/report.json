@@ -1,0 +1,215 @@
+[
+  {
+    "url": "https://ctuil.in/uploads/assets/176011721061Website%20sheet_solar%20non%20solar%20margins_all.pdf",
+    "title": "176011721061Website sheet_solar non solar margins_all.pdf",
+    "kind": "other",
+    "sha256": "5b671cce7e91cad647a0f33928fea160105d915158dbbfca7f4033282f5c0560"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085687379Annex-A_Revised%20Key%20Considerations_A.pdf",
+    "title": "179085687379Annex-A_Revised Key Considerations_A.pdf",
+    "kind": "other",
+    "sha256": "1622d9020f4589a71f395510b9bbfb1056ed5191843ef53289faf338107bc9e1"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179491239580Annexure-B.pdf",
+    "title": "179491239580Annexure-B.pdf",
+    "kind": "other",
+    "sha256": "d80637adfc522a84017199e9d48e507a86620bf2b7cbb464f000ca8caaf7e799"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179491242381Annexure-C.pdf",
+    "title": "179491242381Annexure-C.pdf",
+    "kind": "annex-c",
+    "sha256": "cb7fba27fcdb69f4404c9745f4519f637766dedd3ca50c6a3c85b9cc4b24faad",
+    "as_of": "2026-11-16",
+    "rows": 101,
+    "checks": {
+      "ok": true,
+      "fields": {
+        "granted_solar_mw": {
+          "extracted": 287045.1,
+          "printed": 287045.0,
+          "diff": 0.1
+        },
+        "granted_nonsolar_mw": {
+          "extracted": 181905.3,
+          "printed": 181905.0,
+          "diff": 0.3
+        },
+        "margin_solar_mw": {
+          "extracted": 9163.3,
+          "printed": 9163.0,
+          "diff": 0.3
+        },
+        "margin_nonsolar_mw": {
+          "extracted": 87758.0,
+          "printed": 87758.0,
+          "diff": -0.0
+        }
+      }
+    }
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179482133356Annexure-D.pdf",
+    "title": "179482133356Annexure-D.pdf",
+    "kind": "other",
+    "sha256": "f3f3cbbc89dcee59d10eb2be00b932c05c30924e7db8d366227fe87736c2b693"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085662541Annex-B_Solar%20non%20solar%20margins_01102026_A.pdf",
+    "title": "179085662541Annex-B_Solar non solar margins_01102026_A.pdf",
+    "kind": "other",
+    "sha256": "f17f46cc3b7e6c85c454f130a687620dc94f8a49269e9f847e6b2a5ba925a59a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085665016Annex-C_Substation%20wise%20margins_01102026_A.pdf",
+    "title": "179085665016Annex-C_Substation wise margins_01102026_A.pdf",
+    "kind": "annex-c",
+    "sha256": "466c1091ebea578cf4a983706f12de756b6beee88bb08b1d2307b52fa9843d0f",
+    "as_of": "2026-10-01",
+    "rows": 102,
+    "checks": {
+      "ok": true,
+      "fields": {
+        "granted_solar_mw": {
+          "extracted": 276210.8,
+          "printed": 276211.0,
+          "diff": -0.2
+        },
+        "granted_nonsolar_mw": {
+          "extracted": 162045.0,
+          "printed": 162045.0,
+          "diff": 0.0
+        },
+        "margin_solar_mw": {
+          "extracted": 18097.6,
+          "printed": 18098.0,
+          "diff": -0.4
+        },
+        "margin_nonsolar_mw": {
+          "extracted": 116425.2,
+          "printed": 116425.0,
+          "diff": 0.2
+        }
+      }
+    }
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085667517Annex-D_Solar%20non%20solar%20Thermal_01102026_A.pdf",
+    "title": "179085667517Annex-D_Solar non solar Thermal_01102026_A.pdf",
+    "kind": "other",
+    "sha256": "dec159c43559be255c46552d0f7400e47e85d138ef408276df11d680e88a304e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178662364754Approved_Annex-B-Entitiy%20wise%20conn%20and%20baywise%20margins.pdf",
+    "title": "178662364754Approved_Annex-B-Entitiy wise conn and baywise margins.pdf",
+    "kind": "other",
+    "sha256": "9c4dd7f11e1eff78e3eaa8c0cf6001ac4398f8b7bca5d43565198535643c3a22"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178662366461Approved_Annex-C_Substaion%20wise%20margins_13082026.pdf",
+    "title": "178662366461Approved_Annex-C_Substaion wise margins_13082026.pdf",
+    "kind": "annex-c",
+    "sha256": "7f83d9f79dbaeac7a45d7f1d26cedbcc88511d65635edcd90d5fd2fd30d28970",
+    "as_of": "2026-08-13",
+    "rows": 109,
+    "checks": {
+      "ok": true,
+      "fields": {
+        "granted_solar_mw": {
+          "extracted": 276134.0,
+          "printed": 276134.0,
+          "diff": -0.0
+        },
+        "granted_nonsolar_mw": {
+          "extracted": 162118.2,
+          "printed": 162118.0,
+          "diff": 0.2
+        },
+        "margin_solar_mw": {
+          "extracted": 22424.4,
+          "printed": 22424.0,
+          "diff": 0.4
+        },
+        "margin_nonsolar_mw": {
+          "extracted": 116988.0,
+          "printed": 116988.0,
+          "diff": 0.0
+        }
+      }
+    }
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178662368062Approved_Annex-D_Thermal%20RE_13082026.pdf",
+    "title": "178662368062Approved_Annex-D_Thermal RE_13082026.pdf",
+    "kind": "other",
+    "sha256": "888ed9b1679655e2ac940448a52d33969706b0999a3a7cbeee83b06228faacbd"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176011721061Website%20sheet_solar%20non%20solar%20margins_all.pdf",
+    "title": "176011721061Website sheet_solar non solar margins_all.pdf",
+    "kind": "coordinates",
+    "sha256": "5b671cce7e91cad647a0f33928fea160105d915158dbbfca7f4033282f5c0560"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179266950877Solapur%20PS%20Coordinates.pdf",
+    "title": "179266950877Solapur PS Coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "151996a8638d028d21042d24226849d743e2a0c302d2235012b53a19f495df3a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178669056775Lakadia-II%20Coordinates.pdf",
+    "title": "178669056775Lakadia-II Coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "2ae7acc6b99a0fc5b267b74bc2149eaacf3d642664135226a4f6a0a7672a5124"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178669058394Kalyanpur%20coordinates.pdf",
+    "title": "178669058394Kalyanpur coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "09575adb707e97f29111262238b4cec61831c89fb9bbd45ee4bd5a0519617baf"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178669059557Jamnagar%20Coordinates.pdf",
+    "title": "178669059557Jamnagar Coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "f04bf89b3a31867e5dab82b3e2c495dcf05a7b44263db06b7cb44552dbe8448d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178663596279Proposed%20coordinates%20of%20Bikaner-V%20PS.pdf",
+    "title": "178663596279Proposed coordinates of Bikaner-V PS.pdf",
+    "kind": "coordinates",
+    "sha256": "8a86520ff7655775cf2de00c79604a911d5543dfd0b6df04669c99ee1c1f7046"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178663593275Proposed%20Coordinates%20of%20%20Pallu%20Ss.pdf",
+    "title": "178663593275Proposed Coordinates of  Pallu Ss.pdf",
+    "kind": "coordinates",
+    "sha256": "51e1d3303d0ec75309e179d50aed972b6d7e7b7feb25925e832edd0d05b43f1f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/177314040117Ananthapuaram-III%20PS%20substation%20coordinates.pdf",
+    "title": "177314040117Ananthapuaram-III PS substation coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "5ea3930c3f6b7eaa466e7b9b37204b5b4acf7885d396844ed3f588f8cbeddf77"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176978986102Tentative%20Coordinates%20Krishanagiri%20PS%20Substation.pdf",
+    "title": "176978986102Tentative Coordinates Krishanagiri PS Substation.pdf",
+    "kind": "coordinates",
+    "sha256": "37beaad2a084382601c34092b0fb44392591df6ae0a7edc555d5ae03ff46e005"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176978989206Tentative%20Coordinates%20for%20Pendurthy%20(Vizag)%20GH%20Ss.pdf",
+    "title": "176978989206Tentative Coordinates for Pendurthy (Vizag) GH Ss.pdf",
+    "kind": "coordinates",
+    "sha256": "f098b0b5078e160b1181d11a6c6004c31c2f9e8c3bf3ec90353894b6926e66f7"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179066041133Kadapa-II%20PS%20substation%20coordinates.pdf",
+    "title": "179066041133Kadapa-II PS substation coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "64ccee2817d4ffbebc308d18676cb51ef482631c88b9c8f53fc7c369ded23930"
+  }
+]
