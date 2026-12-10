@@ -56,7 +56,7 @@ def inside_india(lat, lon) -> np.ndarray:
     for ring in _india_rings():
         x1, y1 = ring[:-1, 0], ring[:-1, 1]
         x2, y2 = ring[1:, 0], ring[1:, 1]
-        for a, b, c, d in zip(x1, y1, x2, y2):
+        for a, b, c, d in zip(x1, y1, x2, y2, strict=True):
             if b == d:
                 continue
             crosses = (b > y) != (d > y)
