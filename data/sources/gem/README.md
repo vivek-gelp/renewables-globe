@@ -28,7 +28,7 @@ A renamed column raises with the full column list. Fewer than 40,000 solar, 10,0
 
 GEM releases each tracker once or twice a year (solar and wind: February 2026 in this file; the integrated file is dated September 2026). Record date shown per plant is the release date.
 
-Licence: CC BY 4.0 (the release's About sheet). Rows sourced from TransitionZero's Solar Asset Mapper (a TZ ID in "Other IDs (unit/phase)") are CC BY-NC 4.0 and are dropped in `extract`: 18,730 operating units in this release. MWp-rated solar units are converted to AC at 1.25 and keep their DC figure.
+Licence: CC BY 4.0 (the release's About sheet). Rows sourced from TransitionZero's Solar Asset Mapper (a TZ ID in "Other IDs (unit/phase)") are CC BY-NC 4.0 and are dropped in `extract`: 18,730 operating units in this release. MWp-rated solar units are converted to AC at 1.25 and keep their DC figure. Units rated "unknown" (21,830 solar units) are taken as AC, which overstates AC capacity where they are really DC.
 
 ## Owner and status
 

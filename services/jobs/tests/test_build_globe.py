@@ -66,3 +66,22 @@ def test_build_from_committed_gem_extract(tmp_path):
     assert meta["plants"] > 80_000 and meta["sources"][0]["source_id"] == "gem-gipt"
     gj = json.loads((tmp_path / "plants.geojson").read_text())
     assert all(f["properties"]["country_code"] != "RUS" for f in gj["features"])
+
+
+def test_inside_india_boundary():
+    # Mangla dam and Neelum-Jhelum (coded PAK by GEM), Aksai Chin solar (coded CHN), Delhi; Lahore, Kathmandu outside
+    lat = [33.14, 34.34, 34.98, 28.61, 31.55, 27.70]
+    lon = [73.64, 73.85, 79.79, 77.21, 74.34, 85.32]
+    assert build_globe.inside_india(lat, lon).tolist() == [True, True, True, True, False, False]
+
+
+def test_gem_build_hides_foreign_coded_plants_inside_india(tmp_path):
+    meta = build_globe.build(None, str(tmp_path), source="gem")
+    gj = json.loads((tmp_path / "plants.geojson").read_text())
+    names = {f["properties"]["name"] for f in gj["features"] if f["properties"]["country_code"] in ("PAK", "CHN")}
+    assert not any(n.startswith(("Mangla", "Neelum", "Karot", "Gulpur")) or "224 Regiment" in n for n in names)
+    feats = [f for f in gj["features"] if f["properties"]["country_code"] != "IND"]
+    lat = [f["geometry"]["coordinates"][1] for f in feats]
+    lon = [f["geometry"]["coordinates"][0] for f in feats]
+    assert not build_globe.inside_india(lat, lon).any()
+    assert meta["hidden_inside_india"]["count"] >= 7

@@ -36,6 +36,34 @@ HIDDEN_COUNTRIES = {"RUS"}
 
 WEATHER_FILE = "weather.bin"
 
+# The India point-of-view outline the map draws (apps/web/src/data/README.md). A plant inside it that the
+# source codes to another country (GEM puts some PoK and Aksai Chin plants in PAK/CHN) is not served: it would
+# show a plant labelled Pakistan or China inside India. Hidden, not relabelled, so the source is not misstated.
+INDIA_BOUNDARY = Path(__file__).parents[2] / "apps/web/src/data/countries_ne_ind.json"
+
+
+def _india_rings() -> list[np.ndarray]:
+    doc = json.loads(INDIA_BOUNDARY.read_text())
+    geom = next(f["geometry"] for f in doc["features"] if f["properties"].get("iso3") == "IND")
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    return [np.asarray(ring, dtype=float) for poly in polys for ring in poly]
+
+
+def inside_india(lat, lon) -> np.ndarray:
+    """True where (lat, lon) is inside the India point-of-view outline (even-odd rule over all rings)."""
+    y, x = np.asarray(lat, dtype=float), np.asarray(lon, dtype=float)
+    inside = np.zeros(x.shape, dtype=bool)
+    for ring in _india_rings():
+        x1, y1 = ring[:-1, 0], ring[:-1, 1]
+        x2, y2 = ring[1:, 0], ring[1:, 1]
+        for a, b, c, d in zip(x1, y1, x2, y2):
+            if b == d:
+                continue
+            crosses = (b > y) != (d > y)
+            xc = a + (y - b) * (c - a) / (d - b)
+            inside ^= crosses & (x < xc)
+    return inside
+
 
 def load_weather(spec: str, raw_dir: str = "data/raw/ecmwf"):
     """IfsRun from 'auto' (fetch the latest run), a .npz sample or a GRIB file."""
@@ -70,6 +98,9 @@ def build(plants_path: str | None, out: str, weather: str = "off", source: str =
     if len(plants) < MIN_PLANTS:
         raise RuntimeError(f"only {len(plants)} plants, expected >= {MIN_PLANTS}; not publishing")
     plants = plants[~plants["country_code"].isin(HIDDEN_COUNTRIES)].reset_index(drop=True)
+    foreign_in_india = (plants["country_code"] != "IND") & inside_india(plants["lat"], plants["lon"])
+    hidden_in_india = plants.loc[foreign_in_india, "country_code"].value_counts().to_dict()
+    plants = plants[~foreign_in_india].reset_index(drop=True)
 
     # served file stays small: only what the map and popup show
     slim = plants[["plant_id", "name", "country_code", "technology", "capacity_ac_mw",
@@ -83,6 +114,8 @@ def build(plants_path: str | None, out: str, weather: str = "off", source: str =
         "built_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "plants": len(plants),
         "hidden_countries": sorted(HIDDEN_COUNTRIES),
+        "hidden_inside_india": {"count": int(foreign_in_india.sum()), "by_source_country": hidden_in_india,
+                                "reason": "inside India's boundary but coded to another country by the source"},
         "by_technology": plants["technology"].value_counts().to_dict(),
         "sources": [plants_source],
         "estimate": {"method": "clearsky-v1", "computed": "in the browser for the current hour"},
