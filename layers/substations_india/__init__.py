@@ -1,4 +1,4 @@
 """Public entry for layers/substations_india."""
-from .match import match, match_rate
+from .match import ALIASES, apply_aliases, match, match_rate
 
-__all__ = ["match", "match_rate"]
+__all__ = ["ALIASES", "apply_aliases", "match", "match_rate"]

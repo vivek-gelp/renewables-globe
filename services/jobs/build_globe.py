@@ -27,6 +27,7 @@ from features.live_output import ENABLED as LIVE_ENABLED
 from features.live_output import KT_SCALE, WS_SCALE, served_rows, weather_factors
 from layers.plants import to_geojson, validate
 from layers.weather import load_ifs, load_npz
+from services.jobs.india_boundary import inside_india
 
 MIN_PLANTS = 10_000  # validation floor for a world build; a broken download fails here
 # Countries whose law restricts publishing plant and grid locations. Plants there are dropped from
@@ -36,33 +37,6 @@ HIDDEN_COUNTRIES = {"RUS"}
 
 WEATHER_FILE = "weather.bin"
 
-# The India point-of-view outline the map draws (apps/web/src/data/README.md). A plant inside it that the
-# source codes to another country (GEM puts some PoK and Aksai Chin plants in PAK/CHN) is not served: it would
-# show a plant labelled Pakistan or China inside India. Hidden, not relabelled, so the source is not misstated.
-INDIA_BOUNDARY = Path(__file__).parents[2] / "apps/web/src/data/countries_ne_ind.json"
-
-
-def _india_rings() -> list[np.ndarray]:
-    doc = json.loads(INDIA_BOUNDARY.read_text())
-    geom = next(f["geometry"] for f in doc["features"] if f["properties"].get("iso3") == "IND")
-    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
-    return [np.asarray(ring, dtype=float) for poly in polys for ring in poly]
-
-
-def inside_india(lat, lon) -> np.ndarray:
-    """True where (lat, lon) is inside the India point-of-view outline (even-odd rule over all rings)."""
-    y, x = np.asarray(lat, dtype=float), np.asarray(lon, dtype=float)
-    inside = np.zeros(x.shape, dtype=bool)
-    for ring in _india_rings():
-        x1, y1 = ring[:-1, 0], ring[:-1, 1]
-        x2, y2 = ring[1:, 0], ring[1:, 1]
-        for a, b, c, d in zip(x1, y1, x2, y2, strict=True):
-            if b == d:
-                continue
-            crosses = (b > y) != (d > y)
-            xc = a + (y - b) * (c - a) / (d - b)
-            inside ^= crosses & (x < xc)
-    return inside
 
 
 def load_weather(spec: str, raw_dir: str = "data/raw/ecmwf"):

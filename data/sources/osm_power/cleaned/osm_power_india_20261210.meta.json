@@ -1,0 +1,10 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:600][maxsize:1073741824];\n(\n  way[\"power\"=\"line\"][\"voltage\"~\"(^|;)(2[2-9][0-9]|[3-9][0-9][0-9]|1[0-9]{3})000(;|$)\"](6.0,68.0,37.5,97.5);\n  nwr[\"power\"=\"substation\"][\"voltage\"~\"(^|;)(2[2-9][0-9]|[3-9][0-9][0-9]|1[0-9]{3})000(;|$)\"](6.0,68.0,37.5,97.5);\n);\nout tags geom qt;",
+  "fetched_at": "2026-12-10T17:46:19+00:00",
+  "bytes": 39382169,
+  "osm_base": "2026-12-10T17:43:18Z",
+  "raw_sha256": "35f15f613b4bc534576451f657cee4aeb95092bd6c69bd28ab55ace8657b4d25",
+  "sha256": "0a792d821f592fb9644470ef08b3e79615ced81fa541e61ed4faaf27cf530c7a",
+  "cleaned": "adapter.compact"
+}

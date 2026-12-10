@@ -22,7 +22,7 @@ One row per CTUIL substation with coordinates, linked OSM substation, method and
 
 ## How it fails
 
-Unmatched names come back with empty coordinates and are listed in the job log; they are never guessed.
+Unmatched names come back with empty coordinates and are listed in `grid_meta.json` (`ctuil_match.unmatched`); they are never guessed. Spellings that `name_key` cannot join (OSM writes Bhadla as "Badla") go in `osm_aliases.csv` with the OSM id and who checked it; `apply_aliases` uses them only for names still unmatched. Most names still unmatched in December 2026 are planned pooling stations not yet built or not yet in OSM (Bhadla-III to V, Barmer-I to IV, Bikaner-IV to VI).
 
 ## Data freshness
 

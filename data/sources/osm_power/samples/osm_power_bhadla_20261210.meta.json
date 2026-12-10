@@ -1,0 +1,8 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "fetched_at": "2026-12-10T17:46:19+00:00",
+  "osm_base": "2026-12-10T17:43:18Z",
+  "sha256": "9618bd770ef225a692e3f662b5a97ba24aee5ebedc6c1066fbd0c7eda6093b6b",
+  "bytes": 359799,
+  "cut": "elements of the 10 Dec 2026 India response whose centre is in 26.8-28.2 N, 71.0-72.6 E (Bhadla, Rajasthan); not otherwise changed"
+}

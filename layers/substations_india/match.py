@@ -7,6 +7,8 @@ Gate-5 target from the dossier: >= 90 percent of substations matched.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 
 from shared.py import name_key
@@ -48,3 +50,26 @@ def match(ctuil_names: pd.DataFrame, ctuil_coords: pd.DataFrame | None, osm_subs
 
 def match_rate(m: pd.DataFrame) -> float:
     return float(m["lat"].notna().mean()) if len(m) else 0.0
+
+
+ALIASES = Path(__file__).parent / "osm_aliases.csv"
+
+
+def apply_aliases(m: pd.DataFrame, osm_subs: pd.DataFrame, aliases: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Fill unmatched rows from the alias table (CTUIL name -> OSM id), for spellings name_key cannot join.
+
+    osm_subs needs substation_id, osm_id, lat, lon. An alias whose OSM id is not in osm_subs is ignored.
+    """
+    aliases = pd.read_csv(ALIASES) if aliases is None else aliases
+    by_osm = osm_subs.set_index("osm_id")
+    m = m.copy()
+    for a in aliases.itertuples(index=False):
+        rows = (m["display_name"] == a.ctuil_name) & m["substation_id"].isna()
+        if not rows.any() or a.osm_id not in by_osm.index:
+            continue
+        o = by_osm.loc[a.osm_id]
+        m.loc[rows, "substation_id"] = o["substation_id"]
+        if m.loc[rows, "lat"].isna().all():
+            m.loc[rows, ["lat", "lon"]] = [o["lat"], o["lon"]]
+            m.loc[rows, ["match_method", "match_confidence"]] = ["osm-alias-table", 0.7]
+    return m
