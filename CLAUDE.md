@@ -40,5 +40,5 @@ cd apps/web && npm ci && npm run build && npm test && npm run dev
 - One thread per milestone, started from `docs/spec.md` and the dossier.
 - Decisions a later session would have to ask again go in `docs/decisions/`. Dropping a rule needs its reason written there.
 
-## Shared with other product repos
-Vivek wants one repo per product (10 Dec 2026). This repo owns the plants, grid and weather base and the plants column names (`data/schema/001_base.sql`). Other repos (forecasting, `plant-ledger`) mirror those names and read the base through the Supabase tables or the API, never by copying code. Code shared across repos is a self-contained folder with its own pyproject, depended on by git URL pinned to a tag, e.g. the plant product's `shared/pv-model`.
+## Other product repos
+Vivek wants one repo per product (10 Dec 2026) and, since the same day, a separate database per product with no shared code between repos. This repo owns the plants, grid and weather base. Other products (forecasting, `plant-ledger`) keep their own database, store our `plant_id` as a foreign key, and pull plant data from this repo's API or MCP server under the `plants/v1` contract (`docs/contracts/plants-v1.md`). Never copy code between repos and never point another product at this database. A contract change is versioned (`plants/v2`), never edited in place.

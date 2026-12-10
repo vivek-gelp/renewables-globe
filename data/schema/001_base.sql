@@ -1,7 +1,7 @@
--- Shared base schema for all RE products (Supabase / Postgres + PostGIS).
--- Owned by the globe + grid readiness product. Other products add their own
--- migrations (002_*, 003_*) and reference these tables by id; they do not
--- create a second plants, grid or weather table.
+-- Base schema of the globe + grid readiness product (Supabase / Postgres + PostGIS).
+-- This database belongs to this product only (Vivek, 10 Dec 2026). Other products
+-- keep their own database, store plant_id as a key, and read plants through the
+-- plants/v1 API or MCP server (docs/contracts/plants-v1.md), never this database.
 
 create extension if not exists postgis;
 
