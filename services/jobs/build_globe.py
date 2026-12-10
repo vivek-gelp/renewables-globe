@@ -64,6 +64,7 @@ def build(gppd_path: str, out: str, gem_path: str | None = None, gem_as_of: str 
         "method": est["method"].iloc[0] if len(est) else None,
         "weather_run": weather.run.isoformat() if weather else None,
         "plants": len(plants),
+        "hidden_countries": sorted(HIDDEN_COUNTRIES),
         "by_technology": plants["technology"].value_counts().to_dict(),
         "sources": sources,
         "top_countries_now": (totals.groupby("country_code")["est_mw"].sum().sort_values(ascending=False)
