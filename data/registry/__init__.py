@@ -7,6 +7,8 @@ from .local import (
     QUERIES_EU,
     arcgis_hub_rows,
     eu_portal_rows,
+    is_energy,
+    is_person,
     merge_local,
     publishers,
     socrata_rows,
@@ -45,6 +47,8 @@ from .scan import (
 )
 
 __all__ = [
+    "is_energy",
+    "is_person",
     "LOCAL_COLUMNS", "PUBLISHER_COLUMNS", "QUERIES", "QUERIES_EU", "arcgis_hub_rows", "eu_portal_rows", "merge_local",
     "publishers", "socrata_rows",
     "COVERAGE_COLUMNS", "GRANULARITY", "REPORT_COLUMNS", "coverage", "finer_or_equal", "load_reports",

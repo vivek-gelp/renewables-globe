@@ -26,9 +26,11 @@ def test_socrata_rows_tag_state_level_and_locality():
 def test_arcgis_hub_rows():
     payload = {"features": [
         {"id": "f1", "properties": {"id": "abc123", "title": "Hosting Capacity Map", "orgName": "Xcel Energy utility",
-                                    "region": "US", "url": ""}},
+                                    "orgId": "o1", "owner": "xcel_gis", "region": "US", "url": ""}},
+        {"id": "f0", "properties": {"title": "Power_plant", "source": "Teslovychmariana", "owner": "Teslovychmariana"}},
+        {"id": "f9", "properties": {"title": "Solar farms", "source": "kkresek_public", "orgId": "o9"}},
         {"id": "f2", "properties": {"title": "Parks", "orgName": "City of X"}},
-        {"id": "f3", "properties": {"title": "Wind turbines", "orgName": "Landkreis Aurich", "region": "DE",
+        {"id": "f3", "properties": {"title": "Wind turbines", "orgName": "Landkreis Aurich", "orgId": "o3", "region": "DE",
                                     "url": "https://opendata-aurich.hub.arcgis.com/datasets/wind"}},
     ]}
     rows = R.arcgis_hub_rows(payload)
@@ -63,3 +65,18 @@ def test_queries_cover_all_plant_types_and_consumption():
     q = " ".join(R.QUERIES)
     for word in ("coal", "nuclear", "hydro", "natural gas", "biomass", "geothermal", "consumption", "generation", "solar", "wind"):
         assert word in q
+
+
+def test_real_harvest_samples():
+    """First 20 results of each platform from the 11 Dec 2026 harvest (GitHub Actions run 48837134319)."""
+    import json
+    from pathlib import Path
+    here = Path(__file__).parent / "samples"
+    hub = R.arcgis_hub_rows(json.loads((here / "arcgis_hub.json").read_text()))
+    assert hub and all(r["publisher"] and "@" not in r["publisher"] for r in hub)
+    assert not any(r["publisher"] in {"Teslovychmariana", "kkresek_public"} for r in hub)  # personal accounts
+    us = R.socrata_rows(json.loads((here / "socrata_us.json").read_text()))
+    assert us and all(r["kinds"] for r in us)
+    eu = R.eu_portal_rows(json.loads((here / "data_europa_eu.json").read_text()))
+    assert any(r["level"] == "city" and r["country"] == "ESP" for r in eu)
+    assert not R.is_energy("West Coast Fish Facilities") and R.is_energy("Municipal electricity consumption")

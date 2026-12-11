@@ -198,18 +198,32 @@ HUB_API = "https://hub.arcgis.com/api/search/v1/collections/dataset/items"
 EU_API = "https://data.europa.eu/api/hub/search/search"
 
 
-def harvest_local(out: Path, pages: int = 3) -> list[dict]:
+def _trim(payload):
+    """First 20 results of a response, still valid JSON, for test samples."""
+    if not isinstance(payload, dict):
+        return payload
+    small = json.loads(json.dumps(payload))
+    for holder in (small, small.get("result") if isinstance(small.get("result"), dict) else None):
+        for key in ("results", "features"):
+            if holder and isinstance(holder.get(key), list):
+                holder[key] = holder[key][:20]
+    return small
+
+
+def harvest_local(out: Path, pages: int = 10) -> list[dict]:
     """Search the catalogue platforms local governments publish on, for energy datasets (all plant types,
     grid, consumption and production). Saves the first raw response of each platform for test samples."""
     found: list[list[dict]] = []
     raw = out / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     saved: set[str] = set()
+    log: list[dict] = []
 
-    def keep(name, payload):
+    def keep(name, payload, q="", page=0, url="", rows=(), returned=0):
+        log.append({"platform": name, "query": q, "page": page, "returned": returned, "kept": len(rows), "url": url})
         if name not in saved and payload:
             saved.add(name)
-            (raw / f"{name}.json").write_text(json.dumps(payload)[:2_000_000])
+            (raw / f"{name}.json").write_text(json.dumps(_trim(payload)))
 
     for api in SOCRATA_APIS:
         name = "socrata_" + api.split("//api.")[1][:2]
@@ -217,27 +231,33 @@ def harvest_local(out: Path, pages: int = 3) -> list[dict]:
             for page in range(pages):
                 url = api + "?" + urllib.parse.urlencode({"q": q, "only": "dataset", "limit": 100, "offset": page * 100})
                 payload = fetch_json(url)
-                keep(name, payload)
                 rows = safe(registry.socrata_rows, payload, label=name)
+                n = len(payload.get("results") or [])
+                keep(name, payload, q, page, url, rows, n)
                 found.append(rows)
-                if len(payload.get("results") or []) < 100:
+                if n < 100:
                     break
     for q in registry.QUERIES:
         for page in range(pages):
             url = HUB_API + "?" + urllib.parse.urlencode({"q": q, "limit": 100, "startindex": page * 100 + 1})
             payload = fetch_json(url)
-            keep("arcgis_hub", payload)
-            found.append(safe(registry.arcgis_hub_rows, payload, label="arcgis-hub"))
-            if len(payload.get("features") or []) < 100:
+            rows = safe(registry.arcgis_hub_rows, payload, label="arcgis-hub")
+            n = len(payload.get("features") or [])
+            keep("arcgis_hub", payload, q, page, url, rows, n)
+            found.append(rows)
+            if n < 100:
                 break
     for q in registry.QUERIES_EU:
         for page in range(pages):
             url = EU_API + "?" + urllib.parse.urlencode({"q": q, "filter": "dataset", "limit": 100, "page": page})
             payload = fetch_json(url)
-            keep("data_europa_eu", payload)
-            found.append(safe(registry.eu_portal_rows, payload, label="data.europa.eu"))
-            if len((payload.get("result") or {}).get("results") or []) < 100:
+            rows = safe(registry.eu_portal_rows, payload, label="data.europa.eu")
+            n = len((payload.get("result") or {}).get("results") or [])
+            keep("data_europa_eu", payload, q, page, url, rows, n)
+            found.append(rows)
+            if n < 100:
                 break
+    write_csv(out / "local_requests.csv", ["platform", "query", "page", "returned", "kept", "url"], log)
     local = registry.merge_local(found)
     write_csv(out / "local_datasets.csv", registry.LOCAL_COLUMNS, local)
     write_csv(out / "local_publishers.csv", registry.PUBLISHER_COLUMNS, registry.publishers(local))
@@ -398,6 +418,17 @@ def main(argv=None):
         text += (f"\n## Local publishers\n\n- Energy datasets found: {len(local)} from {len(pubs)} publishers in "
                  f"{len({p['country'] for p in pubs if p['country']})} countries\n- Publishers by level: "
                  + ", ".join(f"{k} {v}" for k, v in sorted(by_level.items())) + "\n")
+        req = out / "local_requests.csv"
+        if req.exists():
+            per: dict[str, list[int]] = {}
+            for r in csv.DictReader(req.open()):
+                t = per.setdefault(r["platform"], [0, 0, 0, 0])
+                t[0] += 1
+                t[1] += int(r["returned"] or 0)
+                t[2] += int(r["kept"] or 0)
+                t[3] += int(r["returned"] or 0) == 0
+            text += "- Searches: " + "; ".join(f"{k} {v[0]} requests, {v[1]} results, {v[2]} kept, {v[3]} empty"
+                                               for k, v in sorted(per.items())) + "\n"
     (out / "summary.md").write_text(text)
     print(text)
     return 0

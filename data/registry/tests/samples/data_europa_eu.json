@@ -1,0 +1,487 @@
+{
+"result": {
+"count": 47514,
+"results": [
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-14c2a371-026f-4352-ba4f-92c13bc8f7bd",
+"title": {
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Do\u00f1a Menc\u00eda",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140229"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:40:18+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-226b3d38-f237-4113-9992-c07847e6833f",
+"title": {
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Hinojosa del Duque",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140351"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:30:59+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-a10ba8d5-47f3-4b9c-9e6b-03d78db8eb4d",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Villaralto",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140728"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:41:46+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-7222ae6e-fe26-49fe-b02a-c320ed8c97fc",
+"title": {
+"es": "Consumo el\u00e9ctrico municipal",
+"de": "Kommunaler Stromverbrauch",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Cabra",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140137"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:49:46+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-230d5718-c0e1-4883-9830-0f503a982947",
+"title": {
+"en": "Municipal electricity consumption",
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal"
+},
+"description": {
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Valenzuela",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140636"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:41:32+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-b8c0c543-36a7-45ea-be6f-dc1fcd65f822",
+"title": {
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Posadas",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140538"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:41:06+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-4526ba4a-ebb3-4789-b335-bf4ae7f58a64",
+"title": {
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Diputaci\u00f3n Provincial de C\u00f3rdoba",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L02000014"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:49:34+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-40888cce-82d2-44d2-a8bb-b8f6605d1272",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Obejo",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140478"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:28:13+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-c67d86df-652a-46d8-a370-53e1bf06659d",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal"
+},
+"description": {
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de San Sebasti\u00e1n de los Ballesteros",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140594"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:35:59+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-294a51a3-b6c9-4b67-b4df-7864e1906272",
+"title": {
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Villanueva del Duque",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140706"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:08:26+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-0c975774-ca38-49c7-bc0c-8df9ab500c84",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Espejo",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140253"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:21:06+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-fe7694f7-a87b-48b2-96f6-59a7dba3bfe9",
+"title": {
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Monturque",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140446"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:23:43+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-d099834b-ba68-4368-a66e-d7719bf897ac",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Puente Genil",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140569"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:05:52+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-a72341ab-6860-4959-8d8b-2f36def4a0a7",
+"title": {
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Palenciana",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140484"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:38:49+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-4ed7aa42-6d42-4b53-8970-e5a3a2be4d85",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Santaella",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140608"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:31:02+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-3f56da06-daf6-4564-b3ab-98c53e0c5ca5",
+"title": {
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Valsequillo",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140641"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:41:36+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-50ba433b-13ae-4a69-8e06-d14a136375d5",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Fuente Obejuna",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140291"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:40:31+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-9275c66b-615c-4bc5-bc7d-892b23d14482",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Luque",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140399"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:11:28+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-503c1bf6-2dc2-4c7f-8bc1-9611bcecd6f2",
+"title": {
+"de": "Kommunaler Stromverbrauch",
+"es": "Consumo el\u00e9ctrico municipal",
+"en": "Municipal electricity consumption"
+},
+"description": {
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und Durchschnitt je Einwohner",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per inhabitant",
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Pedro Abad",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140500"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:25:37+01:00"
+},
+{
+"id": "https-enlaza-eprinsa-es-api-catalog-dataset-e3a28ba0-9ef3-4325-acf6-c3c9b731c562",
+"title": {
+"en": "Municipal electricity consumption",
+"es": "Consumo el\u00e9ctrico municipal",
+"de": "Kommunaler Stromverbrauch"
+},
+"description": {
+"es": "Datos mensuales de consumo el\u00e9ctrico municipal clasificado por usos principales y promedio por habitante",
+"de": "Monatliche Daten zum kommunalen Stromverbrauch, aufgeschl\u00fcsselt nach Hauptnutzungen und durchschnittlichem Pro-Kopf-Verbrauch",
+"en": "Monthly municipal electricity consumption data classified by main uses and average per capita"
+},
+"publisher": {
+"type": "Agent",
+"name": "Ayuntamiento de Pedroche",
+"resource": "http://datos.gob.es/recurso/sector-publico/org/Organismo/L01140517"
+},
+"country": {
+"label": "Spain",
+"id": "es",
+"resource": "http://publications.europa.eu/resource/authority/country/ESP"
+},
+"modified": "2026-12-01T00:21:02+01:00"
+}
+]
+}
+}

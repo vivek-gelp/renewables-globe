@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 
 from .areas import region_to_subdivision
-from .scan import guess_country, host, score
+from .scan import guess_country, host
 
 LOCAL_COLUMNS = ["url", "title", "publisher", "level", "country", "subdivision", "locality", "portal", "domain", "kinds",
                  "updated"]
@@ -76,9 +76,33 @@ def _iso3(iso2: str) -> str:
     return _ISO2_TO_ISO3.get((iso2 or "").upper()[:2], "")
 
 
+# A dataset counts only if it is about electricity or energy: words such as "plant", "dam" or "load" alone also
+# match fish hatcheries, water districts and traffic counts (first harvest, 11 Dec 2026).
+_ENERGY = re.compile(
+    r"electric|electricity|energy|power|solar|photovolt|wind (farm|turbine|energy|power|generat)|wind ?turbine|kwh|mwh|"
+    r"megawatt|kilowatt|substation|transmission line|hydroelectric|hydropower|nuclear|geothermal|biomass|biogas|"
+    r"cogeneration|combined heat|net metering|interconnection|hosting capacity|strom|energie|kraftwerk|elektri|"
+    r"énergie|électri|energía|eléctric|energia|elettric|fotovolt|photovolta|éolien|eólic|eolic|windkraft|"
+    r"zonnepan|windturbine|elforbrug|sähkö|aurinkovoima|fotowoltai|solcelle|usina")
+
+
+def is_energy(text: str) -> bool:
+    return bool(_ENERGY.search((text or "").lower()))
+
+
 def kinds_of(text: str) -> str:
+    if not is_energy(text):
+        return ""
     t = f" {text.lower()} "
     return ";".join(k for k, words in KIND_WORDS.items() if any(w in t for w in words))
+
+
+# ArcGIS Online accounts of individuals look like 'jsmith_agol', 'name@uni.edu_UNI' or 'Teslovychmariana'.
+_PERSON = re.compile(r"@|^[^\s]+_[^\s]+$|^[a-z0-9.]+$|^[A-Za-z]+[0-9]+$")  # 'TVA-GIS', 'CSIRO' pass
+
+
+def is_person(name: str) -> bool:
+    return not name or bool(_PERSON.search(name.strip()))
 
 
 def level_of(publisher: str, domain: str = "") -> str:
@@ -87,6 +111,13 @@ def level_of(publisher: str, domain: str = "") -> str:
     for level, pattern in _LEVEL_PATTERNS:
         if re.search(pattern, text):
             return level
+    d = domain.lower()
+    if re.search(r"cityof|townof|villageof|\.city$|city\.|municipal", d):
+        return "city"
+    if "county" in d or re.search(r"\.co\.[a-z]{2}\.us$", d):
+        return "county"
+    if re.fullmatch(r"(data|opendata|www)\.[a-z]{2}\.gov", d) and d.split(".")[1] in US_STATES:
+        return "state"
     return "unknown"
 
 
@@ -121,7 +152,7 @@ def socrata_rows(payload: dict) -> list[dict]:
                      or domain)
         url = res.get("permalink") or res.get("link") or ""
         title = r.get("name") or ""
-        if not url or score(f"{title} {r.get('description') or ''}")[0] < 1 and not kinds_of(title):
+        if not url or not kinds_of(f"{title} {r.get('description') or ''}"):
             continue
         country = guess_country(url) or ("USA" if domain.endswith((".gov", ".us")) or "api.us" in str(payload.get("_api", ""))
                                          else "")
@@ -140,7 +171,9 @@ def arcgis_hub_rows(payload: dict) -> list[dict]:
     for f in payload.get("features") or []:
         p = f.get("properties") or {}
         title = p.get("title") or p.get("name") or ""
-        publisher = p.get("orgName") or p.get("source") or p.get("owner") or ""
+        publisher = p.get("orgName") or p.get("source") or ""
+        if not p.get("orgId") or publisher == p.get("owner") or is_person(publisher):
+            continue  # personal ArcGIS Online accounts: student work and copies, not publishers
         item_id = p.get("id") or f.get("id") or ""
         url = p.get("url") or ""
         if not url.startswith("http") and item_id:
@@ -150,8 +183,13 @@ def arcgis_hub_rows(payload: dict) -> list[dict]:
         text = f"{title} {p.get('snippet') or ''} {p.get('description') or ''}"
         if not kinds_of(text):
             continue
-        country = _iso3(p.get("region") or p.get("orgExtent", {}).get("country", "") if isinstance(p.get("orgExtent"), dict)
-                        else p.get("region") or "") or guess_country(url)
+        culture = str(p.get("culture") or "")
+        # The organisation's locale ('en-nz') is the best country hint the search gives; en-us is also the default
+        # for many non-US accounts, so a US guess needs a US state in the name as well.
+        country = _iso3(p.get("region") or "") or guess_country(url)
+        if not country and re.fullmatch(r"[a-z]{2}-[a-z]{2}", culture):
+            guess = _iso3(culture[-2:])
+            country = guess if guess != "USA" or us_state("", publisher) else ""
         level = level_of(publisher)
         sub = us_state(host(url), publisher) if country == "USA" else ""
         modified = p.get("modified")
