@@ -22,12 +22,13 @@ COLUMNS = [
 ]
 REQUIRED = ["id", "name", "publisher", "countries", "kinds", "access", "auth", "url", "licence", "licence_status", "status",
             "granularity"]
-# Finest area the data can be cut to: a national total, a state (ISO 3166-2), a county or district, or a point
+# Finest area the data can be cut to: a national total, a state (ISO 3166-2), a county or district, a city, town,
+# postcode or neighbourhood, or a point
 # (plant, turbine, substation or weather grid point, which can be aggregated to any area).
-GRANULARITY = ["country", "state", "county", "point"]
+GRANULARITY = ["country", "state", "county", "city", "point"]
 # Placeholders allowed in ping_template. {..._KEY} / {..._TOKEN} come from environment settings, never the repo.
 PLACEHOLDERS = {"country", "country2", "country2_lower", "country_name", "subdivision", "state2", "state_name", "county",
-                "lat", "lon", "start", "end", "eic", "ree_ccaa_id"}
+                "lat", "lon", "start", "end", "eic", "ree_ccaa_id", "city", "postcode", "municipality"}
 _PLACEHOLDER = re.compile(r"(?<!\{)\{([A-Za-z0-9_]+)\}(?!\})")
 KINDS = {"plants", "grid", "generation", "demand", "capacity", "market", "queue", "outages", "weather", "resource", "regulation"}
 ACCESS = {"api", "download", "pdf", "html"}

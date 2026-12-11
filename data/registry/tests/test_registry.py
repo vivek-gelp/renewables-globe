@@ -183,7 +183,7 @@ def test_state_query_adds_national_sources_that_reach_state_level():
 
 
 @pytest.mark.parametrize("change, message", [
-    ({"granularity": "city"}, "granularity"),
+    ({"granularity": "street"}, "granularity"),
     ({"ping_template": "https://x.example/?q={town}"}, "unknown placeholder"),
     ({"ping": "https://x.example/?state={state2}"}, "concrete example"),
     ({"countries": "IND", "subdivision": "IN-ZZ"}, "not a current top-level"),

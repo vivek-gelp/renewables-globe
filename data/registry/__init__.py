@@ -1,5 +1,16 @@
 """Public entry for data/registry: the per-country register of grid and plant data websites."""
 from .areas import COVERAGE_COLUMNS, REPORT_COLUMNS, coverage, load_reports, region_to_subdivision, report_problems, tag_leads
+from .local import (
+    LOCAL_COLUMNS,
+    PUBLISHER_COLUMNS,
+    QUERIES,
+    QUERIES_EU,
+    arcgis_hub_rows,
+    eu_portal_rows,
+    merge_local,
+    publishers,
+    socrata_rows,
+)
 from .registry import (
     COLUMNS,
     DEFAULT_PATH,
@@ -34,6 +45,8 @@ from .scan import (
 )
 
 __all__ = [
+    "LOCAL_COLUMNS", "PUBLISHER_COLUMNS", "QUERIES", "QUERIES_EU", "arcgis_hub_rows", "eu_portal_rows", "merge_local",
+    "publishers", "socrata_rows",
     "COVERAGE_COLUMNS", "GRANULARITY", "REPORT_COLUMNS", "coverage", "finer_or_equal", "load_reports",
     "region_to_subdivision", "report_links", "report_problems", "subdivision_country", "subdivisions", "tag_leads",
     "CANDIDATE_COLUMNS", "COLUMNS", "DEFAULT_PATH", "HIDDEN_COUNTRIES", "LEADS_PATH", "ckan_candidates", "find", "fingerprint",

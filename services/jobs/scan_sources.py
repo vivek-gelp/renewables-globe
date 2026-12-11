@@ -5,6 +5,7 @@
     python -m services.jobs.scan_sources pings    [--out scan_out]   # call each source's test link: does it return data?
     python -m services.jobs.scan_sources reports  [--out scan_out]   # new files in each report series (CEA-style PDFs)
     python -m services.jobs.scan_sources export   [--out apps/web/public/data]  # sources.json + coverage.json
+    python -m services.jobs.scan_sources local    [--out scan_out]   # local publishers (counties, cities, utilities)
     python -m services.jobs.scan_sources coverage [--out data/registry/coverage.csv]  # country and state coverage table
 
 check and discover run in GitHub Actions (.github/workflows/source-scan.yml), because Claude's cloud sessions
@@ -192,6 +193,57 @@ def watch_reports(reports: list[dict], out: Path, previous: Path | None = None) 
     return new
 
 
+SOCRATA_APIS = ["https://api.us.socrata.com/api/catalog/v1", "https://api.eu.socrata.com/api/catalog/v1"]
+HUB_API = "https://hub.arcgis.com/api/search/v1/collections/dataset/items"
+EU_API = "https://data.europa.eu/api/hub/search/search"
+
+
+def harvest_local(out: Path, pages: int = 3) -> list[dict]:
+    """Search the catalogue platforms local governments publish on, for energy datasets (all plant types,
+    grid, consumption and production). Saves the first raw response of each platform for test samples."""
+    found: list[list[dict]] = []
+    raw = out / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    saved: set[str] = set()
+
+    def keep(name, payload):
+        if name not in saved and payload:
+            saved.add(name)
+            (raw / f"{name}.json").write_text(json.dumps(payload)[:2_000_000])
+
+    for api in SOCRATA_APIS:
+        name = "socrata_" + api.split("//api.")[1][:2]
+        for q in registry.QUERIES:
+            for page in range(pages):
+                url = api + "?" + urllib.parse.urlencode({"q": q, "only": "dataset", "limit": 100, "offset": page * 100})
+                payload = fetch_json(url)
+                keep(name, payload)
+                rows = safe(registry.socrata_rows, payload, label=name)
+                found.append(rows)
+                if len(payload.get("results") or []) < 100:
+                    break
+    for q in registry.QUERIES:
+        for page in range(pages):
+            url = HUB_API + "?" + urllib.parse.urlencode({"q": q, "limit": 100, "startindex": page * 100 + 1})
+            payload = fetch_json(url)
+            keep("arcgis_hub", payload)
+            found.append(safe(registry.arcgis_hub_rows, payload, label="arcgis-hub"))
+            if len(payload.get("features") or []) < 100:
+                break
+    for q in registry.QUERIES_EU:
+        for page in range(pages):
+            url = EU_API + "?" + urllib.parse.urlencode({"q": q, "filter": "dataset", "limit": 100, "page": page})
+            payload = fetch_json(url)
+            keep("data_europa_eu", payload)
+            found.append(safe(registry.eu_portal_rows, payload, label="data.europa.eu"))
+            if len((payload.get("result") or {}).get("results") or []) < 100:
+                break
+    local = registry.merge_local(found)
+    write_csv(out / "local_datasets.csv", registry.LOCAL_COLUMNS, local)
+    write_csv(out / "local_publishers.csv", registry.PUBLISHER_COLUMNS, registry.publishers(local))
+    return local
+
+
 def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
     known_urls = {r["url"].rstrip("/") for r in rows} | {r["api_docs"].rstrip("/") for r in rows if r["api_docs"]}
     known_sites = {registry.site_key(u) for u in known_urls}
@@ -301,7 +353,7 @@ def summary(status: list[dict], candidates: list[dict], new_leads: int = 0, ping
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["check", "discover", "export", "all", "leads", "pings", "reports", "coverage"])
+    ap.add_argument("command", choices=["check", "discover", "export", "all", "leads", "pings", "reports", "coverage", "local"])
     ap.add_argument("--previous-reports", help="reports_seen.csv from the last run, to find new report files")
     ap.add_argument("--lists", nargs="*", help="leads: local Markdown files as list_id=path (offline import)")
     ap.add_argument("--register", default=str(registry.DEFAULT_PATH))
@@ -333,10 +385,19 @@ def main(argv=None):
     status = check(rows, out, Path(a.previous) if a.previous else None) if a.command in {"check", "all"} else []
     candidates = discover(rows, out) if a.command in {"discover", "all"} else []
     ping_rows = pings(rows, out) if a.command in {"pings", "all"} else []
+    local = harvest_local(out) if a.command in {"local", "all"} else []
     prev_rep = Path(a.previous_reports) if a.previous_reports else None
     new_reports = watch_reports(reports, out, prev_rep) if a.command in {"reports", "all"} else []
     new_leads = len(read_csv(out / "new_leads.csv"))
     text = summary(status, candidates, new_leads, ping_rows, new_reports)
+    if local:
+        pubs = registry.publishers(local)
+        by_level = {}
+        for p in pubs:
+            by_level[p["level"]] = by_level.get(p["level"], 0) + 1
+        text += (f"\n## Local publishers\n\n- Energy datasets found: {len(local)} from {len(pubs)} publishers in "
+                 f"{len({p['country'] for p in pubs if p['country']})} countries\n- Publishers by level: "
+                 + ", ".join(f"{k} {v}" for k, v in sorted(by_level.items())) + "\n")
     (out / "summary.md").write_text(text)
     print(text)
     return 0
