@@ -30,7 +30,7 @@ cd apps/web && npm ci && npm run build && npm test && npm run dev
 ```
 
 ## Build rules
-- Small pull requests, one change each, opened as drafts, reviewed (code review + security review) before merge.
+- One pull request per milestone or coherent feature, opened as a draft, reviewed (code review + security review) before merge. Commit locally and push once the batch is ready; avoid fix-up pushes, since every push uses one of the Vercel account's 100 deployments a day, shared by all products (Vivek, 11 Dec 2026).
 - Every parser and calculation has tests with real sample files; one smoke test per screen; a bug fix starts with a failing test.
 - Secrets only in environment settings (GitHub secrets, Vercel, Supabase), never in the repo.
 - Every PR gets a preview link; production changes only by merging to main.
