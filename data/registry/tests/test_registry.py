@@ -37,7 +37,8 @@ def test_find_country_includes_global_rows():
     ind_grid = {r["id"] for r in R.find(rows(), country="IND", kind="grid")}
     assert {"ind-ctuil", "osm-power"} <= ind_grid
     assert "usa-hifld" not in ind_grid
-    assert {r["id"] for r in R.find(rows(), subdivision="IN-RJ")} == {"ind-sldc-rj"}
+    direct = {r["id"] for r in R.find(rows(), subdivision="IN-RJ", direct_only=True)}
+    assert {"ind-sldc-rj", "ind-rj-serc", "ind-rj-stu", "ind-rj-nodal"} == direct
 
 
 @pytest.mark.parametrize("change, message", [
@@ -162,3 +163,77 @@ def test_country_names_table():
     with open(Path(R.DEFAULT_PATH).parent / "country_names.csv", newline="", encoding="utf-8") as f:
         names = {r["name"]: r["iso3"] for r in csv.DictReader(f)}
     assert names["india"] == "IND" and names["united states"] == "USA" and names["bosnia-herzegovina"] == "BIH"
+
+
+def test_every_row_has_a_granularity_and_india_states_are_covered():
+    rs = rows()
+    assert all(r["granularity"] in R.GRANULARITY for r in rs)
+    states = {r["subdivision"] for r in rs if r["countries"] == "IND" and r["subdivision"]}
+    assert len(states) >= 23
+
+
+def test_state_query_adds_national_sources_that_reach_state_level():
+    rs = rows()
+    rj = {r["id"] for r in R.find(rs, subdivision="IN-RJ")}
+    assert {"ind-rj-stu", "ind-cea", "osm-power"} <= rj  # own publisher, national state-level, global point data
+    assert "ind-iex" not in rj  # national-only market data
+    assert "ind-gj-stu" not in rj  # another state's publisher
+    county = {r["id"] for r in R.find(rs, country="USA", level="county")}
+    assert {"usa-uspvdb", "usa-uswtdb"} <= county and "usa-eia-state" not in county
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"granularity": "city"}, "granularity"),
+    ({"ping_template": "https://x.example/?q={town}"}, "unknown placeholder"),
+    ({"ping": "https://x.example/?state={state2}"}, "concrete example"),
+    ({"countries": "IND", "subdivision": "IN-ZZ"}, "not a current top-level"),
+    ({"countries": "IND", "subdivision": "US-TX"}, "is not in countries"),
+])
+def test_area_rules(change, message):
+    r = dict(rows()[0], **change)
+    assert any(message in p for p in R.problems([r]))
+
+
+def test_secret_placeholders_are_allowed_in_pings():
+    r = dict(rows()[0], ping="https://x.example/?api_key={EIA_API_KEY}", ping_template="https://x.example/?s={state2}&k={EIA_API_KEY}")
+    assert R.problems([r]) == []
+
+
+def test_reports_are_valid_and_cover_cea_and_every_pdf_source():
+    rs, reps = rows(), R.load_reports()
+    assert R.report_problems(reps, {r["id"] for r in rs}) == []
+    ids = {x["id"] for x in reps}
+    assert {"ind-cea-capacity", "ind-cea-transmission", "ind-ctuil-margins"} <= ids
+    watched = {x["source"] for x in reps}
+    assert all(r["id"] in watched for r in rs if r["access"] == "pdf")
+    bad = dict(reps[0], link_pattern="(unclosed", source="nope")
+    assert len(R.report_problems([bad], {r["id"] for r in rs})) == 2
+
+
+def test_report_links_find_new_pdfs():
+    html = ('<a href="/wp-content/uploads/2026/11/installed_capacity_Nov.pdf">Nov</a>'
+            '<a href="/about">About</a><a href="https://cea.nic.in/x/Oct.xlsx">Oct</a><a href="http://[bad">x</a>')
+    links = R.report_links(html, "https://cea.nic.in/installed-capacity-report/?lang=en", r"(?i)\.(pdf|xlsx?)$")
+    assert links == ["https://cea.nic.in/wp-content/uploads/2026/11/installed_capacity_Nov.pdf", "https://cea.nic.in/x/Oct.xlsx"]
+
+
+def test_leads_get_state_codes_from_region_names():
+    tagged = R.tag_leads([{"url": "u", "countries": "IND", "region": "Kerala"},
+                          {"url": "v", "countries": "IND", "region": "MADHYA PRADESH"},
+                          {"url": "w", "countries": "CAN", "region": "Québec"},
+                          {"url": "x", "countries": "IND;PAK", "region": "Punjab"}])
+    assert [t["subdivision"] for t in tagged] == ["IN-KL", "IN-MP", "CA-QC", ""]
+
+
+def test_coverage_has_every_country_and_state_and_is_up_to_date():
+    cov = R.coverage(rows(), R.load_leads(), R.load_reports())
+    countries = [c for c in cov if c["level"] == "country"]
+    states = [c for c in cov if c["level"] == "state"]
+    assert len(countries) >= 240 and len(states) >= 3400
+    assert not any(c["country"] == "RUS" for c in cov)
+    rj = next(c for c in states if c["subdivision"] == "IN-RJ")
+    assert rj["direct"] == 4 and rj["via_national"] > 20 and rj["reports"] > 5
+    with open(Path(R.DEFAULT_PATH).parent / "coverage.csv", newline="", encoding="utf-8") as f:
+        committed = list(csv.DictReader(f))
+    assert committed == [{k: str(v) for k, v in c.items()} for c in cov], \
+        "coverage.csv is stale: run python -m services.jobs.scan_sources coverage --out data/registry/coverage.csv"

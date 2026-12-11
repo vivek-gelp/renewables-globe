@@ -2,7 +2,10 @@
 
     python -m services.jobs.scan_sources check    [--out scan_out]   # is every registered URL alive? did it change?
     python -m services.jobs.scan_sources discover [--out scan_out]   # look for new sources not yet registered
-    python -m services.jobs.scan_sources export   [--out apps/web/public/data]  # sources/v1 JSON for the web and API
+    python -m services.jobs.scan_sources pings    [--out scan_out]   # call each source's test link: does it return data?
+    python -m services.jobs.scan_sources reports  [--out scan_out]   # new files in each report series (CEA-style PDFs)
+    python -m services.jobs.scan_sources export   [--out apps/web/public/data]  # sources.json + coverage.json
+    python -m services.jobs.scan_sources coverage [--out data/registry/coverage.csv]  # country and state coverage table
 
 check and discover run in GitHub Actions (.github/workflows/source-scan.yml), because Claude's cloud sessions
 cannot reach most of these hosts. They never edit data/registry/sources.csv: they write CSV reports that a
@@ -16,6 +19,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -46,6 +50,8 @@ GITHUB_QUERIES = ["power plant database", "transmission grid dataset", "renewabl
 ZENODO_QUERIES = ["power plant database", "transmission network dataset", "solar farm dataset", "wind farm dataset"]
 # Curated Markdown lists in the register whose links are read every week (row id; raw file is the row's api_docs).
 SEED_LISTS = ["awesome-grid-mapping", "emaps-data-sources"]
+PING_COLUMNS = ["id", "checked_at", "http", "bytes", "content_type", "looks_like_data", "skipped", "error"]
+REPORT_SEEN_COLUMNS = ["report_id", "url", "first_seen"]
 STATUS_COLUMNS = ["id", "url", "checked_at", "http", "final_url", "fingerprint", "previous_fingerprint", "changed", "error"]
 
 
@@ -114,6 +120,78 @@ def check(rows: list[dict], out: Path, previous: Path | None = None) -> list[dic
     return status
 
 
+def fill_secrets(url: str) -> tuple[str, str]:
+    """Replace {NAME_KEY} / {NAME_TOKEN} from the environment. Returns (url, missing name or '')."""
+    for name in re.findall(r"\{([A-Z0-9_]+_(?:KEY|TOKEN))\}", url):
+        if not os.environ.get(name):
+            return url, name
+        url = url.replace("{" + name + "}", urllib.parse.quote(os.environ[name], safe=""))
+    return url, ""
+
+
+def looks_like_data(body: bytes, content_type: str) -> bool:
+    head = body[:4000].lstrip()
+    if head[:1] in (b"{", b"[") or "json" in content_type:
+        try:
+            json.loads(body)
+            return True
+        except ValueError:
+            return head[:1] in (b"{", b"[")  # truncated at MAX_BYTES but clearly JSON
+    if b"<?xml" in head[:100] or "xml" in content_type or "csv" in content_type:
+        return True
+    if b"<html" in head[:500].lower():
+        return b"Index of" in head or b"<a href" in body[:20000]  # directory listings count as data
+    return head.count(b",") > 5 and head.count(b"\n") > 1  # CSV served as text/plain
+
+
+def pings(rows: list[dict], out: Path) -> list[dict]:
+    """Call each source's concrete test link once. Keys come from environment settings; without one, skip."""
+    now = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+    def one(r):
+        url, missing = fill_secrets(r["ping"])
+        if missing:
+            return {"id": r["id"], "checked_at": now, "skipped": f"needs {missing}"}
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, text/csv, */*"})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                body, ctype, code = resp.read(MAX_BYTES), resp.headers.get("Content-Type", ""), resp.status
+        except urllib.error.HTTPError as e:
+            return {"id": r["id"], "checked_at": now, "http": e.code, "error": f"HTTP {e.code}"}
+        except Exception as e:  # noqa: BLE001
+            return {"id": r["id"], "checked_at": now, "http": 0, "error": type(e).__name__ + ": " + str(e)[:150]}
+        return {"id": r["id"], "checked_at": now, "http": code, "bytes": len(body), "content_type": ctype[:60],
+                "looks_like_data": looks_like_data(body, ctype), "error": ""}
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        result = list(ex.map(one, [r for r in rows if r["ping"]]))
+    write_csv(out / "pings.csv", PING_COLUMNS, result)
+    return result
+
+
+def watch_reports(reports: list[dict], out: Path, previous: Path | None = None) -> list[dict]:
+    """List matching files on each series' listing page; files not seen in the last run are new issues."""
+    seen = {(r["report_id"], r["url"]): r["first_seen"] for r in read_csv(previous)} if previous else {}
+    first_run = not seen
+    today = dt.date.today().isoformat()
+
+    def one(rep):
+        code, final, body, _ = fetch(rep["listing_url"])
+        if code != 200 or not body:
+            return []
+        return [(rep["id"], u) for u in registry.report_links(body.decode("utf-8", "replace"), final, rep["link_pattern"])]
+
+    found = []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for lst in ex.map(lambda rep: safe(one, rep, label=rep["id"]), reports):
+            found.extend(lst)
+    all_rows = [{"report_id": rid, "url": u, "first_seen": seen.get((rid, u), today)} for rid, u in found]
+    write_csv(out / "reports_seen.csv", REPORT_SEEN_COLUMNS, all_rows)
+    new = [] if first_run else [r for r in all_rows if (r["report_id"], r["url"]) not in seen]
+    write_csv(out / "new_reports.csv", REPORT_SEEN_COLUMNS, new)
+    return new
+
+
 def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
     known_urls = {r["url"].rstrip("/") for r in rows} | {r["api_docs"].rstrip("/") for r in rows if r["api_docs"]}
     known_sites = {registry.site_key(u) for u in known_urls}
@@ -171,13 +249,24 @@ def discover(rows: list[dict], out: Path, html_pages: int = 400) -> list[dict]:
 
 
 def export(rows: list[dict], out: Path) -> dict:
-    doc = registry.served(rows, as_of=dt.date.today().isoformat(), leads=registry.load_leads())
+    leads, reports = registry.tag_leads(registry.load_leads()), registry.load_reports()
+    doc = registry.served(rows, as_of=dt.date.today().isoformat(), leads=leads, reports=reports)
     out.mkdir(parents=True, exist_ok=True)
     (out / "sources.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    cov = registry.coverage(rows, leads, reports)
+    (out / "coverage.json").write_text(json.dumps({"contract": "sources/v1", "as_of": doc["as_of"], "areas": cov},
+                                                  ensure_ascii=False, separators=(",", ":")))
     return doc
 
 
-def summary(status: list[dict], candidates: list[dict], new_leads: int = 0) -> str:
+def write_coverage(rows: list[dict], path: Path) -> list[dict]:
+    cov = registry.coverage(rows, registry.load_leads(), registry.load_reports())
+    write_csv(path, registry.COVERAGE_COLUMNS, cov)
+    return cov
+
+
+def summary(status: list[dict], candidates: list[dict], new_leads: int = 0, ping_rows: list[dict] | None = None,
+            new_reports: list[dict] | None = None) -> str:
     ok = {"200", "201", "202", "203", "204"}
     dead = [s for s in status if str(s["http"]) not in ok]
     blocked = [s for s in dead if str(s["http"]) in {"401", "403", "429"}]
@@ -186,7 +275,20 @@ def summary(status: list[dict], candidates: list[dict], new_leads: int = 0) -> s
     lines = [f"# Source scan {dt.date.today().isoformat()}", "",
              f"- Registered URLs checked: {len(status)}; answering: {len(status) - len(dead)}; not answering: {len(dead)} "
              f"(blocks bots: {len(blocked)}; gone or moved: {len(gone)}; timeouts, resets, TLS: {len(dead) - len(blocked) - len(gone)})",
-             f"- Changed since last scan: {len(changed)}", f"- New candidates: {len(candidates)}", f"- New leads in curated lists: {new_leads}", ""]
+             f"- Changed since last scan: {len(changed)}", f"- New candidates: {len(candidates)}", f"- New leads in curated lists: {new_leads}"]
+    ping_rows, new_reports = ping_rows or [], new_reports or []
+    if ping_rows:
+        ok = [p for p in ping_rows if str(p.get("looks_like_data")) == "True"]
+        skipped = [p for p in ping_rows if p.get("skipped")]
+        lines.append(f"- Test links: {len(ping_rows)}; returned data: {len(ok)}; skipped (no key): {len(skipped)}; "
+                     f"failed: {len(ping_rows) - len(ok) - len(skipped)}")
+    lines += [f"- New report files: {len(new_reports)}", ""]
+    if new_reports:
+        lines += ["## New report files", ""] + [f"- {r['report_id']}: {r['url']}" for r in new_reports[:100]] + [""]
+    bad_pings = [p for p in ping_rows if not p.get("skipped") and str(p.get("looks_like_data")) != "True"]
+    if bad_pings:
+        lines += ["## Test links that did not return data", ""] + [f"- {p['id']}: {p.get('error') or p.get('content_type')}"
+                                                                     for p in bad_pings] + [""]
     if dead:
         lines += ["## Not answering", ""] + [f"- {s['id']}: {s['url']} ({s['error'] or s['http']})" for s in dead] + [""]
     if changed:
@@ -199,7 +301,8 @@ def summary(status: list[dict], candidates: list[dict], new_leads: int = 0) -> s
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["check", "discover", "export", "all", "leads"])
+    ap.add_argument("command", choices=["check", "discover", "export", "all", "leads", "pings", "reports", "coverage"])
+    ap.add_argument("--previous-reports", help="reports_seen.csv from the last run, to find new report files")
     ap.add_argument("--lists", nargs="*", help="leads: local Markdown files as list_id=path (offline import)")
     ap.add_argument("--register", default=str(registry.DEFAULT_PATH))
     ap.add_argument("--out", default="scan_out")
@@ -215,14 +318,25 @@ def main(argv=None):
         write_csv(Path(a.out), registry.LEAD_COLUMNS, leads)
         print(f"{len(leads)} leads -> {a.out}")
         return 0
+    if a.command == "coverage":
+        cov = write_coverage(rows, Path(a.out))
+        print(f"coverage: {len(cov)} areas -> {a.out}")
+        return 0
+    reports = registry.load_reports()
+    bad = registry.report_problems(reports, {r["id"] for r in rows})
+    if bad:
+        raise ValueError("reports.csv invalid:\n" + "\n".join(bad))
     if a.command == "export":
         doc = export(rows, out)
         print(f"sources.json: {doc['count']} sources, {doc['lead_count']} leads")
         return 0
     status = check(rows, out, Path(a.previous) if a.previous else None) if a.command in {"check", "all"} else []
     candidates = discover(rows, out) if a.command in {"discover", "all"} else []
+    ping_rows = pings(rows, out) if a.command in {"pings", "all"} else []
+    prev_rep = Path(a.previous_reports) if a.previous_reports else None
+    new_reports = watch_reports(reports, out, prev_rep) if a.command in {"reports", "all"} else []
     new_leads = len(read_csv(out / "new_leads.csv"))
-    text = summary(status, candidates, new_leads)
+    text = summary(status, candidates, new_leads, ping_rows, new_reports)
     (out / "summary.md").write_text(text)
     print(text)
     return 0

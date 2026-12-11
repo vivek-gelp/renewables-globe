@@ -278,3 +278,21 @@ def markdown_candidates(md: str, list_id: str, known_sites: set[str], names: dic
                     "countries": lead["countries"] or guess_country(lead["url"]), "found_via": "list", "found_on": list_id,
                     "score": s + 3, "reason": why or "curated list"})
     return out
+
+
+def report_links(html: str, page_url: str, pattern: str) -> list[str]:
+    """Absolute links on a listing page whose URL matches the series' pattern (new report files)."""
+    p = _Links()
+    try:
+        p.feed(html)
+    except Exception:
+        pass
+    rx, out = re.compile(pattern), []
+    for href, _text in p.links:
+        try:
+            url = urljoin(page_url, href).split("#")[0]
+        except ValueError:
+            continue
+        if url.startswith(("http://", "https://")) and rx.search(url) and url not in out:
+            out.append(url)
+    return out

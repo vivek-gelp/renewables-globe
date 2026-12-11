@@ -1,4 +1,5 @@
 # Weekly scan of the source register (data/registry): is every registered site still answering, did it change,
+# do the test links return data, which report series (CEA-style PDFs) have new files,
 # and are there new grid or plant data sources (curated lists, links on registered pages, CKAN portals, GitHub,
 # Zenodo)? Runs here because Claude's cloud sessions cannot reach most of these hosts. Never edits the register:
 # results are committed to the source-scan-results/latest branch, and a person adds good finds in a normal PR.
@@ -22,12 +23,19 @@ jobs:
       - run: pip install -e .
       - name: Previous results (for change detection)
         run: |
-          git fetch --depth=1 origin source-scan-results/latest && git show FETCH_HEAD:scan_out/status.csv > previous_status.csv || true
+          git fetch --depth=1 origin source-scan-results/latest || exit 0
+          git show FETCH_HEAD:scan_out/status.csv > previous_status.csv || true
+          git show FETCH_HEAD:scan_out/reports_seen.csv > previous_reports.csv || true
       - name: Check every registered URL and look for new sources
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # GitHub search rate limit only; read-only use
+          # Optional free keys for test links; a missing key just skips that link. Add them as repository secrets.
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
           PREV=""; [ -s previous_status.csv ] && PREV="--previous previous_status.csv"
+          [ -s previous_reports.csv ] && PREV="$PREV --previous-reports previous_reports.csv"
           python -m services.jobs.scan_sources all --out scan_out $PREV
           cat scan_out/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
