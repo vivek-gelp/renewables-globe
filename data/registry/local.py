@@ -8,7 +8,9 @@ functions turn each response into rows tagged with country, state and locality, 
 """
 from __future__ import annotations
 
+import csv
 import re
+from pathlib import Path
 
 from .areas import region_to_subdivision
 from .scan import guess_country, host
@@ -256,3 +258,30 @@ def publishers(rows: list[dict]) -> list[dict]:
 
 
 PUBLISHER_COLUMNS = ["country", "subdivision", "publisher", "level", "locality", "portal", "domain", "datasets", "kinds"]
+
+
+LOCAL_LEVELS = {"county", "city", "utility", "state"}
+DATASETS_PATH = Path(__file__).parent / "local_datasets.csv"
+PUBLISHERS_PATH = Path(__file__).parent / "local_publishers.csv"
+
+
+def load_local(path: str | Path = DATASETS_PATH) -> list[dict]:
+    """Committed local datasets (counties, cities, utilities, state agencies), from the reviewed harvest."""
+    p = Path(path)
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def load_local_publishers(path: str | Path = PUBLISHERS_PATH) -> list[dict]:
+    p = Path(path)
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return [{**r, "datasets": int(r["datasets"] or 0)} for r in csv.DictReader(f)]
+
+
+def local_only(rows: list[dict]) -> list[dict]:
+    """Rows from publishers below national level (or state agencies); national bodies and unknowns dropped."""
+    return [r for r in rows if r["level"] in LOCAL_LEVELS]

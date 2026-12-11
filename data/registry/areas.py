@@ -19,7 +19,7 @@ REPORTS_PATH = HERE / "reports.csv"
 COUNTRIES_PATH = HERE / "countries.csv"
 REPORT_COLUMNS = ["id", "source", "title", "countries", "subdivision", "frequency", "listing_url", "link_pattern", "kinds", "notes"]
 COVERAGE_COLUMNS = ["level", "country", "subdivision", "name", "direct", "via_national", "county_capable", "pingable",
-                    "reports", "leads", "source_ids"]
+                    "reports", "leads", "local_publishers", "source_ids"]
 
 
 def _norm(text: str) -> str:
@@ -81,13 +81,14 @@ def report_problems(reports: list[dict], source_ids: set[str]) -> list[str]:
     return bad
 
 
-def coverage(rows: list[dict], leads: list[dict], reports: list[dict]) -> list[dict]:
+def coverage(rows: list[dict], leads: list[dict], reports: list[dict], local: list[dict] | None = None) -> list[dict]:
     """One line per country and per top-level state: how many sources serve it, at what depth, and which.
 
     direct: publishers registered for exactly that country (national rows) or that state.
     via_national: sources covering the whole country (or world) whose data can be cut to state level.
     county_capable: of all sources serving the area, those with county or point granularity.
     pingable: of those, how many have a test link or template we can call.
+    local_publishers: counties, cities, utilities and state agencies found by the local harvest (local_publishers.csv).
     """
     from collections import defaultdict
 
@@ -99,6 +100,12 @@ def coverage(rows: list[dict], leads: list[dict], reports: list[dict]) -> list[d
             leads_by[(c, "")] += 1
             if lead["subdivision"]:
                 leads_by[(c, lead["subdivision"])] += 1
+    local_by: dict[tuple[str, str], int] = defaultdict(int)
+    for p in local or []:
+        if p["country"]:
+            local_by[(p["country"], "")] += 1
+            if p["subdivision"]:
+                local_by[(p["country"], p["subdivision"])] += 1
     world_reports = sum(1 for x in reports if split(x["countries"]) == ["*"])
     reports_by: dict[tuple[str, str], int] = defaultdict(int)
     for x in reports:
@@ -118,7 +125,8 @@ def coverage(rows: list[dict], leads: list[dict], reports: list[dict]) -> list[d
                     "via_national": len(national),
                     "county_capable": sum(1 for r in serving if finer_or_equal(r["granularity"], "county")),
                     "pingable": sum(1 for r in serving if r["ping"] or r["ping_template"]), "reports": n_reports,
-                    "leads": leads_by[(country, code)], "source_ids": ";".join(sorted(r["id"] for r in direct))})
+                    "leads": leads_by[(country, code)],
+                    "local_publishers": local_by[(country, code)], "source_ids": ";".join(sorted(r["id"] for r in direct))})
 
     for iso3, c in sorted(names.items()):
         if iso3 in HIDDEN_COUNTRIES:

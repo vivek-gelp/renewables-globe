@@ -68,14 +68,19 @@ def fetch(url: str, headers: dict | None = None) -> tuple[int, str, bytes, str]:
         return 0, url, b"", type(e).__name__ + ": " + str(e)[:150]
 
 
+LAST_ERROR: dict[str, str] = {}
+
+
 def fetch_json(url: str, headers: dict | None = None) -> dict:
     code, _, body, err = fetch(url, {"Accept": "application/json", **(headers or {})})
+    LAST_ERROR["error"] = "" if code == 200 else str(err or code)
     if code != 200:
         print(f"  skip {url}: {err or code}", file=sys.stderr)
         return {}
     try:
         return json.loads(body)
     except ValueError:
+        LAST_ERROR["error"] = f"not JSON or cut at {MAX_BYTES} bytes"
         return {}
 
 
@@ -196,6 +201,7 @@ def watch_reports(reports: list[dict], out: Path, previous: Path | None = None) 
 SOCRATA_APIS = ["https://api.us.socrata.com/api/catalog/v1", "https://api.eu.socrata.com/api/catalog/v1"]
 HUB_API = "https://hub.arcgis.com/api/search/v1/collections/dataset/items"
 EU_API = "https://data.europa.eu/api/hub/search/search"
+EU_PAGE = 25
 
 
 def _trim(payload):
@@ -220,7 +226,8 @@ def harvest_local(out: Path, pages: int = 10) -> list[dict]:
     log: list[dict] = []
 
     def keep(name, payload, q="", page=0, url="", rows=(), returned=0):
-        log.append({"platform": name, "query": q, "page": page, "returned": returned, "kept": len(rows), "url": url})
+        log.append({"platform": name, "query": q, "page": page, "returned": returned, "kept": len(rows),
+                    "error": LAST_ERROR.get("error", ""), "url": url})
         if name not in saved and payload:
             saved.add(name)
             (raw / f"{name}.json").write_text(json.dumps(_trim(payload)))
@@ -249,18 +256,23 @@ def harvest_local(out: Path, pages: int = 10) -> list[dict]:
                 break
     for q in registry.QUERIES_EU:
         for page in range(pages):
-            url = EU_API + "?" + urllib.parse.urlencode({"q": q, "filter": "dataset", "limit": 100, "page": page})
+            # 100 multilingual records run past MAX_BYTES, so 34 of 35 searches parsed as empty on 11 Dec 2026.
+            url = EU_API + "?" + urllib.parse.urlencode({"q": q, "filter": "dataset", "limit": EU_PAGE, "page": page})
             payload = fetch_json(url)
             rows = safe(registry.eu_portal_rows, payload, label="data.europa.eu")
             n = len((payload.get("result") or {}).get("results") or [])
             keep("data_europa_eu", payload, q, page, url, rows, n)
             found.append(rows)
-            if n < 100:
+            if n < EU_PAGE:
                 break
-    write_csv(out / "local_requests.csv", ["platform", "query", "page", "returned", "kept", "url"], log)
+    write_csv(out / "local_requests.csv", ["platform", "query", "page", "returned", "kept", "error", "url"], log)
     local = registry.merge_local(found)
     write_csv(out / "local_datasets.csv", registry.LOCAL_COLUMNS, local)
     write_csv(out / "local_publishers.csv", registry.PUBLISHER_COLUMNS, registry.publishers(local))
+    # The part worth reviewing for data/registry: publishers below national level, with their datasets.
+    below = registry.local_only(local)
+    write_csv(out / "local_datasets_below_national.csv", registry.LOCAL_COLUMNS, below)
+    write_csv(out / "local_publishers_below_national.csv", registry.PUBLISHER_COLUMNS, registry.publishers(below))
     return local
 
 
@@ -325,14 +337,18 @@ def export(rows: list[dict], out: Path) -> dict:
     doc = registry.served(rows, as_of=dt.date.today().isoformat(), leads=leads, reports=reports)
     out.mkdir(parents=True, exist_ok=True)
     (out / "sources.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
-    cov = registry.coverage(rows, leads, reports)
+    local_pubs = registry.load_local_publishers()
+    cov = registry.coverage(rows, leads, reports, local_pubs)
+    (out / "local.json").write_text(json.dumps(
+        {"contract": "sources/v1", "as_of": doc["as_of"], "publishers": local_pubs, "datasets": registry.load_local()},
+        ensure_ascii=False, separators=(",", ":")))
     (out / "coverage.json").write_text(json.dumps({"contract": "sources/v1", "as_of": doc["as_of"], "areas": cov},
                                                   ensure_ascii=False, separators=(",", ":")))
     return doc
 
 
 def write_coverage(rows: list[dict], path: Path) -> list[dict]:
-    cov = registry.coverage(rows, registry.load_leads(), registry.load_reports())
+    cov = registry.coverage(rows, registry.load_leads(), registry.load_reports(), registry.load_local_publishers())
     write_csv(path, registry.COVERAGE_COLUMNS, cov)
     return cov
 
