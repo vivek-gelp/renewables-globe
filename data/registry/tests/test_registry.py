@@ -226,7 +226,7 @@ def test_leads_get_state_codes_from_region_names():
 
 
 def test_coverage_has_every_country_and_state_and_is_up_to_date():
-    cov = R.coverage(rows(), R.load_leads(), R.load_reports())
+    cov = R.coverage(rows(), R.load_leads(), R.load_reports(), R.load_local_publishers())
     countries = [c for c in cov if c["level"] == "country"]
     states = [c for c in cov if c["level"] == "state"]
     assert len(countries) >= 240 and len(states) >= 3400
@@ -237,3 +237,14 @@ def test_coverage_has_every_country_and_state_and_is_up_to_date():
         committed = list(csv.DictReader(f))
     assert committed == [{k: str(v) for k, v in c.items()} for c in cov], \
         "coverage.csv is stale: run python -m services.jobs.scan_sources coverage --out data/registry/coverage.csv"
+
+
+def test_committed_local_tier_is_below_national_and_well_formed():
+    pubs, data = R.load_local_publishers(), R.load_local()
+    assert len(pubs) > 300 and len(data) >= len(pubs)
+    assert {p["level"] for p in pubs} <= R.LOCAL_LEVELS and {d["level"] for d in data} <= R.LOCAL_LEVELS
+    iso3, subs = set(R.countries()), R.subdivisions()
+    assert all(p["country"] in iso3 for p in pubs if p["country"]) and not any(p["country"] == "RUS" for p in pubs)
+    assert all(subs[p["subdivision"]]["country"] == p["country"] for p in pubs if p["subdivision"])
+    assert all(d["url"].startswith("https://") or d["url"].startswith("http://") for d in data)
+    assert sum(p["datasets"] for p in pubs) == len(data)

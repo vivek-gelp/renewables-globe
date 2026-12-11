@@ -1,7 +1,17 @@
 """Public entry for data/registry: the per-country register of grid and plant data websites."""
-from .areas import COVERAGE_COLUMNS, REPORT_COLUMNS, coverage, load_reports, region_to_subdivision, report_problems, tag_leads
+from .areas import (
+    COVERAGE_COLUMNS,
+    REPORT_COLUMNS,
+    countries,
+    coverage,
+    load_reports,
+    region_to_subdivision,
+    report_problems,
+    tag_leads,
+)
 from .local import (
     LOCAL_COLUMNS,
+    LOCAL_LEVELS,
     PUBLISHER_COLUMNS,
     QUERIES,
     QUERIES_EU,
@@ -55,10 +65,11 @@ __all__ = [
     "load_local",
     "load_local_publishers",
     "local_only",
+    "LOCAL_LEVELS",
     "LOCAL_COLUMNS", "PUBLISHER_COLUMNS", "QUERIES", "QUERIES_EU", "arcgis_hub_rows", "eu_portal_rows", "merge_local",
     "publishers", "socrata_rows",
     "COVERAGE_COLUMNS", "GRANULARITY", "REPORT_COLUMNS", "coverage", "finer_or_equal", "load_reports",
-    "region_to_subdivision", "report_links", "report_problems", "subdivision_country", "subdivisions", "tag_leads",
+    "countries", "region_to_subdivision", "report_links", "report_problems", "subdivision_country", "subdivisions", "tag_leads",
     "CANDIDATE_COLUMNS", "COLUMNS", "DEFAULT_PATH", "HIDDEN_COUNTRIES", "LEADS_PATH", "ckan_candidates", "find", "fingerprint",
     "LEAD_COLUMNS", "github_candidates", "list_leads", "load", "load_country_names", "load_leads", "markdown_candidates", "merge_candidates", "outbound_candidates", "problems", "served", "site_key", "split",
     "validate", "zenodo_candidates",
