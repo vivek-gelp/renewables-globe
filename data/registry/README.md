@@ -51,6 +51,8 @@ Python standard library only.
 
 First scan (10 Dec 2026, GitHub's US runners): 129 of 160 URLs answered. 11 returned 403 or 429 (sites that block bots, e.g. IRENA, Ember, AEMO), and 14 failed on DNS, timeout, reset or TLS. Six Indian government sites (Grid-India, Vidyut PRAVAH, MERIT, CERC, SRPC, data.gov.in) reset, refused or timed out from that runner, while other Indian sites (CTUIL, CEA, NPP, ERPC, SECI, IEX) answered. The cause is untested: it may be a block on foreign IPs, on data-centre IPs or on our user agent. Test from a browser-like user agent and from an India-hosted machine before deciding where Indian jobs run. Dead URLs found in that scan were corrected (HIFLD, Ofgem, GSE, CAMMESA, REE).
 
+Second scan (11 Dec 2026, after adding areas): 165 of 235 URLs answered. Of the 75 new Indian state publisher sites, most timed out or failed TLS from GitHub's runners, while 4 had dead hostnames, which were fixed or dropped. 23 of the 26 test links that need no key returned data. Whether the Indian state sites block foreign IPs, data-centre IPs or bots is still untested; checking them from a machine in India is the next step.
+
 ## Owner and status
 
 Vivek decides. Status: built; weekly scan live once merged.

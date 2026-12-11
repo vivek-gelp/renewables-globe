@@ -169,7 +169,7 @@ def test_every_row_has_a_granularity_and_india_states_are_covered():
     rs = rows()
     assert all(r["granularity"] in R.GRANULARITY for r in rs)
     states = {r["subdivision"] for r in rs if r["countries"] == "IND" and r["subdivision"]}
-    assert len(states) >= 23
+    assert len(states) >= 22
 
 
 def test_state_query_adds_national_sources_that_reach_state_level():

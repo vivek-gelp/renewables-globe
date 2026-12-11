@@ -774,12 +774,12 @@ state,DMA,DM-08,Saint Mark,0,30,30,8,1,0,
 state,DMA,DM-09,Saint Patrick,0,30,30,8,1,0,
 state,DMA,DM-10,Saint Paul,0,30,30,8,1,0,
 state,DMA,DM-11,Saint Peter,0,30,30,8,1,0,
-country,DNK,,Denmark,5,35,32,13,1,7,dnk-energinet;entsoe-gridmap;entsoe-tp;nordpool;opsd
-state,DNK,DK-81,Nordjylland,0,32,32,9,1,0,
-state,DNK,DK-82,Midtjylland,0,32,32,9,1,0,
-state,DNK,DK-83,Syddanmark,0,32,32,9,1,0,
-state,DNK,DK-84,Hovedstaden,0,32,32,9,1,0,
-state,DNK,DK-85,Sjælland,0,32,32,9,1,0,
+country,DNK,,Denmark,5,35,32,12,1,7,dnk-energinet;entsoe-gridmap;entsoe-tp;nordpool;opsd
+state,DNK,DK-81,Nordjylland,0,32,32,8,1,0,
+state,DNK,DK-82,Midtjylland,0,32,32,8,1,0,
+state,DNK,DK-83,Syddanmark,0,32,32,8,1,0,
+state,DNK,DK-84,Hovedstaden,0,32,32,8,1,0,
+state,DNK,DK-85,Sjælland,0,32,32,8,1,0,
 country,DOM,,Dominican Republic,1,35,30,11,1,6,olade-sielac
 state,DOM,DO-33,Cibao Nordeste,0,31,30,8,1,0,
 state,DOM,DO-34,Cibao Noroeste,0,31,30,8,1,0,
@@ -1265,43 +1265,43 @@ state,IDN,ID-PP,Papua,0,30,30,8,2,0,
 state,IDN,ID-SL,Sulawesi,0,30,30,8,2,0,
 state,IDN,ID-SM,Sumatera,0,30,30,8,2,0,
 country,IMN,,Isle of Man,0,35,30,11,1,0,
-country,IND,,India,23,35,37,12,16,98,ind-bhuvan;ind-cea;ind-cerc;ind-ctuil;ind-data-gov;ind-energy-atlas;ind-grid-india;ind-iced;ind-iex;ind-imd;ind-imd-api;ind-merit;ind-mnre;ind-mosdac;ind-niwe;ind-npp;ind-rpc-er;ind-rpc-nr;ind-rpc-sr;ind-rpc-wr;ind-seci;ind-urbanemissions;ind-vidyut-pravah
-state,IND,IN-AN,Andaman and Nicobar Islands,0,50,37,9,16,0,
-state,IND,IN-AP,Andhra Pradesh,3,50,38,9,18,3,ind-ap-nodal;ind-ap-serc;ind-ap-stu
-state,IND,IN-AR,Arunāchal Pradesh,0,50,37,9,16,1,
-state,IND,IN-AS,Assam,3,50,38,9,18,5,ind-as-nodal;ind-as-serc;ind-as-stu
-state,IND,IN-BR,Bihār,3,50,38,9,18,2,ind-br-nodal;ind-br-serc;ind-br-stu
-state,IND,IN-CG,Chhattīsgarh,4,50,38,9,18,2,ind-cg-nodal;ind-cg-serc;ind-cg-sldc;ind-cg-stu
-state,IND,IN-CH,Chandīgarh,0,50,37,9,16,1,
-state,IND,IN-DH,Dādra and Nagar Haveli and Damān and Diu,0,50,37,9,16,0,
-state,IND,IN-DL,Delhi,3,50,37,9,18,1,ind-dl-serc;ind-dl-sldc;ind-dl-stu
-state,IND,IN-GA,Goa,3,50,38,9,18,1,ind-ga-nodal;ind-ga-serc;ind-ga-stu
-state,IND,IN-GJ,Gujarāt,4,50,38,9,18,2,ind-gj-nodal;ind-gj-serc;ind-gj-stu;ind-sldc-gj
-state,IND,IN-HP,Himāchal Pradesh,4,50,38,9,18,2,ind-hp-nodal;ind-hp-serc;ind-hp-sldc;ind-hp-stu
-state,IND,IN-HR,Haryāna,3,50,38,9,18,0,ind-hr-nodal;ind-hr-serc;ind-hr-stu
-state,IND,IN-JH,Jhārkhand,3,50,38,9,18,1,ind-jh-nodal;ind-jh-serc;ind-jh-stu
-state,IND,IN-JK,Jammu and Kashmīr,1,50,37,9,17,0,ind-jk-stu
-state,IND,IN-KA,Karnātaka,4,50,38,9,18,2,ind-ka-nodal;ind-ka-serc;ind-ka-stu;ind-sldc-ka
-state,IND,IN-KL,Kerala,3,50,38,9,18,3,ind-kl-nodal;ind-kl-serc;ind-kl-stu
-state,IND,IN-LA,Ladākh,0,50,37,9,16,0,
-state,IND,IN-LD,Lakshadweep,0,50,37,9,16,0,
-state,IND,IN-MH,Mahārāshtra,4,50,38,9,18,6,ind-mh-nodal;ind-mh-serc;ind-mh-sldc;ind-mh-stu
-state,IND,IN-ML,Meghālaya,0,50,37,9,16,1,
-state,IND,IN-MN,Manipur,0,50,37,9,16,1,
-state,IND,IN-MP,Madhya Pradesh,4,50,38,9,18,3,ind-mp-nodal;ind-mp-serc;ind-mp-sldc;ind-mp-stu
-state,IND,IN-MZ,Mizoram,0,50,37,9,16,2,
-state,IND,IN-NL,Nāgāland,0,50,37,9,16,1,
-state,IND,IN-OD,Odisha,4,50,38,9,18,3,ind-od-nodal;ind-od-serc;ind-od-sldc;ind-od-stu
-state,IND,IN-PB,Punjab,4,50,38,9,18,2,ind-pb-nodal;ind-pb-serc;ind-pb-sldc;ind-pb-stu
-state,IND,IN-PY,Puducherry,0,50,37,9,16,0,
-state,IND,IN-RJ,Rājasthān,4,50,38,9,18,2,ind-rj-nodal;ind-rj-serc;ind-rj-stu;ind-sldc-rj
-state,IND,IN-SK,Sikkim,0,50,37,9,16,1,
-state,IND,IN-TN,Tamil Nādu,3,50,38,9,18,1,ind-tn-nodal;ind-tn-serc;ind-tn-stu
-state,IND,IN-TR,Tripura,0,50,37,9,16,3,
-state,IND,IN-TS,Telangāna,3,50,38,9,18,2,ind-ts-nodal;ind-ts-serc;ind-ts-stu
-state,IND,IN-UK,Uttarākhand,3,50,38,9,18,5,ind-uk-nodal;ind-uk-serc;ind-uk-stu
-state,IND,IN-UP,Uttar Pradesh,4,50,38,9,18,3,ind-up-nodal;ind-up-serc;ind-up-sldc;ind-up-stu
-state,IND,IN-WB,West Bengal,4,50,38,9,18,4,ind-wb-nodal;ind-wb-serc;ind-wb-sldc;ind-wb-stu
+country,IND,,India,23,35,37,11,16,98,ind-bhuvan;ind-cea;ind-cerc;ind-ctuil;ind-data-gov;ind-energy-atlas;ind-grid-india;ind-iced;ind-iex;ind-imd;ind-imd-api;ind-merit;ind-mnre;ind-mosdac;ind-niwe;ind-npp;ind-rpc-er;ind-rpc-nr;ind-rpc-sr;ind-rpc-wr;ind-seci;ind-urbanemissions;ind-vidyut-pravah
+state,IND,IN-AN,Andaman and Nicobar Islands,0,50,37,8,16,0,
+state,IND,IN-AP,Andhra Pradesh,3,50,38,8,18,3,ind-ap-nodal;ind-ap-serc;ind-ap-stu
+state,IND,IN-AR,Arunāchal Pradesh,0,50,37,8,16,1,
+state,IND,IN-AS,Assam,3,50,38,8,18,5,ind-as-nodal;ind-as-serc;ind-as-stu
+state,IND,IN-BR,Bihār,3,50,38,8,18,2,ind-br-nodal;ind-br-serc;ind-br-stu
+state,IND,IN-CG,Chhattīsgarh,4,50,38,8,18,2,ind-cg-nodal;ind-cg-serc;ind-cg-sldc;ind-cg-stu
+state,IND,IN-CH,Chandīgarh,0,50,37,8,16,1,
+state,IND,IN-DH,Dādra and Nagar Haveli and Damān and Diu,0,50,37,8,16,0,
+state,IND,IN-DL,Delhi,3,50,37,8,18,1,ind-dl-serc;ind-dl-sldc;ind-dl-stu
+state,IND,IN-GA,Goa,3,50,38,8,18,1,ind-ga-nodal;ind-ga-serc;ind-ga-stu
+state,IND,IN-GJ,Gujarāt,4,50,38,8,18,2,ind-gj-nodal;ind-gj-serc;ind-gj-stu;ind-sldc-gj
+state,IND,IN-HP,Himāchal Pradesh,4,50,38,8,18,2,ind-hp-nodal;ind-hp-serc;ind-hp-sldc;ind-hp-stu
+state,IND,IN-HR,Haryāna,3,50,38,8,18,0,ind-hr-nodal;ind-hr-serc;ind-hr-stu
+state,IND,IN-JH,Jhārkhand,3,50,38,8,18,1,ind-jh-nodal;ind-jh-serc;ind-jh-stu
+state,IND,IN-JK,Jammu and Kashmīr,0,50,37,8,16,0,
+state,IND,IN-KA,Karnātaka,4,50,38,8,18,2,ind-ka-nodal;ind-ka-serc;ind-ka-stu;ind-sldc-ka
+state,IND,IN-KL,Kerala,3,50,38,8,18,3,ind-kl-nodal;ind-kl-serc;ind-kl-stu
+state,IND,IN-LA,Ladākh,0,50,37,8,16,0,
+state,IND,IN-LD,Lakshadweep,0,50,37,8,16,0,
+state,IND,IN-MH,Mahārāshtra,4,50,38,8,18,6,ind-mh-nodal;ind-mh-serc;ind-mh-sldc;ind-mh-stu
+state,IND,IN-ML,Meghālaya,0,50,37,8,16,1,
+state,IND,IN-MN,Manipur,0,50,37,8,16,1,
+state,IND,IN-MP,Madhya Pradesh,4,50,38,8,18,3,ind-mp-nodal;ind-mp-serc;ind-mp-sldc;ind-mp-stu
+state,IND,IN-MZ,Mizoram,0,50,37,8,16,2,
+state,IND,IN-NL,Nāgāland,0,50,37,8,16,1,
+state,IND,IN-OD,Odisha,4,50,38,8,18,3,ind-od-nodal;ind-od-serc;ind-od-sldc;ind-od-stu
+state,IND,IN-PB,Punjab,4,50,38,8,18,2,ind-pb-nodal;ind-pb-serc;ind-pb-sldc;ind-pb-stu
+state,IND,IN-PY,Puducherry,0,50,37,8,16,0,
+state,IND,IN-RJ,Rājasthān,4,50,38,8,18,2,ind-rj-nodal;ind-rj-serc;ind-rj-stu;ind-sldc-rj
+state,IND,IN-SK,Sikkim,0,50,37,8,16,1,
+state,IND,IN-TN,Tamil Nādu,3,50,38,8,18,1,ind-tn-nodal;ind-tn-serc;ind-tn-stu
+state,IND,IN-TR,Tripura,0,50,37,8,16,3,
+state,IND,IN-TS,Telangāna,3,50,38,8,18,2,ind-ts-nodal;ind-ts-serc;ind-ts-stu
+state,IND,IN-UK,Uttarākhand,3,50,38,8,18,5,ind-uk-nodal;ind-uk-serc;ind-uk-stu
+state,IND,IN-UP,Uttar Pradesh,4,50,38,8,18,3,ind-up-nodal;ind-up-serc;ind-up-sldc;ind-up-stu
+state,IND,IN-WB,West Bengal,4,50,38,8,18,4,ind-wb-nodal;ind-wb-serc;ind-wb-sldc;ind-wb-stu
 country,IOT,,British Indian Ocean Territory,0,35,30,11,1,0,
 country,IRL,,Ireland,2,35,30,12,1,4,entsoe-gridmap;entsoe-tp
 state,IRL,IE-C,Connaught,0,30,30,8,1,0,

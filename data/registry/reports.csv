@@ -81,4 +81,3 @@ ind-dl-serc-pdfs,ind-dl-serc,New documents on Delhi regulator,IND,IN-DL,irregula
 ind-dl-stu-pdfs,ind-dl-stu,New documents on Delhi transmission utility,IND,IN-DL,irregular,https://dtl.gov.in/,(?i)\.(pdf|xlsx?|csv|zip)$,grid;queue,Generic: any new document linked from the publisher page
 ind-ga-serc-pdfs,ind-ga-serc,New documents on Goa regulator,IND,IN-GA,irregular,https://jercuts.gov.in/,(?i)\.(pdf|xlsx?|csv|zip)$,regulation;market,Generic: any new document linked from the publisher page
 ind-ga-stu-pdfs,ind-ga-stu,New documents on Goa transmission utility,IND,IN-GA,irregular,https://goaelectricity.gov.in/,(?i)\.(pdf|xlsx?|csv|zip)$,grid;queue,Generic: any new document linked from the publisher page
-ind-jk-stu-pdfs,ind-jk-stu,New documents on Jammu and Kashmir transmission utility,IND,IN-JK,irregular,https://jkptcl.nic.in/,(?i)\.(pdf|xlsx?|csv|zip)$,grid;queue,Generic: any new document linked from the publisher page
