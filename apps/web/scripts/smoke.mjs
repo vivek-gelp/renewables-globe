@@ -29,6 +29,21 @@ if (gridServed) {
   if (!drawn) { console.error('grid substations not drawn near Bhadla'); process.exit(1); }
   console.log(`grid ok: ${drawn} substations drawn near Bhadla`);
 }
+// India readiness (milestone 4): the MW input re-judges every substation
+const hasReadiness = await page.evaluate(() => !document.getElementById('readiness').hidden);
+if (hasReadiness) {
+  const count = async () => page.evaluate(() => Number(document.querySelector('#ss-count b').textContent));
+  await page.fill('#ss-mw', '1');
+  await page.dispatchEvent('#ss-mw', 'change');
+  const small = await count();
+  await page.fill('#ss-mw', '2000');
+  await page.dispatchEvent('#ss-mw', 'change');
+  const big = await count();
+  if (!(small > big)) { console.error(`MW input did not change the result (${small} vs ${big})`); process.exit(1); }
+  const charts = await page.evaluate(() => document.querySelectorAll('#readiness svg.spark').length);
+  if (!charts) { console.error('no history charts in the readiness panel'); process.exit(1); }
+  console.log(`readiness ok: ${small} substations fit 1 MW, ${big} fit 2000 MW, ${charts} history charts`);
+}
 await browser.close();
 if (errors.length) { console.error('Console errors:', errors); process.exit(1); }
 console.log('smoke ok');

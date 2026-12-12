@@ -1,0 +1,495 @@
+{
+  "parser": "ctuil-monthly-re-1",
+  "raw_location": "project files data-raw/ctuil (spike-results/history-2-ctuil, 12 Dec 2026)",
+  "months": [
+    "2023-12-31",
+    "2024-01-31",
+    "2024-02-29",
+    "2024-03-31",
+    "2024-04-30",
+    "2024-05-31",
+    "2024-06-30",
+    "2024-07-31",
+    "2024-08-31",
+    "2024-09-30",
+    "2024-10-31",
+    "2024-11-30",
+    "2024-12-31",
+    "2025-01-31",
+    "2025-02-28",
+    "2025-03-31",
+    "2025-04-30",
+    "2025-05-31",
+    "2025-06-30",
+    "2025-07-31",
+    "2025-08-31"
+  ],
+  "rows": 2211,
+  "files": [
+    {
+      "title": "175186609524RE SS Margin_30-04-2025_final.pdf",
+      "url": "https://ctuil.in/uploads/assets/175186609524RE%20SS%20Margin_30-04-2025_final.pdf",
+      "as_of": "2025-04-30",
+      "sha256": "04501dc528b203f7ae4de6c00ca20ee3d72179d01d46e7d47e39bd724b736d4d",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 23830.0,
+        "printed": 23830.0,
+        "diff": 0.0,
+        "stations": 78,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "174322839089RE SS Margin_31-01-2025_final.pdf",
+      "url": "https://ctuil.in/uploads/assets/174322839089RE%20SS%20Margin_31-01-2025_final.pdf",
+      "as_of": "2025-01-31",
+      "sha256": "06b3b280cea0291873999f878008dd29c5861808ba02d2905ffb4b8b7223a909",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 24391.0,
+        "printed": 24391.0,
+        "diff": 0.0,
+        "stations": 78,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "169027994538Cluster Wise RE SS Margin_31-05-2023.pdf",
+      "url": "https://ctuil.in/uploads/renewable_energy/169027994538Cluster%20Wise%20RE%20SS%20Margin_31-05-2023.pdf",
+      "as_of": "2023-05-31",
+      "sha256": "2c03b2b061fcd36a68498d60f0cf3f2d6be7c582912fce773e59a5b07fd03411",
+      "checks": {
+        "ok": false,
+        "basis": "All India total",
+        "extracted": 70710.0,
+        "printed": 80619.0,
+        "diff": -9909.0,
+        "stations": 33,
+        "parts": 33
+      },
+      "used": false
+    },
+    {
+      "title": "176415766716RE SS Margin-31-08-2025_approved.pdf",
+      "url": "https://ctuil.in/uploads/assets/176415766716RE%20SS%20Margin-31-08-2025_approved.pdf",
+      "as_of": "2025-08-31",
+      "sha256": "4d5cb52c944027242b08da0435504692491ac1c952f81a8d5095d9db52c56d27",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 31989.0,
+        "printed": 31988.0,
+        "diff": 1.0,
+        "stations": 80,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "169052441496Cluster wise RE SS - 30 June 23.pdf",
+      "url": "https://ctuil.in/uploads/renewable_energy/169052441496Cluster%20wise%20RE%20SS%20-%2030%20June%2023.pdf",
+      "as_of": null,
+      "sha256": "51a2711884aef375ee2915f3fd9ebab42acfe9a6d2337b03f96beac750fb6d2a",
+      "checks": {
+        "ok": false,
+        "basis": "All India total",
+        "extracted": 66580.0,
+        "printed": 74482.0,
+        "diff": -7902.0,
+        "stations": 34,
+        "parts": 33,
+        "reason": "no date in the file name"
+      },
+      "used": false
+    },
+    {
+      "title": "173694757984RE SS Margin_30-11-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/173694757984RE%20SS%20Margin_30-11-2024.pdf",
+      "as_of": "2024-11-30",
+      "sha256": "547cc2a8232fdb16d3855be88ac7039fbb2397111d6b3f3230ba3e859a05f96c",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 26840.0,
+        "printed": 26840.0,
+        "diff": 0.0,
+        "stations": 78,
+        "parts": 31
+      },
+      "used": true
+    },
+    {
+      "title": "171506124841RE SS Margin_31-03-2024_R1.pdf",
+      "url": "https://ctuil.in/uploads/assets/171506124841RE%20SS%20Margin_31-03-2024_R1.pdf",
+      "as_of": "2024-03-31",
+      "sha256": "647f92b906cbe23532d9a427984f885ade28e33f32466f10f8797bb3181e62a0",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 50490.0,
+        "printed": 50490.0,
+        "diff": 0.0,
+        "stations": 61,
+        "parts": 32
+      },
+      "used": true
+    },
+    {
+      "title": "174585870181RE Ss_28-02-2025.pdf",
+      "url": "https://ctuil.in/uploads/assets/174585870181RE%20Ss_28-02-2025.pdf",
+      "as_of": "2025-02-28",
+      "sha256": "6698e36147be8a4c7f2b63329ddd51113c0b30348594625646e2ee257db5216d",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 22691.0,
+        "printed": 22691.0,
+        "diff": 0.0,
+        "stations": 79,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "169346358771Cluster wise RE Ss 31.07.2023.pdf",
+      "url": "https://ctuil.in/uploads/renewable_energy/169346358771Cluster%20wise%20RE%20Ss%2031.07.2023.pdf",
+      "as_of": "2023-07-31",
+      "sha256": "67f3a2f1eaefe641c35fe5fbb560e0af91fe03e348ad3cc425ec4961cd8d4fd5",
+      "checks": {
+        "ok": false,
+        "basis": "All India total",
+        "extracted": 62605.0,
+        "printed": 70417.0,
+        "diff": -7812.0,
+        "stations": 35,
+        "parts": 33
+      },
+      "used": false
+    },
+    {
+      "title": "172191756630RE SS Margin_30-06-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/172191756630RE%20SS%20Margin_30-06-2024.pdf",
+      "as_of": "2024-06-30",
+      "sha256": "6a32567dccdbdc9d88174d4e44cc7121d4c14e57a9930f7ee6b0a244601bde86",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 41115.0,
+        "printed": 41115.0,
+        "diff": 0.0,
+        "stations": 73,
+        "parts": 32
+      },
+      "used": false
+    },
+    {
+      "title": "175975398586RE SS Margin-31-07-2025_approved.pdf",
+      "url": "https://ctuil.in/uploads/assets/175975398586RE%20SS%20Margin-31-07-2025_approved.pdf",
+      "as_of": "2025-07-31",
+      "sha256": "797ab38686790b2d6bbfbdcfb7203a4723b5f8fb9baeba9367b04f0901256541",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 32570.0,
+        "printed": 32570.0,
+        "diff": 0.0,
+        "stations": 81,
+        "parts": 32
+      },
+      "used": true
+    },
+    {
+      "title": "170566483125RE SS Margin_31-12-2023_approved.pdf",
+      "url": "https://ctuil.in/uploads/assets/170566483125RE%20SS%20Margin_31-12-2023_approved.pdf",
+      "as_of": "2023-12-31",
+      "sha256": "94b4d3870b7e6810c9171090310580b2c140da2434a9673d6b45e2603c848a84",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 55060.0,
+        "printed": 55060.0,
+        "diff": 0.0,
+        "stations": 55,
+        "parts": 31
+      },
+      "used": true
+    },
+    {
+      "title": "174134357997RE SS Margin_web_31-12-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/174134357997RE%20SS%20Margin_web_31-12-2024.pdf",
+      "as_of": "2024-12-31",
+      "sha256": "9d19727ba142ae7351a878f880571b73dfdc441edb1918b9e1126e50a0654de8",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 26888.0,
+        "printed": 26889.0,
+        "diff": -1.0,
+        "stations": 78,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "173579857690RE SS Margin_31-10-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/173579857690RE%20SS%20Margin_31-10-2024.pdf",
+      "as_of": "2024-10-31",
+      "sha256": "a7935f7df78e3112290e226d6cf0e89e6cea7beaf55d2db763407d6a50ef410a",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 29783.0,
+        "printed": 29783.0,
+        "diff": 0.0,
+        "stations": 77,
+        "parts": 31
+      },
+      "used": true
+    },
+    {
+      "title": "175507689534RE SS Margin_31-05-2025_final.pdf",
+      "url": "https://ctuil.in/uploads/assets/175507689534RE%20SS%20Margin_31-05-2025_final.pdf",
+      "as_of": "2025-05-31",
+      "sha256": "ad171bc7b8e8d7e8a61b348e64b4f3a5213d3150d58e096cd1ec5ab91f5feeb9",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 27270.0,
+        "printed": 27270.0,
+        "diff": 0.0,
+        "stations": 80,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "171689734266RE SS Margin_30-04-2024_rev-1.pdf",
+      "url": "https://ctuil.in/uploads/assets/171689734266RE%20SS%20Margin_30-04-2024_rev-1.pdf",
+      "as_of": "2024-04-30",
+      "sha256": "b143940a9e9a4780a05850354508bd9d2726d228e7aaec574bcd78abf69da57f",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 48156.0,
+        "printed": 48156.0,
+        "diff": 0.0,
+        "stations": 67,
+        "parts": 32
+      },
+      "used": true
+    },
+    {
+      "title": "175742184847RE SS Margin-30-06-2025_final.pdf",
+      "url": "https://ctuil.in/uploads/assets/175742184847RE%20SS%20Margin-30-06-2025_final.pdf",
+      "as_of": "2025-06-30",
+      "sha256": "b51da647ae8afcf0665ab5b5bc46b0b90fa2417c30a2b97c9e33699d0c0de0d7",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 30000.0,
+        "printed": 30000.0,
+        "diff": 0.0,
+        "stations": 80,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "171618293974RE SS Margin_30-04-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/171618293974RE%20SS%20Margin_30-04-2024.pdf",
+      "as_of": "2024-04-30",
+      "sha256": "b66c3345490e12902f106c6ddcd0af78224bae5213c49e7d8e86f042db391874",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 48156.0,
+        "printed": 48156.0,
+        "diff": 0.0,
+        "stations": 67,
+        "parts": 32
+      },
+      "used": false
+    },
+    {
+      "title": "171923971610RE SS Margin_31-05-2024_rev-3.pdf",
+      "url": "https://ctuil.in/uploads/assets/171923971610RE%20SS%20Margin_31-05-2024_rev-3.pdf",
+      "as_of": "2024-05-31",
+      "sha256": "b7033a73b9537c6103d0f32153cca5a96fa9833bab74178c2e47fb086ccff901",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 42346.0,
+        "printed": 42346.0,
+        "diff": 0.0,
+        "stations": 72,
+        "parts": 32
+      },
+      "used": true
+    },
+    {
+      "title": "171145073128RE SS Margin_29-02-2024_approved.pdf",
+      "url": "https://ctuil.in/uploads/assets/171145073128RE%20SS%20Margin_29-02-2024_approved.pdf",
+      "as_of": "2024-02-29",
+      "sha256": "bbd7f7bc3e503631a6006884bdea2b82c3140d2dac21b8aea57a33f365b6a22e",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 52160.0,
+        "printed": 52160.0,
+        "diff": 0.0,
+        "stations": 59,
+        "parts": 30
+      },
+      "used": true
+    },
+    {
+      "title": "171346037802Approved_RE SS Margin_31-03-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/171346037802Approved_RE%20SS%20Margin_31-03-2024.pdf",
+      "as_of": "2024-03-31",
+      "sha256": "bd1524b703979cbfd25e0ce09ae8cd88e442765b36f053f01f1b4cda2d65986a",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 46990.0,
+        "printed": 46990.0,
+        "diff": 0.0,
+        "stations": 61,
+        "parts": 32
+      },
+      "used": false
+    },
+    {
+      "title": "173039159992RE SS Margin_30-09-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/173039159992RE%20SS%20Margin_30-09-2024.pdf",
+      "as_of": "2024-09-30",
+      "sha256": "caf4031992dbf9dabb01fd2fe9ea935e4c0309a76c89d210ff618ebc6706b3a9",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 31765.0,
+        "printed": 31766.0,
+        "diff": -1.0,
+        "stations": 77,
+        "parts": 31
+      },
+      "used": true
+    },
+    {
+      "title": "174833063691RE SS Margin_31-03-2025_final.pdf",
+      "url": "https://ctuil.in/uploads/assets/174833063691RE%20SS%20Margin_31-03-2025_final.pdf",
+      "as_of": "2025-03-31",
+      "sha256": "d02604f760d73fa080e77c8a4cf5f370d20e91cae114536aa78f2a5dcb66e90d",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 19890.0,
+        "printed": 19890.0,
+        "diff": 0.0,
+        "stations": 78,
+        "parts": 33
+      },
+      "used": true
+    },
+    {
+      "title": "170269971269Cluster Wise RE SS Margin_30-11-2023.pdf",
+      "url": "https://ctuil.in/uploads/renewable_energy/170269971269Cluster%20Wise%20RE%20SS%20Margin_30-11-2023.pdf",
+      "as_of": "2023-11-30",
+      "sha256": "d17ad5adbaf7dc24bc58e20cdc60eae751960ca1ed2d023300ada7eefdff6211",
+      "checks": {
+        "ok": false,
+        "basis": "All India total",
+        "extracted": 45804.2,
+        "printed": 48519.0,
+        "diff": -2714.8,
+        "stations": 36,
+        "parts": 33
+      },
+      "used": false
+    },
+    {
+      "title": "172224761750RE SS Margin_30-06-2024_R1.pdf",
+      "url": "https://ctuil.in/uploads/assets/172224761750RE%20SS%20Margin_30-06-2024_R1.pdf",
+      "as_of": "2024-06-30",
+      "sha256": "d5484a7f8b81a8d67519a7e85ff445eb7963668755a03d1295e81571c1bb2f07",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 40806.0,
+        "printed": 40806.0,
+        "diff": 0.0,
+        "stations": 73,
+        "parts": 32
+      },
+      "used": true
+    },
+    {
+      "title": "173039155828RE SS Margin_31-08-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/173039155828RE%20SS%20Margin_31-08-2024.pdf",
+      "as_of": "2024-08-31",
+      "sha256": "dd1a987eb028881d157adae85d5a4b2ecb90ea29bac864564beace88deff168e",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 33004.0,
+        "printed": 33005.0,
+        "diff": -1.0,
+        "stations": 78,
+        "parts": 31
+      },
+      "used": true
+    },
+    {
+      "title": "169765022844Cluster Wise RE SS Margin_30-09-2023_approved.pdf",
+      "url": "https://ctuil.in/uploads/renewable_energy/169765022844Cluster%20Wise%20RE%20SS%20Margin_30-09-2023_approved.pdf",
+      "as_of": "2023-09-30",
+      "sha256": "e29dc2697892843f2a638dc5d766307a0771719333a3f39aad60bd2f623f57a0",
+      "checks": {
+        "ok": false,
+        "basis": "All India total",
+        "extracted": 44639.0,
+        "printed": 50204.0,
+        "diff": -5565.0,
+        "stations": 37,
+        "parts": 33
+      },
+      "used": false
+    },
+    {
+      "title": "170868492749Cluster Wise RE SS Margin_31-01-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/170868492749Cluster%20Wise%20RE%20SS%20Margin_31-01-2024.pdf",
+      "as_of": "2024-01-31",
+      "sha256": "fdb1f044e2cdaf84379201c836014933d0d90e950d674110caffa3afcc2d52eb",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 55714.0,
+        "printed": 55713.0,
+        "diff": 1.0,
+        "stations": 56,
+        "parts": 31
+      },
+      "used": true
+    },
+    {
+      "title": "172637408091RE SS Margin_31-07-2024.pdf",
+      "url": "https://ctuil.in/uploads/assets/172637408091RE%20SS%20Margin_31-07-2024.pdf",
+      "as_of": "2024-07-31",
+      "sha256": "fea2d5c597fdc4e22de4359d84f8df431017426d26f3960e148a25e1f0238b43",
+      "checks": {
+        "ok": true,
+        "basis": "All India total",
+        "extracted": 32229.0,
+        "printed": 32229.0,
+        "diff": 0.0,
+        "stations": 73,
+        "parts": 33
+      },
+      "used": true
+    }
+  ]
+}

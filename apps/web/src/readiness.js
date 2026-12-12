@@ -64,9 +64,23 @@ export function sparkline(history, w = 220, h = 44) {
   const x = (i) => (t1 === t0 ? 0 : ((t[i] - t0) / (t1 - t0)) * (w - 8) + 4);
   const y = (i) => h - 4 - (v[i] / vmax) * (h - 8);
   const d = pts.map((_, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(i).toFixed(1)}`).join('');
-  const dots = pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(i).toFixed(1)}" r="2"><title>${escapeHtml(p.as_of)}: ${mw(p.margin_mw)}${p.kind ? ` (${escapeHtml(p.kind)})` : ''}</title></circle>`).join('');
+  const dots = pts.map((p, i) => `<circle class="${p.kind ? 'before' : ''}" cx="${x(i).toFixed(1)}" cy="${y(i).toFixed(1)}" r="2"><title>${escapeHtml(p.as_of)}: ${mw(p.margin_mw)}${p.kind ? ` (${escapeHtml(p.kind)})` : ''}</title></circle>`).join('');
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Margin history, ${pts.length} declarations from ${escapeHtml(pts[0].as_of)} to ${escapeHtml(pts[pts.length - 1].as_of)}"><path d="${d}"/>${dots}</svg>`
-    + `<div class="axis"><span>${escapeHtml(pts[0].as_of.slice(0, 7))}</span><span>max ${mw(vmax)}</span><span>${escapeHtml(pts[pts.length - 1].as_of.slice(0, 7))}</span></div>`;
+    + `<div class="axis" style="width:${w}px"><span>${escapeHtml(pts[0].as_of.slice(0, 7))}</span><span>max ${mw(vmax)}</span><span>${escapeHtml(pts[pts.length - 1].as_of.slice(0, 7))}</span></div>`;
+}
+
+/** One substation's margin over time for an hour type: the monthly whole-station figures (Dec 2023 to
+ * Aug 2025, one margin for any hour) followed by the Annex-C declarations for that hour. */
+export function historyFor(s, hour) {
+  const before = (s.monthly_history || []).map((p) => ({ ...p, kind: 'monthly, whole station, any hour' }));
+  return [...before, ...(s[hour].history || [])];
+}
+
+/** All-India margin: monthly totals, then the declarations' totals for the hour type. */
+export function nationalHistory(doc, hour) {
+  const before = (doc.monthly_totals || []).map((p) => ({ ...p, kind: 'monthly, any hour' }));
+  const key = hour === 'solar' ? 'margin_solar_mw' : 'margin_nonsolar_mw';
+  return [...before, ...doc.declarations.map((d) => ({ as_of: d.as_of, margin_mw: d.total[key] }))];
 }
 
 /** Cards in the latest declaration, judged for the request and sorted best first. */
@@ -93,11 +107,13 @@ export function renderReadiness(el, doc, query = '') {
     return `<li class="card">${statusChip(c.status)} <b>${escapeHtml(s.display_name)}</b> <small>${escapeHtml(s.state || '')}</small>
       <div class="sub">${c.margin_mw != null ? `${mw(c.margin_mw)} ${hour === 'solar' ? 'solar-hour' : 'non-solar-hour'} margin` : 'Margin not yet determined'}${c.bays_free != null ? ` · ${c.bays_free} free bays` : ''}${trendTxt}</div>
       <div class="sub">${c.reasons.map(escapeHtml).join('; ')} · <a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL ${escapeHtml(c.as_of)}, p.${c.source_page}</a></div>
-      ${sparkline(c.history)}</li>`;
+      ${sparkline(historyFor(s, hour))}</li>`;
   }).join('');
   el.innerHTML = `
     <h2>India: ISTS connection margin</h2>
-    <p class="note">All-India margin by CTUIL declaration:</p>
+    <p class="note">All-India margin since Dec 2023 (hollow points: monthly figures before CTUIL split solar and non-solar hours in Aug 2026):</p>
+    ${sparkline(nationalHistory(doc, hour), 300, 56)}
+    <p class="note">Latest declarations:</p>
     <ol class="decls">${trend}</ol>
     <div class="ask"><label>Plant size <input id="ss-mw" type="number" min="1" max="5000" step="1" value="${escapeHtml(req.mw)}" /> MW</label></div>
     <div class="seg"><button data-hour="solar" class="${hour === 'solar' ? 'on' : ''}">Solar hours</button><button data-hour="nonsolar" class="${hour === 'nonsolar' ? 'on' : ''}">Non-solar hours</button></div>

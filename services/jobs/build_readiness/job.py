@@ -15,8 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from data.sources.ctuil import SOURCE, classify, parse_pdf
-from features.grid_readiness import card
+from data.sources.ctuil import SOURCE, classify, monthly, parse_pdf
+from features.grid_readiness import card, history_key, monthly_points
 
 DEFAULT_MW = 50.0
 
@@ -51,8 +51,10 @@ def load_history(pdf_dir: str | Path) -> tuple[pd.DataFrame, list[dict]]:
     return pd.DataFrame(rows), sorted(decls, key=lambda d: d["as_of"])
 
 
-def build(pdf_dir: str, out: str, today: dt.date | None = None) -> dict:
+def build(pdf_dir: str, out: str, today: dt.date | None = None, monthly_path: str | None = None) -> dict:
     hist, decls = load_history(pdf_dir)
+    mpath = monthly_path or monthly.CLEANED
+    before = monthly_points(monthly.load(mpath))
     today = today or dt.datetime.now(dt.UTC).date()
     latest = hist["as_of"].max()
     cards = []
@@ -71,13 +73,19 @@ def build(pdf_dir: str, out: str, today: dt.date | None = None) -> dict:
             "in_latest": last["as_of"] == latest,
             "solar": card(h, DEFAULT_MW, "solar", today),
             "nonsolar": card(h, DEFAULT_MW, "nonsolar", today),
+            # monthly CTUIL files before the solar / non-solar split (whole station, one margin for any hour)
+            "monthly_history": [{k: p[k] for k in ("as_of", "margin_mw", "url", "page")}
+                                for p in before.get(history_key(last["display_name"]), [])],
         })
     out_dir = Path(out)
     out_dir.mkdir(parents=True, exist_ok=True)
     doc = {"built_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "requested_mw": DEFAULT_MW,
-           "source": SOURCE, "declarations": decls, "substations": cards}
+           "source": SOURCE, "declarations": decls, "substations": cards,
+           "monthly_totals": monthly.totals(mpath)}
     (out_dir / "readiness.json").write_text(json.dumps(_clean(doc), separators=(",", ":"), default=str, allow_nan=False))
-    return {"declarations": len(decls), "substations": len(cards), "latest": latest.isoformat()}
+    with_monthly = sum(bool(c["monthly_history"]) for c in cards)
+    return {"declarations": len(decls), "substations": len(cards), "latest": latest.isoformat(),
+            "monthly_months": len(doc["monthly_totals"]), "cards_with_monthly_history": with_monthly}
 
 
 def main():

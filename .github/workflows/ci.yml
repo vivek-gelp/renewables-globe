@@ -42,6 +42,8 @@ jobs:
           git diff --exit-code apps/web/tests/fixtures/clearsky.json
           python scripts/make_weather_fixture.py apps/web/tests/fixtures/weather.json
           git diff --exit-code apps/web/tests/fixtures/weather.json
+          python scripts/make_readiness_fixture.py apps/web/tests/fixtures/readiness_cases.json
+          git diff --exit-code apps/web/tests/fixtures/readiness_cases.json
       - working-directory: apps/web
         run: |
           npm ci
