@@ -16,7 +16,7 @@ from .areas import region_to_subdivision
 from .scan import guess_country, host
 
 LOCAL_COLUMNS = ["url", "title", "publisher", "level", "country", "subdivision", "locality", "portal", "domain", "kinds",
-                 "updated"]
+                 "updated", "lon", "lat"]
 
 # Energy searches, in the main languages of the catalogues.
 # Every plant type, the grid, and electricity consumption and production (Vivek, 11 Dec 2026: "all types of power
@@ -50,13 +50,17 @@ KIND_WORDS = {
     "capacity": ["capacity", "installed", "kapazit", "leistung", "puissance"],
 }
 _LEVEL_PATTERNS = [
+    ("state", r"^(kanton|canton|regione|generalitat|bundesland|freistaat|land) "),  # 'Kanton Basel-Stadt' is a canton
     ("county", r"\b(county|counties|district|parish|borough|kreis|landkreis|département|departement|provincia|province of|"
-               r"council|regional municipality|comarca|okres|powiat|maakunta|län)\b"),
+               r"council|regional municipality|comarca|okres|powiat|maakunta|län|provincie|provincia di|diputación|"
+               r"conseil départemental|bezirk)\b"),
     ("city", r"\b(city|town|village|township|municipal|municipality|\w*gemeinde|\w*stadt|kommune|ville|commune|ayuntamiento|"
-             r"concello|ajuntament|comune|gemeente|metropolitan|metro|mairie|cité|ciudad|prefeitura|nagar|corporation of)\b"),
+             r"concello|ajuntament|comune|comune di|gemeente|metropolitan|metro|mairie|cité|ciudad|prefeitura|nagar|corporation of|"
+             r"commune de|ville de|métropole|agglomération|communauté de communes|stad|kaupunki|kommun|gmina|miasto)\b"),
     ("utility", r"\b(utility|utilities|electric cooperative|co-op|power company|energy company|stadtwerke|discom|"
                 r"electricity board|power district|light and power|water and power|public power)\b"),
-    ("state", r"\b(state of|commonwealth of|department of energy|state energy|land |freistaat|région|region |comunidad)\b"),
+    ("state", r"\b(state of|commonwealth of|department of energy|state energy|land |freistaat|région|region |regione|comunidad|"
+              r"generalitat|junta de|kanton|canton|bundesland|provincial government)\b"),
 ]
 US_STATES = {
     "al": "US-AL", "ak": "US-AK", "az": "US-AZ", "ar": "US-AR", "ca": "US-CA", "co": "US-CO", "ct": "US-CT", "de": "US-DE",
@@ -163,8 +167,21 @@ def socrata_rows(payload: dict) -> list[dict]:
         out.append({"url": url, "title": title[:160], "publisher": publisher[:120], "level": level, "country": country,
                     "subdivision": sub, "locality": locality_of(publisher) if level in {"city", "county"} else "",
                     "portal": "socrata", "domain": domain, "kinds": kinds_of(f"{title} {r.get('description') or ''}"),
-                    "updated": (r.get("updatedAt") or "")[:10]})
+                    "updated": (r.get("updatedAt") or "")[:10], "lon": "", "lat": ""})
     return out
+
+
+def centre(extent, max_deg: float = 10.0) -> tuple[str, str]:
+    """Centre of an ArcGIS extent [[xmin, ymin], [xmax, ymax]] (WGS84) when it is local-sized (under max_deg across),
+    so a publisher whose catalogue entry names no country can still be placed. Returns ('', '') otherwise."""
+    try:
+        (x0, y0), (x1, y1) = extent
+        x0, y0, x1, y1 = float(x0), float(y0), float(x1), float(y1)
+    except (TypeError, ValueError):
+        return "", ""
+    if not (-180 <= x0 <= x1 <= 180 and -90 <= y0 <= y1 <= 90) or x1 - x0 > max_deg or y1 - y0 > max_deg:
+        return "", ""
+    return f"{(x0 + x1) / 2:.4f}", f"{(y0 + y1) / 2:.4f}"
 
 
 def arcgis_hub_rows(payload: dict) -> list[dict]:
@@ -196,9 +213,11 @@ def arcgis_hub_rows(payload: dict) -> list[dict]:
         sub = us_state(host(url), publisher) if country == "USA" else ""
         modified = p.get("modified")
         updated = str(modified)[:10] if isinstance(modified, str) else ""
+        lon, lat = centre(p.get("extent"))
         out.append({"url": url, "title": title[:160], "publisher": publisher[:120], "level": level, "country": country,
                     "subdivision": sub, "locality": locality_of(publisher) if level in {"city", "county"} else "",
-                    "portal": "arcgis-hub", "domain": host(url), "kinds": kinds_of(text), "updated": updated})
+                    "portal": "arcgis-hub", "domain": host(url), "kinds": kinds_of(text), "updated": updated,
+                    "lon": lon, "lat": lat})
     return out
 
 
@@ -230,7 +249,93 @@ def eu_portal_rows(payload: dict) -> list[dict]:
         out.append({"url": url, "title": title[:160], "publisher": (publisher or "")[:120], "level": level, "country": iso3,
                     "subdivision": "", "locality": locality_of(publisher or "") if level in {"city", "county"} else "",
                     "portal": "data.europa.eu", "domain": host(url), "kinds": kinds_of(f"{title} {desc}"),
-                    "updated": str(d.get("modified") or "")[:10]})
+                    "updated": str(d.get("modified") or "")[:10], "lon": "", "lat": ""})
+    return out
+
+
+# National CKAN catalogues that also carry their cities', counties' and regions' datasets (harvested or published
+# directly). Country is fixed per portal; the organisation names the publisher.
+CKAN_PORTALS = {
+    "catalog.data.gov": ("USA", "https://catalog.data.gov/api/3/action/package_search"),
+    "data.gov.uk": ("GBR", "https://data.gov.uk/api/action/package_search"),
+    "data.gov.au": ("AUS", "https://data.gov.au/data/api/3/action/package_search"),
+    "open.canada.ca": ("CAN", "https://open.canada.ca/data/api/action/package_search"),
+    "catalogue.data.govt.nz": ("NZL", "https://catalogue.data.govt.nz/api/3/action/package_search"),
+    "data.gov.ie": ("IRL", "https://data.gov.ie/api/3/action/package_search"),
+    "govdata.de": ("DEU", "https://www.govdata.de/ckan/api/3/action/package_search"),
+    "dati.gov.it": ("ITA", "https://www.dati.gov.it/opendata/api/3/action/package_search"),
+    "opendata.swiss": ("CHE", "https://opendata.swiss/api/3/action/package_search"),
+    "data.overheid.nl": ("NLD", "https://data.overheid.nl/data/api/3/action/package_search"),
+    "open.africa": ("", "https://open.africa/api/3/action/package_search"),
+}
+QUERIES_CKAN = ["power plant", "solar", "photovoltaic", "wind turbine", "hydropower", "electricity consumption",
+                "energy consumption", "energy production", "electricity generation", "substation", "biomass", "nuclear",
+                "coal", "geothermal", "battery storage", "combined heat and power", "energy benchmarking", "net metering"]
+DATAGOUV_API = "https://www.data.gouv.fr/api/1/datasets/"
+ODS_API = "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets"
+
+
+def _row(url, title, publisher, country, portal, text, updated="", domain="") -> dict | None:
+    kinds = kinds_of(text)
+    if not url or not kinds or not publisher:
+        return None
+    level = level_of(publisher, domain)
+    sub = us_state(domain, publisher) if country == "USA" else ""
+    if not sub and country and level in {"state", "county", "city"}:
+        sub = region_to_subdivision(country, publisher) or ""
+    return {"url": url, "title": (title or "")[:160], "publisher": publisher[:120], "level": level, "country": country,
+            "subdivision": sub, "locality": locality_of(publisher) if level in {"city", "county"} else "",
+            "portal": portal, "domain": domain or host(url), "kinds": kinds, "updated": (updated or "")[:10],
+            "lon": "", "lat": ""}
+
+
+def ckan_rows(payload: dict, portal: str, country: str) -> list[dict]:
+    """CKAN package_search (national catalogues: data.gov, data.gov.uk, GovData, dati.gov.it, ...) -> rows."""
+    out = []
+    base = "https://" + portal
+    for d in (payload.get("result") or {}).get("results") or []:
+        org = d.get("organization") or {}
+        extras = {e.get("key"): e.get("value") for e in d.get("extras") or [] if isinstance(e, dict)}
+        publisher = extras.get("publisher") or (org.get("title") if isinstance(org, dict) else "") or d.get("author") or ""
+        title = _text(d.get("title"))
+        url = f"{base}/dataset/{d.get('name') or d.get('id')}" if (d.get("name") or d.get("id")) else ""
+        row = _row(url, title, str(publisher), country or guess_country(d.get("url") or ""), f"ckan:{portal}",
+                   f"{title} {_text(d.get('notes'))}", d.get("metadata_modified") or "")
+        if row:
+            out.append(row)
+    return out
+
+
+def datagouv_rows(payload: dict) -> list[dict]:
+    """data.gouv.fr /api/1/datasets/ -> rows (communes, départements and régions publish there)."""
+    out = []
+    for d in payload.get("data") or []:
+        org = d.get("organization") or {}
+        publisher = org.get("name") if isinstance(org, dict) else ""
+        row = _row(d.get("page") or "", d.get("title"), publisher or "", "FRA", "data.gouv.fr",
+                   f"{d.get('title') or ''} {d.get('description') or ''}", d.get("last_modified") or "")
+        if row:
+            out.append(row)
+    return out
+
+
+def ods_rows(payload: dict) -> list[dict]:
+    """Opendatasoft data hub (data.opendatasoft.com explore v2.1 catalog) -> rows. Many French, Swiss and Belgian
+    cities and regions run Opendatasoft portals that federate into the hub."""
+    out = []
+    for d in payload.get("results") or []:
+        m = (d.get("metas") or {}).get("default") or {}
+        ds = d.get("dataset_id") or ""
+        publisher = m.get("publisher") or ""
+        territory = m.get("territory") or []
+        country = ""
+        if isinstance(territory, list) and territory:
+            country = _iso3(str(territory[0])[:2]) if len(str(territory[0])) == 2 else ""
+        row = _row(f"https://data.opendatasoft.com/explore/dataset/{ds}/" if ds else "", m.get("title"), publisher,
+                   country, "opendatasoft", f"{m.get('title') or ''} {m.get('description') or ''} {' '.join(m.get('keyword') or [])}",
+                   m.get("modified") or "")
+        if row:
+            out.append(row)
     return out
 
 
@@ -250,14 +355,17 @@ def publishers(rows: list[dict]) -> list[dict]:
         k = (r["country"], r["subdivision"], r["publisher"], r["domain"])
         a = agg.setdefault(k, {"country": r["country"], "subdivision": r["subdivision"], "publisher": r["publisher"],
                                "level": r["level"], "locality": r["locality"], "portal": r["portal"], "domain": r["domain"],
-                               "datasets": 0, "kinds": set()})
+                               "datasets": 0, "kinds": set(), "lon": "", "lat": ""})
         a["datasets"] += 1
+        if not a["lon"] and r.get("lon"):
+            a["lon"], a["lat"] = r["lon"], r.get("lat", "")
         a["kinds"].update(k2 for k2 in r["kinds"].split(";") if k2)
     out = [{**a, "kinds": ";".join(sorted(a["kinds"]))} for a in agg.values()]
     return sorted(out, key=lambda a: (a["country"], a["subdivision"], -a["datasets"], a["publisher"]))
 
 
-PUBLISHER_COLUMNS = ["country", "subdivision", "publisher", "level", "locality", "portal", "domain", "datasets", "kinds"]
+PUBLISHER_COLUMNS = ["country", "subdivision", "publisher", "level", "locality", "portal", "domain", "datasets", "kinds",
+                     "lon", "lat"]
 
 
 LOCAL_LEVELS = {"county", "city", "utility", "state"}

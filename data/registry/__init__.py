@@ -10,12 +10,18 @@ from .areas import (
     tag_leads,
 )
 from .local import (
+    CKAN_PORTALS,
+    DATAGOUV_API,
     LOCAL_COLUMNS,
     LOCAL_LEVELS,
+    ODS_API,
     PUBLISHER_COLUMNS,
     QUERIES,
+    QUERIES_CKAN,
     QUERIES_EU,
     arcgis_hub_rows,
+    ckan_rows,
+    datagouv_rows,
     eu_portal_rows,
     is_energy,
     is_person,
@@ -23,6 +29,7 @@ from .local import (
     load_local_publishers,
     local_only,
     merge_local,
+    ods_rows,
     publishers,
     socrata_rows,
 )
@@ -61,6 +68,13 @@ from .scan import (
 
 __all__ = [
     "is_energy",
+    "CKAN_PORTALS",
+    "DATAGOUV_API",
+    "ODS_API",
+    "QUERIES_CKAN",
+    "ckan_rows",
+    "datagouv_rows",
+    "ods_rows",
     "is_person",
     "load_local",
     "load_local_publishers",

@@ -216,7 +216,7 @@ def _trim(payload):
     return small
 
 
-def harvest_local(out: Path, pages: int = 10) -> list[dict]:
+def harvest_local(out: Path, pages: int = 10, hub_pages: int = 30) -> list[dict]:
     """Search the catalogue platforms local governments publish on, for energy datasets (all plant types,
     grid, consumption and production). Saves the first raw response of each platform for test samples."""
     found: list[list[dict]] = []
@@ -225,9 +225,9 @@ def harvest_local(out: Path, pages: int = 10) -> list[dict]:
     saved: set[str] = set()
     log: list[dict] = []
 
-    def keep(name, payload, q="", page=0, url="", rows=(), returned=0):
+    def keep(name, payload, q="", page=0, url="", rows=(), returned=0, error=None):
         log.append({"platform": name, "query": q, "page": page, "returned": returned, "kept": len(rows),
-                    "error": LAST_ERROR.get("error", ""), "url": url})
+                    "error": LAST_ERROR.get("error", "") if error is None else error, "url": url})
         if name not in saved and payload:
             saved.add(name)
             (raw / f"{name}.json").write_text(json.dumps(_trim(payload)))
@@ -245,7 +245,7 @@ def harvest_local(out: Path, pages: int = 10) -> list[dict]:
                 if n < 100:
                     break
     for q in registry.QUERIES:
-        for page in range(pages):
+        for page in range(hub_pages):
             url = HUB_API + "?" + urllib.parse.urlencode({"q": q, "limit": 100, "startindex": page * 100 + 1})
             payload = fetch_json(url)
             rows = safe(registry.arcgis_hub_rows, payload, label="arcgis-hub")
@@ -265,6 +265,48 @@ def harvest_local(out: Path, pages: int = 10) -> list[dict]:
             found.append(rows)
             if n < EU_PAGE:
                 break
+    # National catalogues that carry their cities' and counties' datasets, data.gouv.fr and the Opendatasoft hub,
+    # one thread per catalogue.
+    def get(url):
+        code, _, body, err = fetch(url, {"Accept": "application/json"})
+        if code != 200:
+            return {}, str(err or code)
+        try:
+            return json.loads(body), ""
+        except ValueError:
+            return {}, f"not JSON or cut at {MAX_BYTES} bytes"
+
+    def paged(name, queries, make_url, parse, count, size, max_pages):
+        rows_all = []
+        for q in queries:
+            for page in range(max_pages):
+                url = make_url(q, page)
+                payload, err = get(url)
+                rows = safe(parse, payload, label=name)
+                n = count(payload)
+                keep(name, payload, q, page, url, rows, n, err)
+                rows_all.extend(rows)
+                if n < size:
+                    break
+        return rows_all
+
+    jobs = []
+    for portal, (country, api) in registry.CKAN_PORTALS.items():
+        qs = registry.QUERIES_CKAN + ([] if country in {"USA", "GBR", "AUS", "CAN", "NZL", "IRL", ""} else registry.QUERIES_EU)
+        jobs.append((f"ckan_{portal}", qs,
+                     lambda q, page, api=api: api + "?" + urllib.parse.urlencode({"q": q, "rows": 100, "start": page * 100}),
+                     lambda p, portal=portal, country=country: registry.ckan_rows(p, portal, country),
+                     lambda p: len((p.get("result") or {}).get("results") or []), 100, pages))
+    jobs.append(("data_gouv_fr", registry.QUERIES_CKAN + registry.QUERIES_EU,
+                 lambda q, page: registry.DATAGOUV_API + "?" + urllib.parse.urlencode({"q": q, "page_size": 100,
+                                                                                        "page": page + 1}),
+                 registry.datagouv_rows, lambda p: len(p.get("data") or []), 100, pages))
+    jobs.append(("opendatasoft", registry.QUERIES_CKAN + registry.QUERIES_EU,
+                 lambda q, page: registry.ODS_API + "?" + urllib.parse.urlencode({"where": f'"{q}"', "limit": 100,
+                                                                                  "offset": page * 100}),
+                 registry.ods_rows, lambda p: len(p.get("results") or []), 100, pages))
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        found.extend(ex.map(lambda j: paged(*j), jobs))
     write_csv(out / "local_requests.csv", ["platform", "query", "page", "returned", "kept", "error", "url"], log)
     local = registry.merge_local(found)
     write_csv(out / "local_datasets.csv", registry.LOCAL_COLUMNS, local)

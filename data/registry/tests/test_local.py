@@ -58,7 +58,8 @@ def test_merge_and_publishers():
     assert len(rows) == 2
     pubs = R.publishers(rows)
     assert pubs == [{"country": "USA", "subdivision": "US-TX", "publisher": "City of A", "level": "city", "locality": "A",
-                     "portal": "socrata", "domain": "x", "datasets": 2, "kinds": "demand;plants"}]
+                     "portal": "socrata", "domain": "x", "datasets": 2, "kinds": "demand;plants",
+                     "lon": "", "lat": ""}]
 
 
 def test_queries_cover_all_plant_types_and_consumption():
@@ -80,3 +81,24 @@ def test_real_harvest_samples():
     eu = R.eu_portal_rows(json.loads((here / "data_europa_eu.json").read_text()))
     assert any(r["level"] == "city" and r["country"] == "ESP" for r in eu)
     assert not R.is_energy("West Coast Fish Facilities") and R.is_energy("Municipal electricity consumption")
+
+
+def test_ckan_datagouv_ods_rows_and_centre():
+    ckan = {"result": {"results": [
+        {"name": "solar-permits", "title": "Solar permits", "notes": "Rooftop PV installations",
+         "organization": {"title": "City of Boulder, Colorado"}},
+        {"name": "fish", "title": "Fish hatchery plants", "organization": {"title": "County of X"}},
+        {"name": "strom", "title": "Stromverbrauch der Stadt", "organization": {"title": "Stadt Leipzig"}},
+    ]}}
+    us = R.ckan_rows(ckan, "catalog.data.gov", "USA")
+    assert [r["url"] for r in us] == ["https://catalog.data.gov/dataset/solar-permits",
+                                     "https://catalog.data.gov/dataset/strom"]
+    assert us[0]["level"] == "city" and us[0]["subdivision"] == "US-CO" and us[0]["portal"] == "ckan:catalog.data.gov"
+    fr = R.datagouv_rows({"data": [{"page": "https://www.data.gouv.fr/fr/datasets/conso-elec/",
+                                    "title": "Consommation électrique par commune", "organization": {"name": "Ville de Paris"}}]})
+    assert fr[0]["country"] == "FRA" and fr[0]["level"] == "city"
+    ods = R.ods_rows({"results": [{"dataset_id": "production-solaire@lyon", "metas": {"default": {
+        "title": "Production photovoltaïque", "publisher": "Métropole de Lyon", "territory": ["FR"]}}}]})
+    assert ods[0]["country"] == "FRA" and ods[0]["level"] == "city"
+    assert R.local.centre([[-105.3, 39.9], [-105.2, 40.1]]) == ("-105.2500", "40.0000")
+    assert R.local.centre([[-180, -90], [180, 90]]) == ("", "")
