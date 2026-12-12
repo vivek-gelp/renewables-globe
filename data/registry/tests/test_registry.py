@@ -241,7 +241,7 @@ def test_coverage_has_every_country_and_state_and_is_up_to_date():
 
 def test_committed_local_tier_is_below_national_and_well_formed():
     pubs, data = R.load_local_publishers(), R.load_local()
-    assert len(pubs) > 300 and len(data) >= len(pubs)
+    assert len(pubs) > 800 and len(data) >= len(pubs)
     assert {p["level"] for p in pubs} <= R.LOCAL_LEVELS and {d["level"] for d in data} <= R.LOCAL_LEVELS
     iso3, subs = set(R.countries()), R.subdivisions()
     assert all(p["country"] in iso3 for p in pubs if p["country"]) and not any(p["country"] == "RUS" for p in pubs)

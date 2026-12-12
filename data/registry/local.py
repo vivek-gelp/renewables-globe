@@ -141,7 +141,22 @@ def us_state(domain: str, publisher: str = "") -> str:
         code = region_to_subdivision("USA", word.strip())
         if code:
             return code
+    text = f" {(publisher or '').lower()} "  # 'California Energy Commission', 'Lake County Illinois GIS'
+    for name, code in _us_state_names():
+        if f" {name} " in text and not (name == "washington" and "washington dc" in text):
+            return code
     return ""
+
+
+_US_NAMES: list[tuple[str, str]] = []
+
+
+def _us_state_names() -> list[tuple[str, str]]:
+    if not _US_NAMES:
+        from .registry import subdivisions
+        _US_NAMES.extend(sorted(((v["name"].lower(), k) for k, v in subdivisions().items() if v["country"] == "USA"),
+                                key=lambda x: -len(x[0])))
+    return _US_NAMES
 
 
 def locality_of(publisher: str) -> str:
