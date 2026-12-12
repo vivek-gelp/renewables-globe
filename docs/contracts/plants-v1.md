@@ -1,6 +1,6 @@
 # Contract: plants/v1
 
-How other products (forecasting, `plant-ledger`) read plant records from this product. Agreed with the Plant Ledger thread on 10 Dec 2026 (their copy: `plant-ledger` `docs/contracts/plant-data.md`). This repo owns the shape. The API and MCP server ship in milestone 4; until then consumers use the sample response below in their tests.
+How other products (forecasting, `plant-ledger`) read plant records from this product. Agreed with the Plant Ledger thread on 10 Dec 2026 (their copy: `plant-ledger` `docs/contracts/plant-data.md`). This repo owns the shape. Live since 12 Dec 2026 (Vivek moved live serving forward from milestone 4): HTTP API and MCP server on the globe's own deployment, code in `apps/web/server`.
 
 ## Rules
 - Each product has its own database. Consumers store `plant_id` as a key and never read this database directly (decision of 10 Dec 2026).
@@ -14,7 +14,11 @@ How other products (forecasting, `plant-ledger`) read plant records from this pr
 
 `GET {GLOBE_API_URL}/v1/plants?country_code=IND&state_code=IN-RJ&technology=solar&near=26.9,75.8&radius_km=50&limit=500&cursor=...` returns plants matching all given filters. `near` and `radius_km` go together. `limit` is at most 1000; `next_cursor` is null on the last page.
 
-The MCP server exposes the same two calls as tools `get_plant(plant_id)` and `find_plants(...)` with the same arguments and response.
+`GLOBE_API_URL` is the globe's production address (the Vercel project `renewables-globe`). Bad arguments get 400 with the reason in `error`. Responses are cached for up to an hour.
+
+With `near`, results come nearest first and each record also carries `distance_km`. Every list response also carries `as_of` (newest record date) and `total` (matches before paging). Cursors are offsets into the current build: after a redeploy, start again without one.
+
+The MCP server at `POST {GLOBE_API_URL}/mcp` (Streamable HTTP, JSON replies, no sessions) exposes the same two calls as tools `get_plant(plant_id)` and `find_plants(...)` with the same arguments and response (in `structuredContent`, and as JSON text). A missing plant is a tool result with `isError: true`.
 
 ## Response
 ```json

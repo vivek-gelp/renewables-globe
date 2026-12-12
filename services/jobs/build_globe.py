@@ -17,15 +17,17 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from data.sources import ecmwf_open, gem, gppd
 from features.live_output import ENABLED as LIVE_ENABLED
 from features.live_output import KT_SCALE, WS_SCALE, served_rows, weather_factors
-from layers.plants import to_geojson, validate
+from layers.plants import PLANT_COLUMNS, to_geojson, validate
 from layers.weather import load_ifs, load_npz
 from services.jobs.india_boundary import inside_india
 
@@ -36,6 +38,7 @@ HIDDEN_COUNTRIES = {"RUS"}
 
 
 WEATHER_FILE = "weather.bin"
+API_FILE = "plants_v1.json.gz"  # read by apps/web/api (plants/v1, docs/contracts/plants-v1.md)
 
 
 
@@ -58,6 +61,32 @@ def write_weather(slim, run, out_dir: Path) -> dict:
     }
 
 
+def _json_value(v):
+    """pandas/numpy scalar -> JSON value; missing -> None (the contract says null, never NaN or 0)."""
+    if v is None or v is pd.NA or (isinstance(v, float) and np.isnan(v)):
+        return None
+    if isinstance(v, np.integer):
+        return int(v)
+    if isinstance(v, np.floating):
+        return float(v)
+    if isinstance(v, dt.date):
+        return v.isoformat()
+    return v
+
+
+def write_plants_v1(plants, api_dir: Path, built_at: str) -> dict:
+    """The plants/v1 records the API serves: every PLANT_COLUMN, same plants as the globe, sorted by plant_id.
+    Columnar (columns + rows) to keep the bundled file small; the API turns rows into records."""
+    df = plants[PLANT_COLUMNS].sort_values("plant_id").reset_index(drop=True)
+    rows = [[_json_value(v) for v in rec] for rec in df.itertuples(index=False, name=None)]
+    as_of = max((r[PLANT_COLUMNS.index("as_of")] for r in rows if r[PLANT_COLUMNS.index("as_of")]), default=None)
+    doc = {"contract": "plants/v1", "built_at": built_at, "as_of": as_of, "count": len(rows),
+           "columns": PLANT_COLUMNS, "rows": rows}
+    api_dir.mkdir(parents=True, exist_ok=True)
+    (api_dir / API_FILE).write_bytes(gzip.compress(json.dumps(doc, separators=(",", ":")).encode(), mtime=0))
+    return {"file": API_FILE, "count": len(rows), "as_of": as_of}
+
+
 def load_plants(source: str, path: str | None):
     if source == "gem":
         return gem.load(path or gem.CLEANED), gem.SOURCE
@@ -66,7 +95,8 @@ def load_plants(source: str, path: str | None):
     raise ValueError(f"unknown plants source {source!r}")
 
 
-def build(plants_path: str | None, out: str, weather: str = "off", source: str = "gppd") -> dict:
+def build(plants_path: str | None, out: str, weather: str = "off", source: str = "gppd",
+          api_out: str | None = None) -> dict:
     raw, plants_source = load_plants(source, plants_path)
     plants = validate(raw)
     if len(plants) < MIN_PLANTS:
@@ -104,6 +134,8 @@ def build(plants_path: str | None, out: str, weather: str = "off", source: str =
         except Exception as e:  # noqa: BLE001 - the site still builds with clear-sky; the error is shown in meta
             meta["weather_error"] = f"{type(e).__name__}: {e}"[:300]
             (out_dir / WEATHER_FILE).unlink(missing_ok=True)
+    if api_out:
+        meta["api"] = write_plants_v1(plants, Path(api_out), meta["built_at"])
     (out_dir / "plants.geojson").write_text(json.dumps(gj, separators=(",", ":"), default=str))
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, default=str))
     return meta
@@ -115,11 +147,12 @@ def main():
     ap.add_argument("--gppd", default="data/raw/gppd/gppd.csv", help="fetched (pinned + hash-checked) if missing")
     ap.add_argument("--out", default="apps/web/public/data")
     ap.add_argument("--weather", default="off", help="auto (fetch latest ECMWF run), off, or a .grib2/.npz path")
+    ap.add_argument("--api-out", default=None, help="also write plants/v1 records for the API (apps/web/api-data)")
     a = ap.parse_args()
     if a.plants == "gppd":
         gppd.fetch(a.gppd)
-    meta = build(a.gppd if a.plants == "gppd" else None, a.out, a.weather, source=a.plants)
-    keys = ("plants", "by_technology", "hidden_countries", "estimate", "weather_error")
+    meta = build(a.gppd if a.plants == "gppd" else None, a.out, a.weather, source=a.plants, api_out=a.api_out)
+    keys = ("plants", "by_technology", "hidden_countries", "estimate", "weather_error", "api")
     print(json.dumps({k: meta[k] for k in keys if k in meta}, indent=2, default=str))
     if "weather" in meta:
         print(f"weather: run {meta['weather']['run']}, {meta['weather']['rows']} rows x {len(meta['weather']['steps_h'])} steps")

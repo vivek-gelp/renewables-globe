@@ -34,7 +34,8 @@ jobs:
           done
       - name: Build served data (pinned GPPD) and the Python reference for the JS parity test
         run: |
-          python -m services.jobs.build_globe
+          python -m services.jobs.build_globe --api-out apps/web/api-data
+          python -m services.jobs.scan_sources export --out apps/web/api-data
           python -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples
           python -m services.jobs.build_grid
           python scripts/make_clearsky_fixture.py apps/web/tests/fixtures/clearsky.json
@@ -51,5 +52,14 @@ jobs:
           curl -sS -o /dev/null -w 'meta.json %{http_code} %{content_type}\n' http://localhost:4173/data/meta.json
           curl -sSf -o /dev/null -w 'grid_lines.geojson %{http_code} %{size_download}\n' http://localhost:4173/data/grid_lines.geojson
           npm run smoke -- smoke.png
+      - name: API and MCP answer on the full build (local stand-in for the Vercel routes)
+        working-directory: apps/web
+        run: |
+          (API_DATA_DIR=api-data node scripts/api-server.mjs 8787 &) && sleep 3
+          curl -sSf 'http://localhost:8787/v1/plants?near=27.54,71.91&radius_km=25&limit=5' | python -c "import json,sys; d=json.load(sys.stdin); assert d['contract']=='plants/v1' and len(d['plants'])==5, d"
+          curl -sSf 'http://localhost:8787/v1/plants?state_code=IN-TS' | python -c "import json,sys; d=json.load(sys.stdin); assert d['total']>50, d['total']"
+          curl -sS -o /dev/null -w '%{http_code}' http://localhost:8787/v1/plants/pl_000000000000 | grep -qx 404
+          curl -sSf 'http://localhost:8787/v1/sources?country=IND&kind=grid' | python -c "import json,sys; d=json.load(sys.stdin); assert d['count']>3, d['count']"
+          curl -sSf -X POST http://localhost:8787/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python -c "import json,sys; assert len(json.load(sys.stdin)['result']['tools'])==3"
       - uses: actions/upload-artifact@v4
         with: { name: globe-screenshot, path: apps/web/smoke.png }

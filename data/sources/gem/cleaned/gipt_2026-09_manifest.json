@@ -12,8 +12,8 @@
   "raw_file": "Global Integrated Power September 2026 V2.xlsx",
   "raw_sha256": "34749042643b15cac4423ae67864ad36c391013aa2d5acc65ae7492c5e33ee27",
   "raw_location": "project files (downloaded by Vivek via GEM's form, 10 Dec 2026)",
-  "extracted_at": "2026-12-10T16:01:02+00:00",
-  "cleaned_sha256": "0ebd10dc2a658c160febf3b95ddcb44f1433ce6fd2329eca15384bf1fbf3d90f",
+  "extracted_at": "2026-12-12T03:37:54+00:00",
+  "cleaned_sha256": "6706286549edec561cc27521e1dd4a8d71ce3e1cea07035182904fa63252399d",
   "counts": {
     "units_in": 183404,
     "operating_renewable_units": 110323,

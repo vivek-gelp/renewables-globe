@@ -1,0 +1,629 @@
+{
+ "contract": "sources/v1",
+ "as_of": "2026-12-12",
+ "count": 15,
+ "sources": [
+  {
+   "id": "ind-cea",
+   "name": "Central Electricity Authority reports and dashboards",
+   "publisher": "CEA (Govt of India)",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "capacity",
+    "generation",
+    "plants",
+    "grid"
+   ],
+   "access": "pdf",
+   "auth": "none",
+   "url": "https://cea.nic.in/",
+   "api_docs": "https://cea.nic.in/api-for-central-electricity-authority-data/?lang=en",
+   "formats": [
+    "pdf",
+    "xlsx",
+    "json"
+   ],
+   "update_freq": "monthly",
+   "licence": "no terms stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe",
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "Installed capacity by state and fuel - RE physical progress - transmission reports; JSON API list page"
+  },
+  {
+   "id": "ind-npp",
+   "name": "National Power Portal",
+   "publisher": "CEA - NIC",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "capacity",
+    "generation",
+    "grid"
+   ],
+   "access": "download",
+   "auth": "none",
+   "url": "https://npp.gov.in/",
+   "api_docs": null,
+   "formats": [
+    "pdf",
+    "xlsx"
+   ],
+   "update_freq": "daily to monthly",
+   "licence": "no terms stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe",
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "Daily generation and CEA monthly transmission reports (trans7)"
+  },
+  {
+   "id": "ind-grid-india",
+   "name": "Grid-India reports (PSP and RE)",
+   "publisher": "Grid Controller of India",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "generation",
+    "demand",
+    "grid"
+   ],
+   "access": "download",
+   "auth": "none",
+   "url": "https://grid-india.in/",
+   "api_docs": "https://grid-india.in/en/reports/daily-psp-report",
+   "formats": [
+    "pdf",
+    "xlsx"
+   ],
+   "update_freq": "daily",
+   "licence": "no open licence stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "forecast",
+    "ledger"
+   ],
+   "status": "listed",
+   "notes": "Daily PSP state demand and RE actuals - frequency - RE curtailment"
+  },
+  {
+   "id": "ind-ctuil",
+   "name": "CTUIL connectivity margins and RE pooling stations",
+   "publisher": "Central Transmission Utility of India",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "grid",
+    "queue"
+   ],
+   "access": "pdf",
+   "auth": "none",
+   "url": "https://ctuil.in/renewable-energy-ol",
+   "api_docs": null,
+   "formats": [
+    "pdf"
+   ],
+   "update_freq": "monthly to irregular",
+   "licence": "reuse terms not stated",
+   "licence_status": "to_confirm",
+   "source_id": "ctuil-margin",
+   "used_by": [
+    "globe"
+   ],
+   "status": "in_use",
+   "notes": "Annex-B and Annex-C substation margins; tentative RE PS coordinates"
+  },
+  {
+   "id": "ind-mnre",
+   "name": "MNRE physical progress",
+   "publisher": "Ministry of New and Renewable Energy",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "capacity"
+   ],
+   "access": "html",
+   "auth": "none",
+   "url": "https://mnre.gov.in/physical-progress/",
+   "api_docs": null,
+   "formats": [
+    "html",
+    "pdf"
+   ],
+   "update_freq": "monthly",
+   "licence": "no terms stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe",
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "State-wise installed RE capacity"
+  },
+  {
+   "id": "ind-vidyut-pravah",
+   "name": "Vidyut PRAVAH",
+   "publisher": "Ministry of Power",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "demand",
+    "market"
+   ],
+   "access": "html",
+   "auth": "none",
+   "url": "https://vidyutpravah.in/",
+   "api_docs": null,
+   "formats": [
+    "html"
+   ],
+   "update_freq": "real time",
+   "licence": "no terms stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "State demand met and exchange prices now"
+  },
+  {
+   "id": "ind-merit",
+   "name": "MERIT merit order dispatch",
+   "publisher": "Ministry of Power - POSOCO",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "generation",
+    "market"
+   ],
+   "access": "html",
+   "auth": "none",
+   "url": "https://meritindia.in/",
+   "api_docs": null,
+   "formats": [
+    "html"
+   ],
+   "update_freq": "daily",
+   "licence": "no terms stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "Plant-wise variable cost and dispatch by state"
+  },
+  {
+   "id": "ind-iex",
+   "name": "IEX market data",
+   "publisher": "Indian Energy Exchange",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "market"
+   ],
+   "access": "html",
+   "auth": "none",
+   "url": "https://www.iexindia.com/market-data/day-ahead-market/market-snapshot",
+   "api_docs": null,
+   "formats": [
+    "html",
+    "xlsx"
+   ],
+   "update_freq": "15 min",
+   "licence": "exchange terms; redistribution likely restricted",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "forecast",
+    "ledger"
+   ],
+   "status": "listed",
+   "notes": "DAM RTM GDAM prices"
+  },
+  {
+   "id": "wri-gppd",
+   "name": "Global Power Plant Database v1.3",
+   "publisher": "World Resources Institute",
+   "countries": [
+    "*"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "plants"
+   ],
+   "access": "download",
+   "auth": "none",
+   "url": "https://github.com/wri/global-power-plant-database",
+   "api_docs": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+   "formats": [
+    "csv"
+   ],
+   "update_freq": "frozen 2021",
+   "licence": "CC BY 4.0",
+   "licence_status": "read",
+   "source_id": "wri-gppd",
+   "used_by": [
+    "globe"
+   ],
+   "status": "in_use",
+   "notes": "Bootstrap plants for the globe; pinned commit and sha256"
+  },
+  {
+   "id": "gem-gipt",
+   "name": "Global Integrated Power Tracker",
+   "publisher": "Global Energy Monitor",
+   "countries": [
+    "*"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "plants",
+    "capacity"
+   ],
+   "access": "api",
+   "auth": "account",
+   "url": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/",
+   "api_docs": "https://api.globalenergymonitor.org/catalog/metadata",
+   "formats": [
+    "xlsx"
+   ],
+   "update_freq": "twice a year",
+   "licence": "CC BY 4.0 unless noted (third-party quote)",
+   "licence_status": "to_confirm",
+   "source_id": "gem-gipt",
+   "used_by": [
+    "globe",
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "Download form asks for details; commercial exemption form exists"
+  },
+  {
+   "id": "gem-solar",
+   "name": "Global Solar Power Tracker",
+   "publisher": "Global Energy Monitor",
+   "countries": [
+    "*"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "plants"
+   ],
+   "access": "download",
+   "auth": "account",
+   "url": "https://globalenergymonitor.org/projects/global-solar-power-tracker/",
+   "api_docs": null,
+   "formats": [
+    "xlsx"
+   ],
+   "update_freq": "twice a year",
+   "licence": "CC BY 4.0 unless noted (third-party quote)",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe"
+   ],
+   "status": "listed",
+   "notes": "Solar phases 1 MW+ in most countries"
+  },
+  {
+   "id": "ind-sldc-rj",
+   "name": "Rajasthan SLDC",
+   "publisher": "Rajasthan Rajya Vidyut Prasaran Nigam",
+   "countries": [
+    "IND"
+   ],
+   "subdivision": "IN-RJ",
+   "kinds": [
+    "generation",
+    "demand",
+    "grid"
+   ],
+   "access": "html",
+   "auth": "none",
+   "url": "https://sldc.rajasthan.gov.in/",
+   "api_docs": null,
+   "formats": [
+    "html",
+    "pdf"
+   ],
+   "update_freq": "daily",
+   "licence": "no terms stated",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "forecast",
+    "ledger"
+   ],
+   "status": "listed",
+   "notes": "State schedules and RE generation"
+  },
+  {
+   "id": "entsoe-tp",
+   "name": "ENTSO-E Transparency Platform",
+   "publisher": "ENTSO-E",
+   "countries": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BIH",
+    "BGR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "UKR",
+    "XKX"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "generation",
+    "demand",
+    "capacity",
+    "outages",
+    "market"
+   ],
+   "access": "api",
+   "auth": "free_key",
+   "url": "https://transparency.entsoe.eu/",
+   "api_docs": "https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html",
+   "formats": [
+    "xml"
+   ],
+   "update_freq": "15 min to hourly",
+   "licence": "ENTSO-E terms (reuse allowed with credit)",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe",
+    "forecast"
+   ],
+   "status": "listed",
+   "notes": "Generation by type - installed capacity per unit over 100 MW - unavailability"
+  },
+  {
+   "id": "entsoe-gridmap",
+   "name": "ENTSO-E transmission system map",
+   "publisher": "ENTSO-E",
+   "countries": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BIH",
+    "BGR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "grid"
+   ],
+   "access": "html",
+   "auth": "none",
+   "url": "https://www.entsoe.eu/data/map/",
+   "api_docs": null,
+   "formats": [
+    "html"
+   ],
+   "update_freq": "yearly",
+   "licence": "ENTSO-E terms",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe"
+   ],
+   "status": "listed",
+   "notes": "Lines 220 kV and above; schematic"
+  },
+  {
+   "id": "opsd",
+   "name": "Open Power System Data",
+   "publisher": "OPSD consortium",
+   "countries": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "ITA",
+    "NLD",
+    "NOR",
+    "POL",
+    "SWE"
+   ],
+   "subdivision": null,
+   "kinds": [
+    "plants",
+    "generation"
+   ],
+   "access": "download",
+   "auth": "none",
+   "url": "https://open-power-system-data.org/",
+   "api_docs": null,
+   "formats": [
+    "csv",
+    "sqlite"
+   ],
+   "update_freq": "stopped 2020",
+   "licence": "varies by package (mostly open)",
+   "licence_status": "to_confirm",
+   "source_id": null,
+   "used_by": [
+    "globe"
+   ],
+   "status": "listed",
+   "notes": "Conventional and renewable power plant lists for Europe"
+  }
+ ],
+ "lead_count": 6,
+ "leads": [
+  {
+   "url": "https://iced.niti.gov.in/",
+   "title": "Energy dashboard including power plants and generation capacities, transmission lines and circuits, substations",
+   "countries": [
+    "IND"
+   ],
+   "region": null,
+   "year": "2026",
+   "licence": null,
+   "tags": [
+    "capacitydata",
+    "map",
+    "dataset",
+    "report"
+   ],
+   "list_id": "awesome-grid-mapping"
+  },
+  {
+   "url": "http://tarang.website/home",
+   "title": "Transmission App for Real Time Monitoring and Growth",
+   "countries": [
+    "IND"
+   ],
+   "region": null,
+   "year": "2026",
+   "licence": null,
+   "tags": [
+    "dataset"
+   ],
+   "list_id": "awesome-grid-mapping"
+  },
+  {
+   "url": "https://vedas.sac.gov.in/energymap/view/powergis.jsp",
+   "title": "Energy Map of India - Based on OpenStreetMap Data",
+   "countries": [
+    "IND"
+   ],
+   "region": null,
+   "year": null,
+   "licence": null,
+   "tags": [
+    "map"
+   ],
+   "list_id": "awesome-grid-mapping"
+  },
+  {
+   "url": "https://open-energy-transition.github.io/Awesome-Electrical-Grid-Mapping/",
+   "title": "Open the Grid Data Explorer",
+   "countries": [],
+   "region": null,
+   "year": null,
+   "licence": null,
+   "tags": [],
+   "list_id": "awesome-grid-mapping"
+  },
+  {
+   "url": "https://www.uebertragungsnetz.de/",
+   "title": "Uebertragungsnetz.de - Germany Grid Live Data",
+   "countries": [
+    "DEU"
+   ],
+   "region": null,
+   "year": null,
+   "licence": null,
+   "tags": [
+    "map"
+   ],
+   "list_id": "awesome-grid-mapping"
+  },
+  {
+   "url": "https://www.vde.com/de/fnn/dokumente/karte-deutsches-hoechstspannungsnetz",
+   "title": "Karte \"Deutsches Höchstspannungsnetz\"",
+   "countries": [
+    "DEU"
+   ],
+   "region": null,
+   "year": "2024",
+   "licence": null,
+   "tags": [
+    "map"
+   ],
+   "list_id": "awesome-grid-mapping"
+  }
+ ]
+}

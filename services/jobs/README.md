@@ -10,7 +10,7 @@ Raw files under `data/raw/`.
 
 ## Outputs
 
-`apps/web/public/data/plants.geojson` and `meta.json` (build_globe); `readiness.json` (build_readiness); `sources.json` (scan_sources export); weekly scan reports `scan_out/{status,candidates,leads,new_leads}.csv` and `summary.md` (scan_sources all). No estimate is frozen in them; the browser computes the current hour.
+`apps/web/public/data/plants.geojson` and `meta.json` (build_globe); with `--api-out apps/web/api-data`, also `plants_v1.json.gz`, the plants/v1 records the API serves (same plants as the globe, every contract field); `readiness.json` (build_readiness); `sources.json` (scan_sources export); weekly scan reports `scan_out/{status,candidates,leads,new_leads}.csv` and `summary.md` (scan_sources all). No estimate is frozen in them; the browser computes the current hour.
 
 ## How to run and test
 

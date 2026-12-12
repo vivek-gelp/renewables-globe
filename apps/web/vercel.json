@@ -14,5 +14,29 @@
       ]
     }
   ],
-  "ignoreCommand": "bash scripts/vercel-ignore.sh"
+  "ignoreCommand": "bash scripts/vercel-ignore.sh",
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "api-data/**",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/v1/plants/:id",
+      "destination": "/api/plants?id=:id"
+    },
+    {
+      "source": "/v1/plants",
+      "destination": "/api/plants"
+    },
+    {
+      "source": "/v1/sources",
+      "destination": "/api/sources"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ]
 }
