@@ -102,3 +102,21 @@ def test_ckan_datagouv_ods_rows_and_centre():
     assert ods[0]["country"] == "FRA" and ods[0]["level"] == "city"
     assert R.local.centre([[-105.3, 39.9], [-105.2, 40.1]]) == ("-105.2500", "40.0000")
     assert R.local.centre([[-180, -90], [180, 90]]) == ("", "")
+
+
+def test_datagov_v4_and_swiss_names_and_polygon_extent():
+    rows = R.datagov_rows({"results": [
+        {"slug": "solar-installs", "title": "Solar installations", "publisher": "Montgomery County, MD",
+         "organization": {"organization_type": "County Government"}},
+        {"slug": "eia", "title": "Electricity generation", "publisher": "Energy Information Administration",
+         "organization": {"organization_type": "Federal Government"}},
+    ]})
+    assert rows[0]["level"] == "county" and rows[0]["subdivision"] == "US-MD"
+    assert rows[0]["url"] == "https://catalog.data.gov/dataset/solar-installs" and rows[1]["level"] == "unknown"
+    ch = R.ckan_rows({"result": {"results": [{"name": "pv", "title": {"de": "Photovoltaikanlagen", "en": "Solar plants"},
+                                               "organization": {"title": {"de": "Kanton Basel-Landschaft",
+                                                                          "en": "Canton of Basel-Country"}}}]}},
+                     "opendata.swiss", "CHE")
+    assert ch[0]["publisher"] == "Canton of Basel-Country" and ch[0]["level"] == "state"
+    poly = {"type": "Polygon", "coordinates": [[[-105.3, 40.1], [-105.2, 40.1], [-105.2, 39.9], [-105.3, 39.9]]]}
+    assert R.local.centre(poly) == ("-105.2500", "40.0000")

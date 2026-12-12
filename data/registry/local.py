@@ -134,6 +134,9 @@ def us_state(domain: str, publisher: str = "") -> str:
         return US_STATES[parts[-2]]
     if len(parts) >= 3 and parts[-1] == "us" and parts[-2] in US_STATES:  # e.g. data.co.boulder.us style
         return US_STATES[parts[-2]]
+    m = re.search(r",\s*([A-Z]{2})\b", publisher or "")  # 'Montgomery County, MD'
+    if m and m.group(1).lower() in US_STATES:
+        return US_STATES[m.group(1).lower()]
     for word in re.findall(r"[A-Za-z][A-Za-z ]+", publisher or ""):
         code = region_to_subdivision("USA", word.strip())
         if code:
@@ -174,6 +177,13 @@ def socrata_rows(payload: dict) -> list[dict]:
 def centre(extent, max_deg: float = 10.0) -> tuple[str, str]:
     """Centre of an ArcGIS extent [[xmin, ymin], [xmax, ymax]] (WGS84) when it is local-sized (under max_deg across),
     so a publisher whose catalogue entry names no country can still be placed. Returns ('', '') otherwise."""
+    if isinstance(extent, dict):  # GeoJSON polygon, as the Hub OGC search returns it
+        try:
+            xs = [pt[0] for pt in extent["coordinates"][0]]
+            ys = [pt[1] for pt in extent["coordinates"][0]]
+            extent = [[min(xs), min(ys)], [max(xs), max(ys)]]
+        except (KeyError, IndexError, TypeError):
+            return "", ""
     try:
         (x0, y0), (x1, y1) = extent
         x0, y0, x1, y1 = float(x0), float(y0), float(x1), float(y1)
@@ -213,7 +223,7 @@ def arcgis_hub_rows(payload: dict) -> list[dict]:
         sub = us_state(host(url), publisher) if country == "USA" else ""
         modified = p.get("modified")
         updated = str(modified)[:10] if isinstance(modified, str) else ""
-        lon, lat = centre(p.get("extent"))
+        lon, lat = centre(p.get("extent") or f.get("geometry"))
         out.append({"url": url, "title": title[:160], "publisher": publisher[:120], "level": level, "country": country,
                     "subdivision": sub, "locality": locality_of(publisher) if level in {"city", "county"} else "",
                     "portal": "arcgis-hub", "domain": host(url), "kinds": kinds_of(text), "updated": updated,
@@ -256,7 +266,6 @@ def eu_portal_rows(payload: dict) -> list[dict]:
 # National CKAN catalogues that also carry their cities', counties' and regions' datasets (harvested or published
 # directly). Country is fixed per portal; the organisation names the publisher.
 CKAN_PORTALS = {
-    "catalog.data.gov": ("USA", "https://catalog.data.gov/api/3/action/package_search"),
     "data.gov.uk": ("GBR", "https://data.gov.uk/api/action/package_search"),
     "data.gov.au": ("AUS", "https://data.gov.au/data/api/3/action/package_search"),
     "open.canada.ca": ("CAN", "https://open.canada.ca/data/api/action/package_search"),
@@ -271,6 +280,12 @@ CKAN_PORTALS = {
 QUERIES_CKAN = ["power plant", "solar", "photovoltaic", "wind turbine", "hydropower", "electricity consumption",
                 "energy consumption", "energy production", "electricity generation", "substation", "biomass", "nuclear",
                 "coal", "geothermal", "battery storage", "combined heat and power", "energy benchmarking", "net metering"]
+# catalog.data.gov left CKAN in 2025 (its package_search answered 404 on 12 Dec 2026); the new search API is on
+# api.data.gov and needs a free key (DEMO_KEY allows about 50 calls a day). Organisations carry their type
+# ('City Government', 'County Government', 'State Government'), which sets the level directly.
+DATAGOV_API = "https://api.gsa.gov/technology/datagov/v4/search"
+_ORG_TYPES = {"city": "city", "municipal": "city", "county": "county", "state": "state", "tribal": "county",
+              "utility": "utility"}
 DATAGOUV_API = "https://www.data.gouv.fr/api/1/datasets/"
 ODS_API = "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets"
 
@@ -297,11 +312,33 @@ def ckan_rows(payload: dict, portal: str, country: str) -> list[dict]:
         org = d.get("organization") or {}
         extras = {e.get("key"): e.get("value") for e in d.get("extras") or [] if isinstance(e, dict)}
         publisher = extras.get("publisher") or (org.get("title") if isinstance(org, dict) else "") or d.get("author") or ""
+        publisher = _text(publisher)  # opendata.swiss gives {'de': ..., 'en': ..., 'fr': ...}
         title = _text(d.get("title"))
         url = f"{base}/dataset/{d.get('name') or d.get('id')}" if (d.get("name") or d.get("id")) else ""
         row = _row(url, title, str(publisher), country or guess_country(d.get("url") or ""), f"ckan:{portal}",
                    f"{title} {_text(d.get('notes'))}", d.get("metadata_modified") or "")
         if row:
+            out.append(row)
+    return out
+
+
+def datagov_rows(payload: dict) -> list[dict]:
+    """api.data.gov catalog search v4 (catalog.data.gov) -> rows. Federal datasets are dropped later by local_only."""
+    out = []
+    for d in payload.get("results") or []:
+        org = d.get("organization") or {}
+        otype = str(org.get("organization_type") or "").lower()
+        publisher = d.get("publisher") or org.get("name") or ""
+        slug = d.get("slug") or ""
+        row = _row(f"https://catalog.data.gov/dataset/{slug}" if slug else "", d.get("title"), str(publisher), "USA",
+                   "data.gov", f"{d.get('title') or ''} {d.get('description') or ''}", d.get("modified") or "")
+        if row:
+            level = next((v for k, v in _ORG_TYPES.items() if k in otype), "")
+            if level:
+                row["level"] = level
+                row["locality"] = locality_of(str(publisher)) if level in {"city", "county"} else ""
+            elif "federal" in otype:
+                row["level"] = "unknown"
             out.append(row)
     return out
 

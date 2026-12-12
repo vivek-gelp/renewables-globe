@@ -294,9 +294,9 @@ def harvest_local(out: Path, pages: int = 10, hub_pages: int = 30) -> list[dict]
     for portal, (country, api) in registry.CKAN_PORTALS.items():
         qs = registry.QUERIES_CKAN + ([] if country in {"USA", "GBR", "AUS", "CAN", "NZL", "IRL", ""} else registry.QUERIES_EU)
         jobs.append((f"ckan_{portal}", qs,
-                     lambda q, page, api=api: api + "?" + urllib.parse.urlencode({"q": q, "rows": 100, "start": page * 100}),
+                     lambda q, page, api=api: api + "?" + urllib.parse.urlencode({"q": q, "rows": 50, "start": page * 50}),
                      lambda p, portal=portal, country=country: registry.ckan_rows(p, portal, country),
-                     lambda p: len((p.get("result") or {}).get("results") or []), 100, pages))
+                     lambda p: len((p.get("result") or {}).get("results") or []), 50, pages * 2))
     jobs.append(("data_gouv_fr", registry.QUERIES_CKAN + registry.QUERIES_EU,
                  lambda q, page: registry.DATAGOUV_API + "?" + urllib.parse.urlencode({"q": q, "page_size": 100,
                                                                                         "page": page + 1}),
@@ -305,8 +305,32 @@ def harvest_local(out: Path, pages: int = 10, hub_pages: int = 30) -> list[dict]
                  lambda q, page: registry.ODS_API + "?" + urllib.parse.urlencode({"where": f'"{q}"', "limit": 100,
                                                                                   "offset": page * 100}),
                  registry.ods_rows, lambda p: len(p.get("results") or []), 100, pages))
+    def datagov():
+        """api.data.gov search pages by cursor; DEMO_KEY when DATA_GOV_KEY is not set (about 50 calls a day)."""
+        key, rows_all = os.environ.get("DATA_GOV_KEY") or "DEMO_KEY", []
+        for q in registry.QUERIES_CKAN:
+            after = ""
+            for page in range(pages if key != "DEMO_KEY" else 2):
+                params = {"q": q, "per_page": 100, **({"after": after} if after else {})}
+                url = registry.DATAGOV_API + "?" + urllib.parse.urlencode(params)
+                code, _, body, err = fetch(url, {"Accept": "application/json", "X-Api-Key": key})
+                payload, error = {}, "" if code == 200 else str(err or code)
+                if code == 200:
+                    try:
+                        payload = json.loads(body)
+                    except ValueError:
+                        error = f"not JSON or cut at {MAX_BYTES} bytes"
+                rows = safe(registry.datagov_rows, payload, label="data.gov")
+                keep("data_gov", payload, q, page, url, rows, len(payload.get("results") or []), error)
+                rows_all.extend(rows)
+                after = payload.get("after") or ""
+                if not after:
+                    break
+        return rows_all
+
     with ThreadPoolExecutor(max_workers=6) as ex:
         found.extend(ex.map(lambda j: paged(*j), jobs))
+    found.append(datagov())
     write_csv(out / "local_requests.csv", ["platform", "query", "page", "returned", "kept", "error", "url"], log)
     local = registry.merge_local(found)
     write_csv(out / "local_datasets.csv", registry.LOCAL_COLUMNS, local)
