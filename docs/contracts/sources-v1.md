@@ -14,7 +14,13 @@ How other products (forecasting `open-re-forecast`, `plant-ledger`) and the glob
 ## Endpoints
 Now: `GET {GLOBE_WEB_URL}/data/sources.json` (static, rebuilt on every deploy from `data/registry`).
 
-Milestone 4 API: `GET {GLOBE_API_URL}/v1/sources?country=IND&kind=grid&product=forecast&subdivision=IN-RJ&include_leads=false`. `country` matches the code or a global (`*`) row. The MCP server exposes `find_sources(...)` with the same arguments and response.
+Now: `GET {GLOBE_WEB_URL}/data/coverage.json`: one entry per country and per top-level state (`level`, `country`, `subdivision`, `name`, `direct`, `via_national`, `county_capable`, `pingable`, `reports`, `leads`, `local_publishers`, `source_ids`).
+
+Now: `GET {GLOBE_WEB_URL}/data/local.json`: local publishers (counties, districts, cities, towns, utilities and state agencies) and their energy datasets, found by the harvest of the catalogue platforms they publish on. `publishers[]`: `country`, `subdivision`, `publisher`, `level` (`county`, `city`, `utility`, `state`), `locality`, `portal`, `domain`, `datasets`, `kinds`, `lon`, `lat`. `datasets[]`: `url`, `title`, `publisher`, `level`, `country`, `subdivision`, `locality`, `portal`, `domain`, `kinds`, `updated`, `lon`, `lat` (centre of the dataset's map extent when it is local-sized, else empty). `country` or `subdivision` is empty when the catalogue does not say where the publisher is. Milestone 4 adds `GET /v1/local?country=&subdivision=&level=&kind=` and MCP `find_local(...)`.
+
+Milestone 4 API: `GET {GLOBE_API_URL}/v1/sources?country=IND&kind=grid&product=forecast&subdivision=IN-RJ&level=county&include_leads=false`. `country` matches the code or a global (`*`) row. `subdivision` returns that state's own publishers plus national and global sources whose `granularity` reaches state level. `level=state|county` keeps only sources that reach that level. `GET /v1/reports?country=IND&subdivision=IN-RJ` lists report series and `GET /v1/reports/new?since=2026-12-01` lists new report files. The MCP server exposes `find_sources(...)`, `find_reports(...)` and `area_coverage(country, subdivision)` with the same arguments and responses.
+
+Added 11 Dec 2026 (v1, additive): `granularity`, `ping`, `ping_template` and `needs_key` on sources, `subdivision` on leads, and `reports` / `report_count`. Later the same day: `city` granularity, `local.json`, and `local_publishers` on coverage.
 
 ## Response
 ```json
@@ -40,7 +46,11 @@ Milestone 4 API: `GET {GLOBE_API_URL}/v1/sources?country=IND&kind=grid&product=f
     "source_id": "ctuil-margin",
     "used_by": ["globe"],
     "status": "in_use",
-    "notes": "Annex-B and Annex-C substation margins; tentative RE PS coordinates"
+    "notes": "Annex-B and Annex-C substation margins; tentative RE PS coordinates",
+    "granularity": "point",
+    "ping": null,
+    "ping_template": null,
+    "needs_key": false
   }],
   "lead_count": 1,
   "leads": [{
@@ -51,7 +61,21 @@ Milestone 4 API: `GET {GLOBE_API_URL}/v1/sources?country=IND&kind=grid&product=f
     "year": "2024",
     "licence": null,
     "tags": ["map"],
-    "list_id": "awesome-grid-mapping"
+    "list_id": "awesome-grid-mapping",
+    "subdivision": "IN-KL"
+  }],
+  "report_count": 1,
+  "reports": [{
+    "id": "ind-cea-capacity",
+    "source": "ind-cea",
+    "title": "CEA installed capacity report (all India and state-wise)",
+    "countries": ["IND"],
+    "subdivision": null,
+    "frequency": "monthly",
+    "listing_url": "https://cea.nic.in/installed-capacity-report/?lang=en",
+    "link_pattern": "(?i)\\.(pdf|xlsx?)$",
+    "kinds": ["capacity"],
+    "notes": "State-wise capacity by fuel incl. RE"
   }]
 }
 ```

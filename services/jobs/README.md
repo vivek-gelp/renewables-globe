@@ -10,11 +10,11 @@ Raw files under `data/raw/`.
 
 ## Outputs
 
-`apps/web/public/data/plants.geojson` and `meta.json` (build_globe); `readiness.json` (build_readiness); `sources.json` (scan_sources export); weekly scan reports `scan_out/{status,candidates,leads,new_leads}.csv` and `summary.md` (scan_sources all). No estimate is frozen in them; the browser computes the current hour.
+`apps/web/public/data/plants.geojson` and `meta.json` (build_globe); `readiness.json` (build_readiness); `sources.json`, `coverage.json` and `local.json` (scan_sources export); weekly scan reports `scan_out/{status,pings,candidates,leads,new_leads,reports_seen,new_reports}.csv`, the local harvest `scan_out/local_{datasets,publishers,requests}.csv` and `local_*_below_national.csv` (the part to review into data/registry), samples in `scan_out/raw/`, and `summary.md` (scan_sources all). No estimate is frozen in them; the browser computes the current hour.
 
 ## How to run and test
 
-`python -m services.jobs.build_globe` (fetches the pinned GPPD file if missing); `python -m services.jobs.build_readiness --pdfs data/raw/ctuil` (CTUIL Annex-C PDFs to `readiness.json`); `python -m services.jobs.ctuil_spike` (network: archives PDFs and the coordinates page); `python -m services.jobs.scan_sources export|check|discover|all|leads`; `python -m pytest services/jobs`.
+`python -m services.jobs.build_globe` (fetches the pinned GPPD file if missing); `python -m services.jobs.build_readiness --pdfs data/raw/ctuil` (CTUIL Annex-C PDFs to `readiness.json`); `python -m services.jobs.ctuil_spike` (network: archives PDFs and the coordinates page); `python -m services.jobs.scan_sources export|check|discover|pings|reports|local|coverage|all|leads`; `python -m pytest services/jobs`.
 
 ## Depends on
 

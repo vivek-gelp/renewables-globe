@@ -1,0 +1,921 @@
+country,subdivision,publisher,level,locality,portal,domain,datasets,kinds,lon,lat
+,,Town of Fuquay-Varina,city,Fuquay-Varina,arcgis-hub,gis1.fuquay-varina.org,20,capacity;demand,-78.8000,35.5839
+,,Bureau of Land Management,state,,arcgis-hub,services1.arcgis.com,19,capacity;demand;generation;grid;plants,-114.6009,39.5658
+,,Toronto District School Board,county,Toronto District School Board,arcgis-hub,services2.arcgis.com,18,demand;plants,,
+,,Stadt Würzburg,city,Stadt Würzburg,opendatasoft,data.opendatasoft.com,16,capacity;demand;plants,,
+,,Waikato Regional Council,county,Waikato Regional Council,arcgis-hub,services.arcgis.com,15,grid;plants,176.0377,-38.6666
+,,The Piedmont Environmental Council,county,The Piedmont Environmental Council,arcgis-hub,services3.arcgis.com,14,demand;grid;plants,-78.3397,38.0754
+,,City of Philadelphia,city,Philadelphia,arcgis-hub,services.arcgis.com,9,demand;plants,-77.2127,39.8944
+,,County of San Bernardino,county,San Bernardino,arcgis-hub,services.arcgis.com,9,capacity;generation;grid;plants,-116.0412,34.9409
+,,             Broward County GIS,county,Broward County GIS,arcgis-hub,services.arcgis.com,8,capacity;demand;generation;plants,-80.2592,26.1554
+,,Department of Energy & Environmental Protection,state,,arcgis-hub,services1.arcgis.com,8,capacity;grid;plants,-72.5712,41.5899
+,,"STATE OF MAINE, OFFICE OF INFORMATION TECHNOLOGY",state,,arcgis-hub,gis.maine.gov,8,demand;plants,-70.2150,44.0880
+,,Tioga County NY,county,Tioga County NY,arcgis-hub,services3.arcgis.com,7,grid;plants,-76.3297,42.2041
+,,Amt für Energie Kanton Thurgau,state,,opendatasoft,data.opendatasoft.com,6,capacity;demand;generation;grid;plants,,
+,,Ayuntamiento de València,city,Ayuntamiento de València,opendatasoft,data.opendatasoft.com,6,demand;plants,,
+,,City of Cape Town,city,Cape Town,arcgis-hub,hub.arcgis.com,6,demand;generation;grid;plants,,
+,,County of Los Angeles,county,Los Angeles,arcgis-hub,services.arcgis.com,6,demand;generation;plants,-118.2650,34.1400
+,,County of Santa Barbara,county,Santa Barbara,arcgis-hub,services.arcgis.com,6,capacity;demand;generation;grid;plants,-120.0627,34.6745
+,,Maui County,county,Maui County,arcgis-hub,services3.arcgis.com,6,capacity;demand;plants,-156.5886,20.9030
+,,Solano County DoIT GIS,county,Solano County DoIT GIS,arcgis-hub,services2.arcgis.com,6,demand;grid;plants,-122.0390,38.2974
+,,City of Burlington,city,Burlington,arcgis-hub,services1.arcgis.com,5,plants,-79.8081,43.3607
+,,Hawkesbury City Council,county,Hawkesbury City Council,opendatasoft,data.opendatasoft.com,5,capacity;demand;generation;grid;plants,,
+,,Kent County Council,county,Kent County Council,arcgis-hub,services.arcgis.com,5,capacity;demand;generation;grid;plants,0.9227,51.1738
+,,LADWP,city,LADWP,socrata,data.lacity.org,5,capacity;plants,,
+,,The County of Sonoma,county,Sonoma,arcgis-hub,services1.arcgis.com,5,capacity;demand;generation;grid;plants,-122.6749,38.3987
+,,Bristol City Council,county,Bristol City Council,opendatasoft,data.opendatasoft.com,4,capacity;demand;plants,,
+,,City of Cambridge,city,Cambridge,arcgis-hub,services1.arcgis.com,4,capacity;demand;generation;grid;plants,-71.1122,42.3777
+,,City of Chicago,city,Chicago,socrata,data.cityofchicago.org,4,demand;plants,,
+,,City of Detroit,city,Detroit,arcgis-hub,services2.arcgis.com,4,demand;plants,-83.0995,42.3585
+,,City of Fort Collins,city,Fort Collins,arcgis-hub,services1.arcgis.com,4,demand;grid;plants,-105.0827,40.5651
+,,County of Monterey,county,Monterey,arcgis-hub,services2.arcgis.com,4,plants,-120.8625,35.2088
+,,Louisville/Jefferson County Information Consortium,county,Louisville/Jefferson County Information Consortium,arcgis-hub,services1.arcgis.com,4,plants,-85.7073,38.1296
+,,Northumberland County Council,county,Northumberland County Council,arcgis-hub,services2.arcgis.com,4,capacity;generation;plants,-2.0745,55.2962
+,,Public Utilities Board,utility,,arcgis-hub,services-ap1.arcgis.com,4,generation;plants,173.0364,1.3574
+,,San Bernardino County Countywide Plan,county,San Bernardino County Countywide Plan,arcgis-hub,services9.arcgis.com,4,capacity;generation;grid;plants,-116.0779,34.7498
+,,Spotsylvania County GIS,county,Spotsylvania County GIS,arcgis-hub,services1.arcgis.com,4,grid,-77.4472,38.2737
+,,Tallahassee-Leon County GIS,county,Tallahassee-Leon County GIS,arcgis-hub,services.arcgis.com,4,generation;grid;plants,-84.2614,30.3784
+,,The Regional Municipality of York,county,The Regional Municipality of York,arcgis-hub,hub.arcgis.com,4,demand,-79.4650,44.0550
+,,Ville de Namur,city,Ville de Namur,opendatasoft,data.opendatasoft.com,4,demand;generation;plants,,
+,,Bordeaux Métropole,city,Bordeaux Métropole,opendatasoft,data.opendatasoft.com,3,demand;grid;plants,,
+,,Bureau of Land Management,state,,arcgis-hub,services3.arcgis.com,3,grid;plants,,
+,,"Bureau of Land Management, National Renewable Energy Coordination Office",state,,arcgis-hub,services1.arcgis.com,3,plants,-116.8201,39.2107
+,,Carbon Co-op,utility,,arcgis-hub,services-eu1.arcgis.com,3,demand;generation;plants,-2.0479,53.5577
+,,City of Fredericton - Ville de Fredericton,city,Fredericton - Ville de Fredericton,arcgis-hub,services2.arcgis.com,3,demand;generation;plants,,
+,,City of Greensboro ArcGIS Online,city,Greensboro ArcGIS Online,arcgis-hub,gis.greensboro-nc.gov,3,plants,,
+,,City of Prince George,city,Prince George,arcgis-hub,services2.arcgis.com,3,grid,-122.7440,53.9180
+,,City of San Antonio,city,San Antonio,arcgis-hub,services.arcgis.com,3,grid;plants,-98.6045,29.5458
+,,City of San José,city,San José,arcgis-hub,geo.sanjoseca.gov,3,grid;plants,-121.0209,37.5207
+,,City of Seattle ArcGIS Online,city,Seattle ArcGIS Online,arcgis-hub,services.arcgis.com,3,demand;plants,-122.3325,47.6088
+,,City of Tempe,city,Tempe,arcgis-hub,services.arcgis.com,3,demand;plants,-111.9279,33.3920
+,,Darlington County,county,Darlington County,arcgis-hub,services5.arcgis.com,3,grid;plants,-80.0134,34.3916
+,,Department of City Planning,city,Department of City Planning,arcgis-hub,services1.arcgis.com,3,demand;plants,-118.4156,34.0185
+,,Edmonton Metropolitan Region Board,city,Edmonton Metropolitan Region Board,arcgis-hub,services.arcgis.com,3,grid;plants,-114.4293,53.4284
+,,Fingal County Council,county,Fingal County Council,arcgis-hub,hub.arcgis.com,3,demand;plants,0.0000,0.0000
+,,Imperial County Planning and Develoment Services,county,Imperial County Planning and Develoment Services,arcgis-hub,services1.arcgis.com,3,plants,-115.6584,32.9862
+,,Kerry County Council,county,Kerry County Council,arcgis-hub,services2.arcgis.com,3,capacity;grid;plants,-9.5708,52.3234
+,,Metro Vancouver,city,Metro Vancouver,arcgis-hub,services6.arcgis.com,3,demand;generation;grid;plants,-123.0610,49.2851
+,,Offaly County Council,county,Offaly County Council,arcgis-hub,services.arcgis.com,3,plants,-7.4384,53.2071
+,,Pasadena City College - GIS,city,Pasadena City College - GIS,arcgis-hub,services2.arcgis.com,3,grid;plants,,
+,,Pickaway County GIS,county,Pickaway County GIS,arcgis-hub,services6.arcgis.com,3,grid;plants,-83.0413,39.7585
+,,Pima County GIS,county,Pima County GIS,arcgis-hub,services2.arcgis.com,3,plants,-110.9766,32.2401
+,,Salford City Council,county,Salford City Council,arcgis-hub,services-eu1.arcgis.com,3,grid;plants,-2.3419,53.4795
+,,Salt Lake City,city,Salt Lake City,arcgis-hub,services.arcgis.com,3,plants,-111.5472,39.4997
+,,St. Lawrence County GIS,county,St. Lawrence County GIS,arcgis-hub,services2.arcgis.com,3,plants,-75.1225,44.5269
+,,St.Galler Stadtwerke (sgsw),utility,,opendatasoft,data.opendatasoft.com,3,generation;plants,,
+,,Stadt Paderborn - Amt für Geoinformationen,city,Stadt Paderborn - Amt für Geoinformationen,opendatasoft,data.opendatasoft.com,3,capacity;plants,,
+,,Three Rivers District Council,county,Three Rivers District Council,arcgis-hub,services-eu1.arcgis.com,3,demand;grid;plants,-0.4370,51.6146
+,,Waipa District Council,county,Waipa District Council,arcgis-hub,services9.arcgis.com,3,demand;generation;plants,175.5880,-37.9991
+,,             Broward County GIS,county,Broward County GIS,arcgis-hub,services1.arcgis.com,2,generation;grid;plants,-83.9418,28.1791
+,,Addison County Regional Planning Commission,county,Addison County Regional Planning Commission,arcgis-hub,services8.arcgis.com,2,plants,-73.1906,44.0509
+,,Alberta Utilities Commission,utility,,arcgis-hub,services8.arcgis.com,2,plants,-112.3159,51.5179
+,,Albury City Council (AGOL),county,Albury City Council (AGOL),arcgis-hub,services1.arcgis.com,2,demand,,
+,,Bernalillo County AGOL,county,Bernalillo County AGOL,arcgis-hub,services6.arcgis.com,2,capacity;plants,-106.6547,35.0027
+,,Bristol City Council - GIS team,county,Bristol City Council - GIS team,opendatasoft,data.opendatasoft.com,2,demand;plants,,
+,,Bureau of Land Management,state,,arcgis-hub,gis.blm.gov,2,demand;grid;plants,-106.3852,38.9947
+,,"Bureau of Land Management, HQ",state,,arcgis-hub,nlsdbpubgis.blm.gov,2,demand;plants,,
+,,Capital District Regional Planning Commission,county,Capital District Regional Planning Commission,arcgis-hub,services1.arcgis.com,2,plants,-73.7913,42.9248
+,,"Chester County GIS Department, GIS Consortium",county,Chester County GIS Department,arcgis-hub,services1.arcgis.com,2,plants,-75.5760,40.2223
+,,Chisholm Trail Metropolitan Planning Organization,city,Chisholm Trail Metropolitan Planning Organization,arcgis-hub,services2.arcgis.com,2,plants,-97.7559,36.4378
+,,Chittenden County Regional Planning Commission,county,Chittenden County Regional Planning Commission,arcgis-hub,services1.arcgis.com,2,demand;plants,-73.0588,44.4380
+,,City and County of San Francisco,county,City and County of San Francisco,arcgis-hub,services.arcgis.com,2,capacity;plants,-122.4091,37.7960
+,,City of Charlotte,city,Charlotte,arcgis-hub,services.arcgis.com,2,capacity;generation;plants,-80.8571,35.2124
+,,City of Charlottesville,city,Charlottesville,arcgis-hub,gisweb.charlottesville.org,2,generation;plants,-78.4883,38.0351
+,,City of Cupertino,city,Cupertino,arcgis-hub,gis.cupertino.org,2,plants,-122.0431,37.3160
+,,City of East Point,city,East Point,arcgis-hub,services7.arcgis.com,2,grid,-84.5147,33.6690
+,,City of Evanston,city,Evanston,arcgis-hub,services3.arcgis.com,2,demand,,
+,,City of Grand Rapids - Mobile GR and Parking Services,city,Grand Rapids - Mobile GR and Parking Services,arcgis-hub,services2.arcgis.com,2,capacity;plants,-85.6937,42.9359
+,,City of Greater Sudbury,city,Greater Sudbury,arcgis-hub,hub.arcgis.com,2,demand,,
+,,City of Hartford,city,Hartford,arcgis-hub,utility.arcgis.com,2,grid,-72.6830,41.7640
+,,City of Naperville ,city,Naperville,arcgis-hub,services1.arcgis.com,2,capacity;demand;grid,-88.1609,41.7497
+,,City of Ottawa,city,Ottawa,arcgis-hub,services.arcgis.com,2,demand;generation;grid;plants,-75.7567,45.2720
+,,City of Peterborough,city,Peterborough,arcgis-hub,services1.arcgis.com,2,plants,-78.3297,44.2977
+,,City of Tyler,city,Tyler,arcgis-hub,services5.arcgis.com,2,demand,-95.2764,32.4242
+,,Comune di Bologna,city,Comune di Bologna,opendatasoft,data.opendatasoft.com,2,generation;plants,,
+,,County Donegal Maps,county,County Donegal Maps,arcgis-hub,hub.arcgis.com,2,plants,-7.9049,54.9830
+,,County of San Diego GIS Portal,county,San Diego GIS Portal,arcgis-hub,services1.arcgis.com,2,demand;plants,-116.7828,32.9793
+,,County of Santa Barbara,county,Santa Barbara,arcgis-hub,services8.arcgis.com,2,demand;generation;plants,-119.9144,34.7478
+,,Department of Energy & Environmental Protection,state,,arcgis-hub,arcgis.netl.doe.gov,2,demand;plants,,
+,,Detroit Land Bank Authority,state,,arcgis-hub,services5.arcgis.com,2,plants,-83.0491,42.4233
+,,Fairfax County GIS and Mapping Services,county,Fairfax County GIS and Mapping Services,arcgis-hub,services1.arcgis.com,2,demand;generation;plants,,
+,,Farmington City,city,Farmington City,arcgis-hub,services6.arcgis.com,2,plants,-111.8894,40.9786
+,,Gemeente Rotterdam,city,Gemeente Rotterdam,arcgis-hub,services.arcgis.com,2,plants,4.2819,51.9225
+,,Gwydir Shire Council,county,Gwydir Shire Council,arcgis-hub,services-ap1.arcgis.com,2,grid,150.5374,-29.5281
+,,Halifax Regional Municipality,county,Halifax Regional Municipality,arcgis-hub,services2.arcgis.com,2,demand;plants,-63.5844,44.6634
+,,"Kanton Thurgau, Amt für Umwelt",state,,opendatasoft,data.opendatasoft.com,2,grid;plants,,
+,,LA DWP OpenData,city,LA DWP OpenData,socrata,data.lacity.org,2,capacity;plants,,
+,,Laguna Beach Unified School District,county,Laguna Beach Unified School District,arcgis-hub,services4.arcgis.com,2,plants,,
+,,Lee County Schools,county,Lee County Schools,arcgis-hub,services4.arcgis.com,2,grid;plants,-105.5496,38.9986
+,,Metropolitan Area Planning Council,county,Metropolitan Area Planning Council,arcgis-hub,services.arcgis.com,2,plants,-71.2339,42.2894
+,,Napa County,county,Napa County,arcgis-hub,gis.napacounty.gov,2,plants,,
+,,Palm Beach County GIS,county,Palm Beach County GIS,arcgis-hub,services1.arcgis.com,2,demand;plants,-80.4580,26.6469
+,,"Prince William County Department of Information Technology, GIS Division",county,Prince William County Department of Information Technology,arcgis-hub,gisweb.pwcva.gov,2,generation;grid;plants,-77.4661,38.7230
+,,Rennes Métropole,city,Rennes Métropole,opendatasoft,data.opendatasoft.com,2,demand;generation;plants,,
+,,Région Occitanie,state,,opendatasoft,data.opendatasoft.com,2,plants,,
+,,The City of Calgary,city,Calgary,arcgis-hub,services1.arcgis.com,2,demand,-114.0737,51.0301
+,,The City of Kingston,city,Kingston,arcgis-hub,services1.arcgis.com,2,demand;plants,-76.5209,44.2543
+,,Toronto Metropolitan University,city,Toronto Metropolitan University,arcgis-hub,services.arcgis.com,2,grid;plants,-105.5496,38.9986
+,,Town of Clayton NC,city,Clayton NC,arcgis-hub,services2.arcgis.com,2,grid,-78.4610,35.6611
+,,Town of Morrisville; Solar Edge,city,Morrisville; Solar Edge,opendatasoft,data.opendatasoft.com,2,generation;plants,,
+,,Tri-County Regional Planning Commission,county,Tri-County Regional Planning Commission,arcgis-hub,services.arcgis.com,2,plants,-89.4170,40.0936
+,,"U.S. Department of Energy, Grid Deployment Office",state,,arcgis-hub,services1.arcgis.com,2,grid,,
+,,Ville de Saint-Malo,city,Ville de Saint-Malo,opendatasoft,data.opendatasoft.com,2,demand;generation;plants,,
+,,Yavapai County ArcGIS Organization,county,Yavapai County ArcGIS Organization,arcgis-hub,services1.arcgis.com,2,plants,,
+,,Alachua County Board of County Commissioners,county,Alachua County Board of County Commissioners,arcgis-hub,services1.arcgis.com,1,grid,-82.3878,29.6660
+,,Allegany County GIS,county,Allegany County GIS,arcgis-hub,services6.arcgis.com,1,plants,-78.7464,39.5998
+,,Amador Fire Safe Council,county,Amador Fire Safe Council,arcgis-hub,services8.arcgis.com,1,demand;grid;plants,-120.5637,38.4575
+,,Ammon Reagan,city,Ammon Reagan,socrata,data.cityofberkeley.info,1,demand,,
+,,Amt für Umwelt und Energie Kanton Schwyz,state,,opendatasoft,data.opendatasoft.com,1,generation;plants,,
+,,Ashtabula County Auditor GIS,county,Ashtabula County Auditor GIS,arcgis-hub,services3.arcgis.com,1,plants,,
+,,Barren River Area Development District,county,Barren River Area Development District,arcgis-hub,services6.arcgis.com,1,grid,-86.2713,37.0271
+,,Bassetlaw District Council,county,Bassetlaw District Council,arcgis-hub,services1.arcgis.com,1,plants,-0.9789,53.3022
+,,Bexar County,county,Bexar County,arcgis-hub,services1.arcgis.com,1,demand,,
+,,Birmingham City Council,county,Birmingham City Council,opendatasoft,data.opendatasoft.com,1,demand,,
+,,Bristol City Council - Sustainability Team,county,Bristol City Council - Sustainability Team,opendatasoft,data.opendatasoft.com,1,plants,,
+,,"Bureau of Land Management, National Operations Center",state,,arcgis-hub,services1.arcgis.com,1,generation,,
+,,"Bureau of Land Management, National Renewable Energy Coordination Office",state,,arcgis-hub,hub.arcgis.com,1,plants,,
+,,"Bureau of Land Management, National Renewable Energy Coordination Office",state,,arcgis-hub,services.arcgis.com,1,plants,,
+,,Camden Council,county,Camden Council,opendatasoft,data.opendatasoft.com,1,generation;plants,,
+,,Capital Metro,city,Capital Metro,arcgis-hub,services6.arcgis.com,1,grid,-97.8082,30.5110
+,,Carlow County Council,county,Carlow County Council,arcgis-hub,services.arcgis.com,1,plants,-7.1084,52.7829
+,,Chad Spoon,county,Chad Spoon,socrata,internal-sandiegocounty.data.socrata.com,1,plants,,
+,,Charleston County GIS,county,Charleston County GIS,arcgis-hub,services.arcgis.com,1,plants,-79.9383,32.8218
+,,"Chester County GIS Department, GIS Consortium",county,Chester County GIS Department,arcgis-hub,services.arcgis.com,1,grid,-75.5759,40.1777
+,,Chicago Metropolitan Agency for Planning,city,Chicago Metropolitan Agency for Planning,arcgis-hub,services5.arcgis.com,1,demand,,
+,,City of Alameda,city,Alameda,arcgis-hub,services9.arcgis.com,1,plants,-122.2765,37.7802
+,,City of Albuquerque,city,Albuquerque,arcgis-hub,services.arcgis.com,1,plants,-106.6430,35.1950
+,,City of Aspen GIS AGOL,city,Aspen GIS AGOL,arcgis-hub,gispub.cityofaspen.com,1,plants,-106.8180,39.1900
+,,City of Ballarat,city,Ballarat,opendatasoft,data.opendatasoft.com,1,plants,,
+,,City of Bastrop,city,Bastrop,arcgis-hub,services7.arcgis.com,1,grid,-97.3098,30.1158
+,,City of Battle Ground,city,Battle Ground,arcgis-hub,services6.arcgis.com,1,grid,-122.5384,45.7787
+,,City of Bradenton,city,Bradenton,arcgis-hub,services6.arcgis.com,1,grid;plants,-82.5851,27.4888
+,,City of Brampton,city,Brampton,arcgis-hub,services3.arcgis.com,1,demand;plants,-79.7520,43.7193
+,,City of Cape Town,city,Cape Town,arcgis-hub,services6.arcgis.com,1,demand,,
+,,City of Carson,city,Carson,arcgis-hub,services1.arcgis.com,1,plants,-118.2474,33.8394
+,,City of Casey,city,Casey,opendatasoft,data.opendatasoft.com,1,demand,,
+,,City of Centennial,city,Centennial,arcgis-hub,services2.arcgis.com,1,grid,-104.9548,39.6059
+,,City of Chicago,city,Chicago,opendatasoft,data.opendatasoft.com,1,demand;plants,,
+,,City of Corvallis,city,Corvallis,arcgis-hub,services6.arcgis.com,1,plants,-123.2794,44.5669
+,,City of DeSoto,city,DeSoto,arcgis-hub,services8.arcgis.com,1,plants,-96.8738,32.6008
+,,City of Doraville,city,Doraville,arcgis-hub,services5.arcgis.com,1,grid,-84.2612,33.9058
+,,City of Doraville,city,Doraville,arcgis-hub,hub.arcgis.com,1,plants,,
+,,City of Eugene,city,Eugene,arcgis-hub,services3.arcgis.com,1,plants,-123.1213,44.0626
+,,City of Fort Smith GIS,city,Fort Smith GIS,arcgis-hub,gisapps.fortsmithar.gov,1,grid,-94.2936,35.4560
+,,City of Fort Worth,city,Fort Worth,arcgis-hub,utility.arcgis.com,1,plants,-97.3161,32.7996
+,,City of Framingham,city,Framingham,arcgis-hub,maps.framinghamma.gov,1,plants,-71.4348,42.3050
+,,City of Hamilton,city,Hamilton,arcgis-hub,services.arcgis.com,1,demand;plants,,
+,,City of Hobart,city,Hobart,arcgis-hub,services1.arcgis.com,1,plants,147.3379,-42.8767
+,,City of Houston GIS,city,Houston GIS,arcgis-hub,services.arcgis.com,1,plants,-95.4528,29.8530
+,,City of Huntington Beach,city,Huntington Beach,arcgis-hub,services2.arcgis.com,1,plants,-118.0103,33.6966
+,,City of Kerrville,city,Kerrville,arcgis-hub,services1.arcgis.com,1,plants,-99.1658,30.0346
+,,City of La Mesa GIS,city,La Mesa GIS,arcgis-hub,services3.arcgis.com,1,demand,-117.0231,32.7669
+,,City of Las Vegas,city,Las Vegas,arcgis-hub,services1.arcgis.com,1,generation;plants,-115.1484,36.1673
+,,City of Long Beach Office of Sustainability,city,Long Beach Office of Sustainability,opendatasoft,data.opendatasoft.com,1,generation;plants,,
+,,City of Longmont,city,Longmont,arcgis-hub,services1.arcgis.com,1,plants,-105.0883,40.1718
+,,City of McCall,city,McCall,arcgis-hub,mccallgis.mccall.id.us,1,grid,-116.1046,44.9283
+,,City of Mesa ArcGIS Online,city,Mesa ArcGIS Online,arcgis-hub,services2.arcgis.com,1,plants,-111.7389,33.3925
+,,City of Montpelier,city,Montpelier,arcgis-hub,services6.arcgis.com,1,grid,-72.5694,44.2733
+,,City of Moreno Valley GIS,city,Moreno Valley GIS,arcgis-hub,services2.arcgis.com,1,plants,-117.2074,33.8990
+,,City of New Orleans,city,New Orleans,arcgis-hub,services.arcgis.com,1,grid,-90.0414,29.9994
+,,City of New Ulm,city,New Ulm,arcgis-hub,services1.arcgis.com,1,plants,-94.4772,44.3135
+,,City of Norfolk,city,Norfolk,arcgis-hub,gisshare.norfolk.gov,1,demand;grid,-76.2561,36.8948
+,,City of Pflugerville GIS,city,Pflugerville GIS,arcgis-hub,maps.pflugervilletx.gov,1,demand,-97.5864,30.4526
+,,City of Pittsburgh,city,Pittsburgh,arcgis-hub,services1.arcgis.com,1,plants,-79.9748,40.4311
+,,City of Puyallup,city,Puyallup,arcgis-hub,services1.arcgis.com,1,plants,-122.5135,47.8603
+,,City of Raleigh,city,Raleigh,arcgis-hub,services.arcgis.com,1,plants,-78.6980,35.8157
+,,City of Redding GIS,city,Redding GIS,arcgis-hub,services2.arcgis.com,1,grid,-122.3759,40.5719
+,,City of Rocky Mount NC,city,Rocky Mount NC,arcgis-hub,services.arcgis.com,1,plants,,
+,,City of Round Rock,city,Round Rock,arcgis-hub,maps.roundrocktexas.gov,1,plants,-97.7108,30.5268
+,,City of Shasta Lake,city,Shasta Lake,arcgis-hub,services9.arcgis.com,1,demand;grid,-122.4065,40.6419
+,,City of Sierra Vista,city,Sierra Vista,arcgis-hub,services6.arcgis.com,1,plants,-110.2838,31.5340
+,,City of South Bend,city,South Bend,arcgis-hub,services1.arcgis.com,1,demand,,
+,,City of Sydney,city,Sydney,arcgis-hub,services1.arcgis.com,1,demand,,
+,,City of Tacoma GIS,city,Tacoma GIS,arcgis-hub,services3.arcgis.com,1,demand,-122.4555,47.2430
+,,City of Temecula,city,Temecula,arcgis-hub,services3.arcgis.com,1,grid,,
+,,City of Toronto - GCC ,city,Toronto - GCC,arcgis-hub,services3.arcgis.com,1,plants,-79.3777,43.7196
+,,City of Tucson,city,Tucson,arcgis-hub,hub.arcgis.com,1,plants,-110.9598,32.2400
+,,City of Tucson,city,Tucson,arcgis-hub,services3.arcgis.com,1,plants,-110.9935,32.0946
+,,City of Tucson,city,Tucson,arcgis-hub,utility.arcgis.com,1,grid,-111.1541,32.1246
+,,Clark County GIS Management Office,county,Clark County GIS Management Office,arcgis-hub,services2.arcgis.com,1,plants,-115.0590,35.8595
+,,Collier County PUD,county,Collier County PUD,arcgis-hub,services2.arcgis.com,1,plants,-81.6077,26.1879
+,,Columbia County Planning,county,Columbia County Planning,arcgis-hub,gis.cenhud.com,1,capacity;grid,-74.0484,41.9443
+,,Comune di Bologna - Area Educazione e Formazione,city,Comune di Bologna - Area Educazione e Formazione,opendatasoft,data.opendatasoft.com,1,plants,,
+,,County Government of Nakuru,county,County Government of Nakuru,arcgis-hub,services6.arcgis.com,1,plants,-77.0748,38.9216
+,,County Technology Office,county,County Technology Office,socrata,internal-sandiegocounty.data.socrata.com,1,plants,,
+,,County of Fairfax,county,Fairfax,arcgis-hub,services1.arcgis.com,1,plants,-77.2874,38.8375
+,,County of Los Angeles,county,Los Angeles,arcgis-hub,image.gis.lacounty.gov,1,demand;plants,-118.2918,34.0706
+,,County of Peterborough,county,Peterborough,arcgis-hub,services3.arcgis.com,1,grid;plants,-77.6338,44.6635
+,,County of San Diego,county,San Diego,arcgis-hub,services1.arcgis.com,1,demand,-116.7828,32.9793
+,,County of San Diego GIS Portal,county,San Diego GIS Portal,arcgis-hub,services.arcgis.com,1,plants,-116.7166,32.9936
+,,County of Santa Barbara,county,Santa Barbara,arcgis-hub,services3.arcgis.com,1,demand,,
+,,Cumberland County,county,Cumberland County,arcgis-hub,services1.arcgis.com,1,plants,-78.0148,40.3967
+,,Cuyahoga County Planning Commission,county,Cuyahoga County Planning Commission,arcgis-hub,services8.arcgis.com,1,plants,-81.6945,41.4053
+,,DC Department of Energy & Environment,state,,arcgis-hub,maps2.dcgis.dc.gov,1,grid,-77.0248,38.8911
+,,Darlington County,county,Darlington County,arcgis-hub,hub.arcgis.com,1,plants,,
+,,Diputación Provincial de Castelló/Castellón,county,Diputación Provincial de Castelló/Castellón,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Distributeurs d'énergie électrique du canton de Fribourg,state,,opendatasoft,data.opendatasoft.com,1,demand,,
+,,District Council of Loxton Waikerie,county,District Council of Loxton Waikerie,arcgis-hub,services-ap1.arcgis.com,1,plants,,
+,,District of Saanich Maps & Applications,county,Saanich Maps & Applications,arcgis-hub,services7.arcgis.com,1,plants,-123.3607,48.4930
+,,District of Squamish,county,Squamish,arcgis-hub,services.arcgis.com,1,demand;plants,,
+,,Division of City Planning,city,Division of City Planning,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Dublin City University,city,Dublin City University,arcgis-hub,services-eu1.arcgis.com,1,plants,-6.1955,53.1690
+,,Dufferin County,county,Dufferin County,arcgis-hub,hub.arcgis.com,1,demand,,
+,,Dufferin County,county,Dufferin County,arcgis-hub,services5.arcgis.com,1,plants,-80.1185,44.2161
+,,Dufferin-Peel Catholic District School Board,county,Dufferin-Peel Catholic District School Board,arcgis-hub,services4.arcgis.com,1,plants,,
+,,Département de l'Isère,county,Département de l'Isère,opendatasoft,data.opendatasoft.com,1,generation;plants,,
+,,Département du Gers,county,Département du Gers,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Fingal County Council,county,Fingal County Council,arcgis-hub,services5.arcgis.com,1,capacity;plants,-6.2646,53.4882
+,,GRU,city,GRU,socrata,data.cityofgainesville.org,1,demand,,
+,,Gemeente Utrecht,city,Gemeente Utrecht,arcgis-hub,hub.arcgis.com,1,demand;plants,,
+,,Governor’s Office of Land Use and Climate Innovation,state,,arcgis-hub,services3.arcgis.com,1,plants,,
+,,Harford County Government,county,Harford County Government,arcgis-hub,services.arcgis.com,1,plants,-76.3532,39.5620
+,,Horowhenua District Council,county,Horowhenua District Council,arcgis-hub,utility.arcgis.com,1,grid,,
+,,Imperial County,county,Imperial County,arcgis-hub,services7.arcgis.com,1,plants,-115.7353,32.9868
+,,Junta de Castilla y León,state,,opendatasoft,data.opendatasoft.com,1,demand,,
+,,"Kanton Thurgau, Amt für Denkmalpflege",state,,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Kittitas County GIS,county,Kittitas County GIS,arcgis-hub,services.arcgis.com,1,generation;plants,-120.6916,47.1664
+,,Kittitas County GIS,county,Kittitas County GIS,arcgis-hub,gis.co.kittitas.wa.us,1,generation;plants,-120.6916,47.1664
+,,LADBS,city,LADBS,socrata,data.lacity.org,1,demand,,
+,,LAKE COUNTY FOREST PRESERVES,county,LAKE COUNTY FOREST PRESERVES,arcgis-hub,services1.arcgis.com,1,plants,-88.0093,42.2661
+,,LCRV Council of Governments,county,LCRV Council of Governments,arcgis-hub,hub.arcgis.com,1,plants,,
+,,Lake Macquarie City Council,county,Lake Macquarie City Council,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Lilian Coral,city,Lilian Coral,socrata,data.lacity.org,1,demand,,
+,,Los Angeles County Metro,county,Los Angeles County Metro,arcgis-hub,services8.arcgis.com,1,grid,-118.1206,33.9606
+,,Los Angeles Department of Water and Power,utility,,opendatasoft,data.opendatasoft.com,1,capacity;demand;grid,,
+,,Loudoun County GIS,county,Loudoun County GIS,arcgis-hub,logis.loudoun.gov,1,grid,-77.5790,39.0831
+,,Lucas County Auditor,county,Lucas County Auditor,arcgis-hub,lcaudgis.co.lucas.oh.us,1,plants,-83.5993,41.6491
+,,Macon-Bibb County Government,county,Macon-Bibb County Government,arcgis-hub,services2.arcgis.com,1,grid;plants,-105.5496,38.9985
+,,Maitland City Council,county,Maitland City Council,opendatasoft,data.opendatasoft.com,1,plants,,
+,,McKenzie County (ArcGIS Online),county,McKenzie County (ArcGIS Online),arcgis-hub,services8.arcgis.com,1,grid,-103.2981,47.9356
+,,Melton Borough Council,county,Melton Borough Council,arcgis-hub,hub.arcgis.com,1,generation;plants,-0.8530,52.8306
+,,Melton Borough Council,county,Melton Borough Council,arcgis-hub,services5.arcgis.com,1,plants,-0.9158,52.8547
+,,Mission Springs Water District,county,Mission Springs Water District,arcgis-hub,services6.arcgis.com,1,grid,-116.5248,33.9460
+,,Monroe County - Geographic Information System,county,Monroe County - Geographic Information System,arcgis-hub,services2.arcgis.com,1,plants,-83.2581,41.9632
+,,Montgomery County,county,Montgomery County,arcgis-hub,services1.arcgis.com,1,plants,-75.3668,40.1633
+,,Municipality of Cartagena (European projects),city,Cartagena (European projects),data.europa.eu,data.europa.eu,1,demand,,
+,,Municipality of Molina de Segura (Transparency),city,Molina de Segura (Transparency),data.europa.eu,data.europa.eu,1,demand,,
+,,Municipality of Torre Pacheco (European projects),city,Torre Pacheco (European projects),data.europa.eu,data.europa.eu,1,demand,,
+,,Napa County GIS | ArcGIS Online,county,Napa County GIS | ArcGIS Online,arcgis-hub,services1.arcgis.com,1,grid,-122.4194,38.4969
+,,Napa County GIS | ArcGIS Online,county,Napa County GIS | ArcGIS Online,arcgis-hub,gis.napa.ca.gov,1,demand;generation;grid;plants,-122.7401,38.9714
+,,Napa County GIS | ArcGIS Online,county,Napa County GIS | ArcGIS Online,arcgis-hub,gis.conservation.ca.gov,1,plants,,
+,,National Land Realty,state,,arcgis-hub,services1.arcgis.com,1,grid,-77.3828,38.2391
+,,Navajo County,county,Navajo County,arcgis-hub,services.arcgis.com,1,grid;plants,-110.3048,34.6389
+,,Northeast Regional Ocean Council,county,Northeast Regional Ocean Council,arcgis-hub,services1.arcgis.com,1,generation;grid;plants,-70.5723,44.1893
+,,Northumberland County GIS,county,Northumberland County GIS,arcgis-hub,services5.arcgis.com,1,plants,-76.8093,40.9828
+,,Nuclear Power Corporation of India,city,Nuclear Power Corporation of India,opendatasoft,data.opendatasoft.com,1,capacity;plants,,
+,,"Ocean and Ecosystem Sciences Division, Fisheries and Oceans Canada, Bedford Institute of Oceanography, Dartmouth, NS B2Y",county,Ocean and Ecosystem Sciences Division,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Offaly County Council,county,Offaly County Council,arcgis-hub,services-eu1.arcgis.com,1,plants,-7.8729,53.1977
+,,Offaly County Council,county,Offaly County Council,arcgis-hub,hub.arcgis.com,1,plants,,
+,,"Office of Sustainability, County of San Mateo",county,Office of Sustainability,socrata,datahub.smcgov.org,1,plants,,
+,,Ottawa County Geospatial Insights & Solutions,county,Ottawa County Geospatial Insights & Solutions,arcgis-hub,services2.arcgis.com,1,demand,-86.0165,42.9799
+,,Otter Tail Power Company GIS,utility,,arcgis-hub,services5.arcgis.com,1,grid,,
+,,PG&E and EBMUD,city,PG&E and EBMUD,socrata,data.cityofberkeley.info,1,demand,,
+,,PG&E via EPA Portfolio Manager,city,PG&E via EPA Portfolio Manager,socrata,data.cityofberkeley.info,1,demand;plants,,
+,,"PG&E, UCB, LBNL.  PG&E data not available from 2001 - 2005; straight line fill applied to these years.  UCB and LBNL usa",city,PG&E,socrata,data.cityofberkeley.info,1,demand;plants,,
+,,PG&E.,city,PG&E.,socrata,data.cityofberkeley.info,1,grid,,
+,,Palmerston North City Council,county,Palmerston North City Council,arcgis-hub,services.arcgis.com,1,grid,175.6187,-40.3501
+,,Perth and Kinross Council,county,Perth and Kinross Council,arcgis-hub,hub.arcgis.com,1,demand,,
+,,Piedmont Environmental Council,county,Piedmont Environmental Council,opendatasoft,data.opendatasoft.com,1,demand;grid;plants,,
+,,Pierce County Planning and Land Services,county,Pierce County Planning and Land Services,arcgis-hub,services2.arcgis.com,1,plants,-122.4017,47.0778
+,,Pima County Maps and Apps,county,Pima County Maps and Apps,arcgis-hub,services2.arcgis.com,1,grid,-110.4437,34.0894
+,,Pinellas County eGIS,county,Pinellas County eGIS,arcgis-hub,services.arcgis.com,1,grid,-82.6815,27.9584
+,,Pittsylvania County E-911,county,Pittsylvania County E-911,arcgis-hub,services2.arcgis.com,1,grid,-79.4081,36.8066
+,,Port Phillip City,city,Port Phillip City,opendatasoft,data.opendatasoft.com,1,generation;plants,,
+,,Region of Peel - Corporate Services,state,,arcgis-hub,services6.arcgis.com,1,grid;plants,-79.6784,43.6274
+,,Regional District of Central Okanagan,county,Regional District of Central Okanagan,arcgis-hub,rdcogis.com,1,grid,-119.4180,49.9390
+,,Rhein-Kreis Neuss,county,Rhein-Kreis Neuss,opendatasoft,data.opendatasoft.com,1,demand;plants,,
+,,Royal Commission for Riyadh City,city,Royal Commission for Riyadh City,opendatasoft,data.opendatasoft.com,1,demand,,
+,,Sacramento Area Council of Governments,county,Sacramento Area Council of Governments,arcgis-hub,services.sacog.org,1,demand,-121.2116,38.8228
+,,Sandra Raymond,city,Sandra Raymond,socrata,data.cityoforlando.net,1,demand,,
+,,Sevenoaks District Council,county,Sevenoaks District Council,arcgis-hub,services-eu1.arcgis.com,1,plants,,
+,,Shakopee Public Utility Commission,utility,,arcgis-hub,services6.arcgis.com,1,grid,-93.4868,44.7647
+,,Sheboygan County,county,Sheboygan County,arcgis-hub,services3.arcgis.com,1,plants,,
+,,Simcoe County District School Board ArcGIS,county,Simcoe County District School Board ArcGIS,arcgis-hub,services3.arcgis.com,1,plants,,
+,,Skamania County | ArcGIS Online,county,Skamania County | ArcGIS Online,arcgis-hub,services3.arcgis.com,1,plants,-121.8796,45.9911
+,,Somerset County Office of GIS Services,county,Somerset County Office of GIS Services,arcgis-hub,services2.arcgis.com,1,demand;plants,-74.5992,40.5663
+,,Southern Montgomery County MUD,county,Southern Montgomery County MUD,arcgis-hub,services8.arcgis.com,1,grid,-95.4485,30.1385
+,,Southside Planning District Commission,county,Southside Planning District Commission,arcgis-hub,services.arcgis.com,1,grid,-78.3776,36.7975
+,,Stadt Neuss,city,Stadt Neuss,opendatasoft,data.opendatasoft.com,1,capacity;demand;generation;plants,,
+,,"State of Alaska, Department of Natural Resources, Division of Geological & Geophysical Surveys",state,,arcgis-hub,geoportal.dggs.dnr.alaska.gov,1,capacity;plants,,
+,,Stutsman County,county,Stutsman County,arcgis-hub,services5.arcgis.com,1,plants,-98.6044,47.1858
+,,Suffolk County GIS,county,Suffolk County GIS,arcgis-hub,services.arcgis.com,1,demand,,
+,,Tallahassee-Leon County GIS,county,Tallahassee-Leon County GIS,arcgis-hub,intervector.leoncountyfl.gov,1,plants,-84.3483,30.4783
+,,Tarrant County College,county,Tarrant County College,arcgis-hub,services2.arcgis.com,1,demand,,
+,,The County of Sonoma,county,Sonoma,arcgis-hub,socogis.sonomacounty.ca.gov,1,capacity;grid;plants,-122.9000,38.4500
+,,The International Benchmarking Network for Water and Sanitation Utilities,utility,,opendatasoft,data.opendatasoft.com,1,demand,,
+,,Town of Franklin,city,Franklin,arcgis-hub,services.arcgis.com,1,plants,-71.4076,42.0877
+,,Town of Kennebunkport,city,Kennebunkport,arcgis-hub,gis.maine.gov,1,plants,-70.4363,43.3963
+,,Town of Okotoks,city,Okotoks,arcgis-hub,services3.arcgis.com,1,plants,-113.9628,50.7245
+,,Town of Windsor,city,Windsor,arcgis-hub,services3.arcgis.com,1,plants,,
+,,"U.S. Department of the Interior (DOI), Bureau of Land Management (BLM)",state,,arcgis-hub,services1.arcgis.com,1,demand;grid,-113.9241,33.5780
+,,"U.S. Department of the Interior, Bureau of Land Management (BLM)",state,,arcgis-hub,services1.arcgis.com,1,plants,-116.3433,35.0346
+,,UConn Center for Land use Education and Research,state,,arcgis-hub,services1.arcgis.com,1,capacity;plants,-72.6341,41.5736
+,,"United Counties of Stormont, Dundas & Glengarry",county,United Counties of Stormont,arcgis-hub,services5.arcgis.com,1,plants,-75.2403,45.0779
+,,Utilities,utility,,socrata,opendata.fcgov.com,1,capacity;plants,,
+,,Village Earth,city,Village Earth,arcgis-hub,services7.arcgis.com,1,demand;grid;plants,,
+,,Ville de Bruxelles/Data Management,city,Ville de Bruxelles/Data Management,opendatasoft,data.opendatasoft.com,1,demand,,
+,,Ville de Roubaix,city,Ville de Roubaix,opendatasoft,data.opendatasoft.com,1,plants,,
+,,Wake County,county,Wake County,arcgis-hub,maps.wake.gov,1,grid,-78.6257,35.8016
+,,Wayne County,county,Wayne County,arcgis-hub,services1.arcgis.com,1,plants,-83.2136,42.2437
+,,Welcome to the City of Corona GIS System,city,Welcome to the City of Corona GIS System,arcgis-hub,services3.arcgis.com,1,grid,-117.5796,33.8582
+,,West Whiteland Township,city,West Whiteland Township,arcgis-hub,services7.arcgis.com,1,demand,,
+,,Will County GIS,county,Will County GIS,arcgis-hub,services.arcgis.com,1,capacity;generation;plants,,
+,,Wright County GIS,county,Wright County GIS,arcgis-hub,services2.arcgis.com,1,capacity;plants,-93.9556,45.1873
+,,jmolayem,city,jmolayem,socrata,data.lacity.org,1,demand,,
+AUS,,Government of the Commonwealth of Australia - Clean Energy Regulator,state,,ckan:data.gov.au,data.gov.au,76,capacity;generation;grid;plants,,
+AUS,,"Department of Energy, Environment and Climate Action",state,,ckan:data.gov.au,data.gov.au,20,capacity;demand;generation;grid;plants,,
+AUS,,State of the Environment,state,,ckan:data.gov.au,data.gov.au,16,demand;generation;plants,,
+AUS,,Redland City Council Open Data,county,Redland City Council Open Data,ckan:data.gov.au,data.gov.au,13,grid,,
+AUS,,City of Melbourne,city,Melbourne,ckan:data.gov.au,data.gov.au,10,demand;generation;plants,,
+AUS,,City of Melbourne Open Data,city,Melbourne Open Data,ckan:data.gov.au,data.gov.au,10,demand;generation;plants,,
+AUS,,Brisbane City Council,county,Brisbane City Council,ckan:data.gov.au,data.gov.au,7,demand;grid,,
+AUS,,Lake Macquarie City Council,county,Lake Macquarie City Council,ckan:data.gov.au,data.gov.au,7,demand;plants,,
+AUS,,City of Sydney,city,Sydney,arcgis-hub,services1.arcgis.com,5,demand;generation;plants,151.2030,-33.8895
+AUS,,City of Sydney,city,Sydney,ckan:data.gov.au,data.gov.au,5,demand;generation;plants,,
+AUS,,Government of the Commonwealth of Australia - Australian Bureau of Statistics,state,,ckan:data.gov.au,data.gov.au,5,plants,,
+AUS,,Government of the Commonwealth of Australia - Australian Institute of Health and Welfare,state,,ckan:data.gov.au,data.gov.au,4,plants,,
+AUS,,"Department of Energy, Mines, Industry Regulation and Safety",state,,ckan:data.gov.au,data.gov.au,3,plants,,
+AUS,,City of Ballarat,city,Ballarat,ckan:data.gov.au,data.gov.au,2,plants,,
+AUS,,City of Hobart,city,Hobart,arcgis-hub,services1.arcgis.com,2,grid;plants,147.3379,-42.8767
+AUS,,Transport Canberra and City Services - City Operations,city,Transport Canberra and City Services - City Operations,socrata,www.data.act.gov.au,2,capacity;grid;plants,,
+AUS,,Adelaide City Council,county,Adelaide City Council,arcgis-hub,services.arcgis.com,1,demand,138.5990,-34.9205
+AUS,,Albury City Council,county,Albury City Council,ckan:data.gov.au,data.gov.au,1,grid,,
+AUS,,Brisbane City Council,county,Brisbane City Council,arcgis-hub,services2.arcgis.com,1,grid,153.0749,-27.3409
+AUS,,Bundaberg Regional Council Open Data,county,Bundaberg Regional Council Open Data,ckan:data.gov.au,data.gov.au,1,grid;plants,,
+AUS,,Canterbury-Bankstown Council,county,Canterbury-Bankstown Council,ckan:data.gov.au,data.gov.au,1,grid,,
+AUS,,City Of Moreton Bay,city,Moreton Bay,arcgis-hub,services-ap1.arcgis.com,1,demand,152.9401,-27.1251
+AUS,,City Of Moreton Bay,city,Moreton Bay,arcgis-hub,services.arcgis.com,1,grid,152.7492,-27.1010
+AUS,,City of Adelaide,city,Adelaide,ckan:data.gov.au,data.gov.au,1,plants,,
+AUS,,City of Casey,city,Casey,ckan:data.gov.au,data.gov.au,1,demand,,
+AUS,,City of Greater Geelong,city,Greater Geelong,ckan:data.gov.au,data.gov.au,1,demand,,
+AUS,,City of Hobart Open Data,city,Hobart Open Data,ckan:data.gov.au,data.gov.au,1,demand;generation;plants,,
+AUS,,City of Onkaparinga,city,Onkaparinga,ckan:data.gov.au,data.gov.au,1,demand;plants,,
+AUS,,"Cockburn Sound Management Council (CSMC), Department of Environment Regulation (DER), Western Australia Government",county,Cockburn Sound Management Council (CSMC),ckan:data.gov.au,data.gov.au,1,plants,,
+AUS,,Corangamite Shire Council ,county,Corangamite Shire Council,ckan:data.gov.au,data.gov.au,1,demand;plants,,
+AUS,,Government of the Commonwealth of Australia - Geoscience Australia,state,,ckan:data.gov.au,data.gov.au,1,grid,,
+AUS,,Macedon Ranges Shire Council,county,Macedon Ranges Shire Council,ckan:data.gov.au,data.gov.au,1,plants,,
+AUS,,South Waikato District Council,county,South Waikato District Council,arcgis-hub,services9.arcgis.com,1,grid,175.8860,-38.1293
+AUS,,Sunshine Coast Council Public Access Hub,county,Sunshine Coast Council Public Access Hub,arcgis-hub,services-ap1.arcgis.com,1,grid,152.9230,-26.7003
+AUS,,Wyndham City Council,county,Wyndham City Council,ckan:data.gov.au,data.gov.au,1,capacity;generation;plants,,
+AUT,,Gemeinde Engerwitzdorf,city,Gemeinde Engerwitzdorf,data.europa.eu,data.europa.eu,7,demand,,
+AUT,,Land Oberösterreich,state,,data.europa.eu,data.europa.eu,4,demand;plants,,
+AUT,,Land Salzburg,state,,data.europa.eu,data.europa.eu,4,demand;grid;plants,,
+AUT,,Land Steiermark,state,,data.europa.eu,data.europa.eu,3,demand;generation;plants,,
+AUT,,Land Vorarlberg,state,,data.europa.eu,data.europa.eu,3,demand;plants,,
+AUT,,Land Burgenland,state,,data.europa.eu,data.europa.eu,2,plants,,
+AUT,,Land Niederösterreich,state,,data.europa.eu,data.europa.eu,2,plants,,
+AUT,,Magistrat der Landeshauptstadt Klagenfurt am Wörthersee,city,Magistrat der Landeshauptstadt Klagenfurt am Wörthersee,data.europa.eu,data.europa.eu,1,plants,,
+AUT,,Stadt Linz,city,Stadt Linz,data.europa.eu,data.europa.eu,1,plants,,
+AUT,,Stadtgemeinde Feldbach,city,Stadtgemeinde Feldbach,data.europa.eu,data.europa.eu,1,plants,,
+BEL,,Departement Omgeving,county,Departement Omgeving,data.europa.eu,data.europa.eu,6,capacity;demand;plants,,
+BEL,,Stad Namen,city,Stad Namen,data.europa.eu,data.europa.eu,2,demand;generation;plants,,
+BEL,,Stad Gent,city,Stad Gent,data.europa.eu,data.europa.eu,1,plants,,
+CAN,,The City of Calgary,city,Calgary,socrata,data.calgary.ca,8,capacity;demand;generation;grid;plants,,
+CAN,,City of Edmonton,city,Edmonton,socrata,data.edmonton.ca,3,generation;plants,,
+CAN,,City of Brampton,city,Brampton,arcgis-hub,services3.arcgis.com,2,demand;plants,-79.7566,43.7221
+CAN,,The City of Kingston,city,Kingston,arcgis-hub,services1.arcgis.com,2,plants,-76.5402,44.2545
+CAN,,City of Abbotsford,city,Abbotsford,arcgis-hub,services8.arcgis.com,1,plants,-122.2712,49.0871
+CAN,,City of Kelowna,city,Kelowna,arcgis-hub,geoportal.kelowna.ca,1,plants,-119.4584,49.8998
+CAN,,City of Ottawa,city,Ottawa,arcgis-hub,maps.ottawa.ca,1,plants,-75.6999,45.3727
+CAN,,City of Toronto - GCC ,city,Toronto - GCC,arcgis-hub,services3.arcgis.com,1,capacity;plants,-79.3868,43.7068
+CAN,,Regional Municipality of Peel,county,Regional Municipality of Peel,arcgis-hub,services6.arcgis.com,1,generation,-79.6430,43.6495
+CAN,,The Regional Municipality of York,county,The Regional Municipality of York,arcgis-hub,ww8.yorkmaps.ca,1,generation;plants,,
+CAN,,Toronto Metropolitan University,city,Toronto Metropolitan University,arcgis-hub,services.arcgis.com,1,plants,-79.3676,43.6598
+CAN,,Upper Grand District School Board,county,Upper Grand District School Board,arcgis-hub,services5.arcgis.com,1,plants,,
+CHE,,AGIS Service Center Kanton Aargau,state,,ckan:opendata.swiss,opendata.swiss,11,generation;grid;plants,,
+CHE,,Canton of Thurgau,state,,ckan:opendata.swiss,opendata.swiss,7,demand;generation;grid;plants,,
+CHE,,Canton of Basel-City,state,,ckan:opendata.swiss,opendata.swiss,5,demand;plants,,
+CHE,,City of Zurich,city,Zurich,ckan:opendata.swiss,opendata.swiss,5,capacity;demand;generation;grid;plants,,
+CHE,,kanton-thurgau,state,,data.europa.eu,data.europa.eu,5,capacity;demand;generation,,
+CHE,,Office for Geoinformation Canton Schaffhausen,state,,ckan:opendata.swiss,opendata.swiss,4,generation;grid;plants,,
+CHE,,stadt-st-gallen,city,stadt-st-gallen,data.europa.eu,data.europa.eu,4,demand;generation;plants,,
+CHE,,City of St.Gallen,city,St.Gallen,ckan:opendata.swiss,opendata.swiss,3,generation;plants,,
+CHE,,"Amt für Abfall, Wasser, Energie und Luft Kanton Zürich",state,,ckan:opendata.swiss,opendata.swiss,2,demand;generation,,
+CHE,,Canton of Basel-Country,state,,ckan:opendata.swiss,opendata.swiss,2,demand,,
+CHE,,Canton of Zug,state,,ckan:opendata.swiss,opendata.swiss,2,demand,,
+CHE,,"Immobilien Stadt Zürich, Hochbaudepartement",city,Immobilien Stadt Zürich,data.europa.eu,data.europa.eu,2,capacity;demand;generation;plants,,
+CHE,,"Kanton Luzern, Abteilung Geoinformation",state,,data.europa.eu,data.europa.eu,2,plants,,
+CHE,,"Kanton Thurgau, Amt für Geoinformation",state,,data.europa.eu,data.europa.eu,2,plants,,
+CHE,,Stadt Winterthur,city,Stadt Winterthur,ckan:opendata.swiss,opendata.swiss,2,grid;plants,,
+CHE,,Amt für Geoinformation Kanton Schwyz,state,,ckan:opendata.swiss,opendata.swiss,1,plants,,
+CHE,,Amt für Raumentwicklung und Geoinformation (AREG) Kanton St. Gallen,state,,ckan:opendata.swiss,opendata.swiss,1,plants,,
+CHE,,Canton of Graubünden,state,,ckan:opendata.swiss,opendata.swiss,1,generation,,
+CHE,,Canton of Jura,state,,ckan:opendata.swiss,opendata.swiss,1,plants,,
+CHE,,Department of Geoinformation of the Canton of Zurich,state,,ckan:opendata.swiss,opendata.swiss,1,grid,,
+CHE,,Kanton Basel-Stadt,state,,data.europa.eu,data.europa.eu,1,plants,,
+CHE,,Kanton Solothurn,state,,ckan:opendata.swiss,opendata.swiss,1,plants,,
+CHE,,"Office of Geoinformation, Canton of Glarus",state,,ckan:opendata.swiss,opendata.swiss,1,grid,,
+CHE,,Stadt Winterthur,city,Stadt Winterthur,data.europa.eu,data.europa.eu,1,capacity;demand,,
+CHE,,"Stadt Winterthur, Geomatik - und Vermessungsamt",city,Stadt Winterthur,data.europa.eu,data.europa.eu,1,plants,,
+CHE,,kanton-basel-landschaft,state,,data.europa.eu,data.europa.eu,1,demand,,
+DEU,,Land Rheinland-Pfalz,state,,ckan:govdata.de,govdata.de,46,capacity;demand;generation;plants,,
+DEU,,Freistaat Sachsen,state,,ckan:govdata.de,govdata.de,18,capacity;demand;generation;plants,,
+DEU,,Verbandsgemeindeverwaltung Wittlich-Land Kurfürstenstr. 1 54516 Wittlich,state,,data.europa.eu,data.europa.eu,10,plants,,
+DEU,,Kreis Kleve - Der Landrat,county,Kreis Kleve - Der Landrat,data.europa.eu,data.europa.eu,9,capacity;plants,,
+DEU,,Verbandsgemeinde Wittlich-Land,city,Verbandsgemeinde Wittlich-Land,data.europa.eu,data.europa.eu,9,plants,,
+DEU,,Land Schleswig-Holstein,state,,ckan:govdata.de,govdata.de,7,capacity;demand;generation;plants,,
+DEU,,Verbandsgemeinde Prüm,city,Verbandsgemeinde Prüm,data.europa.eu,data.europa.eu,7,plants,,
+DEU,,Stadt Bottrop - Amt für Informationsverarbeitung (12),city,Stadt Bottrop - Amt für Informationsverarbeitung (12),data.europa.eu,data.europa.eu,6,plants,,
+DEU,,Stadt Königslutter am Elm,city,Stadt Königslutter am Elm,data.europa.eu,data.europa.eu,6,plants,,
+DEU,,Verbandsgemeindeverwaltung Bitburger Land Hubert-Prim-Str. 7 54634 Bitburg,state,,data.europa.eu,data.europa.eu,6,plants,,
+DEU,,Gemeinde Kloster Lehnin,city,Gemeinde Kloster Lehnin,data.europa.eu,data.europa.eu,5,plants,,
+DEU,,Verbandsgemeinde Bitburger Land,city,Verbandsgemeinde Bitburger Land,data.europa.eu,data.europa.eu,5,plants,,
+DEU,,Verbandsgemeinde Traben-Trabach,city,Verbandsgemeinde Traben-Trabach,data.europa.eu,data.europa.eu,5,plants,,
+DEU,,Gemeinde Wagenfeld,city,Gemeinde Wagenfeld,data.europa.eu,data.europa.eu,4,plants,,
+DEU,,Magistrat der Stadt Heringen (Werra),city,Magistrat der Stadt Heringen (Werra),data.europa.eu,data.europa.eu,4,plants,,
+DEU,,Gemeinde Groß Kreutz (Havel),city,Gemeinde Groß Kreutz (Havel),data.europa.eu,data.europa.eu,3,plants,,
+DEU,,Gemeinde Röderland,city,Gemeinde Röderland,data.europa.eu,data.europa.eu,3,plants,,
+DEU,,Gemeinde Schorfheide,city,Gemeinde Schorfheide,data.europa.eu,data.europa.eu,3,plants,,
+DEU,,Stadt Dresden,city,Stadt Dresden,data.europa.eu,data.europa.eu,3,capacity;demand;generation;plants,,
+DEU,,Stadt Leipzig,city,Stadt Leipzig,data.europa.eu,data.europa.eu,3,demand;generation;plants,,
+DEU,,Verbandsgemeinde Puderbach,city,Verbandsgemeinde Puderbach,data.europa.eu,data.europa.eu,3,plants,,
+DEU,,Verbandsgemeinde Speicher,city,Verbandsgemeinde Speicher,data.europa.eu,data.europa.eu,3,plants,,
+DEU,,Gemeinde Edewecht,city,Gemeinde Edewecht,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Land Sachsen-Anhalt,state,,ckan:govdata.de,govdata.de,2,capacity;demand;generation;plants,,
+DEU,,Landkreis Cham,county,Landkreis Cham,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Landkreis Diepholz,county,Landkreis Diepholz,data.europa.eu,data.europa.eu,2,demand;plants,,
+DEU,,Samtgemeinde Bruchhausen-Vilsen,city,Samtgemeinde Bruchhausen-Vilsen,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Samtgemeinde Kirchdorf,city,Samtgemeinde Kirchdorf,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Stadt Münster,city,Stadt Münster,data.europa.eu,data.europa.eu,2,demand;generation;plants,,
+DEU,,Stadt Oldenburg (Oldb),city,Stadt Oldenburg (Oldb),ckan:govdata.de,govdata.de,2,demand;grid;plants,,
+DEU,,Stadt Trier,city,Stadt Trier,data.europa.eu,data.europa.eu,2,demand;generation;plants,,
+DEU,,Stadt Varel,city,Stadt Varel,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Statistisches Amt der Landeshauptstadt Stuttgart,city,Statistisches Amt der Landeshauptstadt Stuttgart,data.europa.eu,data.europa.eu,2,demand;plants,,
+DEU,,Verbandsgemeinde Rülzheim,city,Verbandsgemeinde Rülzheim,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Verbandsgemeinde Saarburg-Kell,city,Verbandsgemeinde Saarburg-Kell,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,Verbandsgemeinde Selters,city,Verbandsgemeinde Selters,data.europa.eu,data.europa.eu,2,plants,,
+DEU,,"Freie Hansestadt Bremen, Die Senatorin für Umwelt, Klima und Wissenschaft",city,Freie Hansestadt Bremen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Gemeinde Apen,city,Gemeinde Apen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Gemeinde Dötlingen,city,Gemeinde Dötlingen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Gemeinde Grebenhain,city,Gemeinde Grebenhain,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Gemeinde Lemwerder,city,Gemeinde Lemwerder,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Gemeinde Schwanewede,city,Gemeinde Schwanewede,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Gemeindevorstand der Gemeinde Ronshausen,city,Gemeindevorstand der Gemeinde Ronshausen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Kreis Borken,county,Kreis Borken,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Kreis Eifelkreis Bitburg-Prüm,county,Kreis Eifelkreis Bitburg-Prüm,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Kreis Gütersloh,county,Kreis Gütersloh,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Kreis Soest,county,Kreis Soest,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Kreis Warendorf,county,Kreis Warendorf,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Land Niedersachsen,state,,ckan:govdata.de,govdata.de,1,capacity;generation;plants,,
+DEU,,Landkreis Göttingen,county,Landkreis Göttingen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Ortsgemeinde Herforst,city,Ortsgemeinde Herforst,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Ortsgemeinde Lambsheim,city,Ortsgemeinde Lambsheim,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Ortsgemeinde Lonsheim,city,Ortsgemeinde Lonsheim,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Ortsgemeinde Wahlheim,city,Ortsgemeinde Wahlheim,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Rhein-Kreis Neuss,county,Rhein-Kreis Neuss,data.europa.eu,data.europa.eu,1,demand;plants,,
+DEU,,Samtgemeinde Hambergen,city,Samtgemeinde Hambergen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Samtgemeinde Schwaförden,city,Samtgemeinde Schwaförden,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Bielefeld - Bauamt und Umweltamt,city,Stadt Bielefeld - Bauamt und Umweltamt,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Konstanz,city,Stadt Konstanz,data.europa.eu,data.europa.eu,1,demand,,
+DEU,,"Stadt Konstanz, Amt für Digitalisierung und IT, Abteilung Datenmanagement und Statistik",city,Stadt Konstanz,data.europa.eu,data.europa.eu,1,generation;plants,,
+DEU,,Stadt Lauterbach (Hessen),city,Stadt Lauterbach (Hessen),data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Neuss,city,Stadt Neuss,data.europa.eu,data.europa.eu,1,capacity;demand;generation;plants,,
+DEU,,Stadt Oldenburg (Oldb),city,Stadt Oldenburg (Oldb),data.europa.eu,data.europa.eu,1,demand;grid;plants,,
+DEU,,Stadt Osterholz-Scharmbeck,city,Stadt Osterholz-Scharmbeck,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Pirmasens,city,Stadt Pirmasens,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Spremberg,city,Stadt Spremberg,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Villingen-Schwenningen - Vermessungsamt,city,Stadt Villingen-Schwenningen - Vermessungsamt,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Stadt Werneuchen,city,Stadt Werneuchen,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandgemeinde Arzfeld,city,Verbandgemeinde Arzfeld,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Bernkastel Kues,city,Verbandsgemeinde Bernkastel Kues,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Daun,city,Verbandsgemeinde Daun,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Enkenbach-Alsenborn,city,Verbandsgemeinde Enkenbach-Alsenborn,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Gerolstein,city,Verbandsgemeinde Gerolstein,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Otterbach-Otterberg,city,Verbandsgemeinde Otterbach-Otterberg,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Südeifel,city,Verbandsgemeinde Südeifel,data.europa.eu,data.europa.eu,1,plants,,
+DEU,,Verbandsgemeinde Weißenthurm,city,Verbandsgemeinde Weißenthurm,data.europa.eu,data.europa.eu,1,plants,,
+ESP,,Ayuntamiento de Málaga,city,Ayuntamiento de Málaga,data.europa.eu,data.europa.eu,18,capacity;generation;plants,,
+ESP,,Comunidad Foral de Navarra,state,,data.europa.eu,data.europa.eu,14,capacity;demand;generation;grid;plants,,
+ESP,,Ayuntamiento de Cáceres,city,Ayuntamiento de Cáceres,data.europa.eu,data.europa.eu,13,plants,,
+ESP,,Comunidad de Madrid,state,,data.europa.eu,data.europa.eu,9,demand,,
+ESP,,Ayuntamiento de Arganda del Rey,city,Ayuntamiento de Arganda del Rey,data.europa.eu,data.europa.eu,8,demand;plants,,
+ESP,,Generalitat de Catalunya,state,,data.europa.eu,data.europa.eu,5,demand;generation;plants,,
+ESP,,Junta de Castilla y León,state,,data.europa.eu,data.europa.eu,5,demand;plants,,
+ESP,,Ayuntamiento de Madrid,city,Ayuntamiento de Madrid,data.europa.eu,data.europa.eu,4,capacity;demand;generation;plants,,
+ESP,,Comunidad Autónoma del País Vasco,state,,data.europa.eu,data.europa.eu,4,capacity;demand;generation;grid;plants,,
+ESP,,Generalitat Valenciana,state,,data.europa.eu,data.europa.eu,4,demand;plants,,
+ESP,,Instituto de Estadística y Cartografía de Andalucía. Junta de Andalucía,state,,data.europa.eu,data.europa.eu,3,grid;plants,,
+ESP,,Ayuntamiento de Aguilar de la Frontera,city,Ayuntamiento de Aguilar de la Frontera,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Alcaracejos,city,Ayuntamiento de Alcaracejos,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Almedinilla,city,Ayuntamiento de Almedinilla,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Almodóvar del Río,city,Ayuntamiento de Almodóvar del Río,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Añora,city,Ayuntamiento de Añora,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Barcelona,city,Ayuntamiento de Barcelona,data.europa.eu,data.europa.eu,2,demand;plants,,
+ESP,,Ayuntamiento de Belmez,city,Ayuntamiento de Belmez,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Benamejí,city,Ayuntamiento de Benamejí,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Cabra,city,Ayuntamiento de Cabra,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Carcabuey,city,Ayuntamiento de Carcabuey,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Cardeña,city,Ayuntamiento de Cardeña,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Conquista,city,Ayuntamiento de Conquista,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Dos Torres,city,Ayuntamiento de Dos Torres,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Doña Mencía,city,Ayuntamiento de Doña Mencía,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Encinas Reales,city,Ayuntamiento de Encinas Reales,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Espejo,city,Ayuntamiento de Espejo,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Espiel,city,Ayuntamiento de Espiel,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Fernán-Núñez,city,Ayuntamiento de Fernán-Núñez,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Fuente Obejuna,city,Ayuntamiento de Fuente Obejuna,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Fuente Palmera,city,Ayuntamiento de Fuente Palmera,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Fuente-Tójar,city,Ayuntamiento de Fuente-Tójar,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Guadalcázar,city,Ayuntamiento de Guadalcázar,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Hinojosa del Duque,city,Ayuntamiento de Hinojosa del Duque,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Iznájar,city,Ayuntamiento de Iznájar,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de La Carlota,city,Ayuntamiento de La Carlota,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de La Rambla,city,Ayuntamiento de La Rambla,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de La Victoria,city,Ayuntamiento de La Victoria,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Luque,city,Ayuntamiento de Luque,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Montalbán de Córdoba,city,Ayuntamiento de Montalbán de Córdoba,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Montemayor,city,Ayuntamiento de Montemayor,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Montilla,city,Ayuntamiento de Montilla,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Monturque,city,Ayuntamiento de Monturque,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Moriles,city,Ayuntamiento de Moriles,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Obejo,city,Ayuntamiento de Obejo,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Palenciana,city,Ayuntamiento de Palenciana,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Pedro Abad,city,Ayuntamiento de Pedro Abad,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Pedroche,city,Ayuntamiento de Pedroche,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Posadas,city,Ayuntamiento de Posadas,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Priego de Córdoba,city,Ayuntamiento de Priego de Córdoba,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Puente Genil,city,Ayuntamiento de Puente Genil,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Rute,city,Ayuntamiento de Rute,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de San Sebastián de los Ballesteros,city,Ayuntamiento de San Sebastián de los Ballesteros,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Santa Eufemia,city,Ayuntamiento de Santa Eufemia,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Santaella,city,Ayuntamiento de Santaella,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Torrecampo,city,Ayuntamiento de Torrecampo,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Valencia,city,Ayuntamiento de Valencia,data.europa.eu,data.europa.eu,2,demand;plants,,
+ESP,,Ayuntamiento de Valenzuela,city,Ayuntamiento de Valenzuela,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Valsequillo,city,Ayuntamiento de Valsequillo,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Villa del Río,city,Ayuntamiento de Villa del Río,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Villafranca de Córdoba,city,Ayuntamiento de Villafranca de Córdoba,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Villanueva del Duque,city,Ayuntamiento de Villanueva del Duque,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Villaralto,city,Ayuntamiento de Villaralto,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Villaviciosa de Córdoba,city,Ayuntamiento de Villaviciosa de Córdoba,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Zuheros,city,Ayuntamiento de Zuheros,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Diputación Provincial de Barcelona,county,Diputación Provincial de Barcelona,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Diputación Provincial de Córdoba,county,Diputación Provincial de Córdoba,data.europa.eu,data.europa.eu,2,demand,,
+ESP,,Ayuntamiento de Cieza,city,Ayuntamiento de Cieza,arcgis-hub,services-eu1.arcgis.com,1,plants,-1.4542,38.2654
+ESP,,Ayuntamiento de Santa Cruz de Tenerife,city,Ayuntamiento de Santa Cruz de Tenerife,data.europa.eu,data.europa.eu,1,capacity,,
+ESP,,Ayuntamiento de Segovia,city,Ayuntamiento de Segovia,arcgis-hub,services-eu1.arcgis.com,1,plants,-4.1195,40.9451
+ESP,,Comunidad Autónoma de Canarias,state,,data.europa.eu,data.europa.eu,1,generation;plants,,
+ESP,,Comunidad Autónoma de Castilla-La Mancha,state,,data.europa.eu,data.europa.eu,1,demand;plants,,
+ESP,,Concello de Vigo,city,Concello de Vigo,arcgis-hub,services9.arcgis.com,1,plants,-8.7701,42.2240
+ESP,,SIG Ajuntament de LLeida,city,SIG Ajuntament de LLeida,arcgis-hub,services-eu1.arcgis.com,1,plants,0.6339,41.6233
+ESP,,"Servicio de Espacios Naturales, Flora y Fauna de la Consejería de Medio Ambiente, Vivienda y Ordenación del Territorio. ",state,,data.europa.eu,data.europa.eu,1,grid,,
+FRA,,Région des Pays de la Loire,state,,data.gouv.fr,data.gouv.fr,8,demand;generation;plants,,
+FRA,,Lorient Agglomération,city,Lorient Agglomération,data.europa.eu,data.europa.eu,5,demand;plants,,
+FRA,,Métropole de Lyon,city,Métropole de Lyon,data.europa.eu,data.europa.eu,5,demand;grid,,
+FRA,,Région des Pays de la Loire,state,,data.europa.eu,data.europa.eu,5,generation;plants,,
+FRA,,Bordeaux Métropole,city,Bordeaux Métropole,data.europa.eu,data.europa.eu,3,demand;generation;grid;plants,,
+FRA,,Région Occitanie / Pyrénées Méditerranée,state,,data.europa.eu,data.europa.eu,3,demand;generation,,
+FRA,,Bordeaux Métropole,city,Bordeaux Métropole,data.gouv.fr,data.gouv.fr,2,demand;generation;grid;plants,,
+FRA,,Communauté d'Agglomération Ardenne Métropole,city,Communauté d'Agglomération Ardenne Métropole,data.europa.eu,data.europa.eu,2,generation;plants,,
+FRA,,Rennes Métropole,city,Rennes Métropole,data.europa.eu,data.europa.eu,2,demand;generation;plants,,
+FRA,,Rennes Métropole en accès libre,city,Rennes Métropole en accès libre,data.gouv.fr,data.gouv.fr,2,demand;generation;plants,,
+FRA,,Région Occitanie,state,,data.europa.eu,data.europa.eu,2,plants,,
+FRA,,Région Occitanie / Pyrénées Méditerranée,state,,data.gouv.fr,data.gouv.fr,2,plants,,
+FRA,,Toulouse métropole,city,Toulouse métropole,data.europa.eu,data.europa.eu,2,demand;generation;grid;plants,,
+FRA,,Troyes Champagne Métropole,city,Troyes Champagne Métropole,data.gouv.fr,data.gouv.fr,2,capacity;demand;plants,,
+FRA,,Ville de Grenoble,city,Ville de Grenoble,data.europa.eu,data.europa.eu,2,demand,,
+FRA,,Ville de Saint-Malo,city,Ville de Saint-Malo,data.gouv.fr,data.gouv.fr,2,demand;generation;plants,,
+FRA,,Ville de Saint-Malo,city,Ville de Saint-Malo,data.europa.eu,data.europa.eu,2,capacity;demand;generation;plants,,
+FRA,,Brest métropole,city,Brest métropole,data.europa.eu,data.europa.eu,1,plants,,
+FRA,,Communauté d'Agglomération Ardenne Métropole,city,Communauté d'Agglomération Ardenne Métropole,data.gouv.fr,data.gouv.fr,1,plants,,
+FRA,,Communauté d'Agglomération Béziers Méditerranée,city,Communauté d'Agglomération Béziers Méditerranée,data.europa.eu,data.europa.eu,1,plants,,
+FRA,,Communauté d'Agglomération Lisieux Normandie,city,Communauté d'Agglomération Lisieux Normandie,data.europa.eu,data.europa.eu,1,plants,,
+FRA,,Communauté de Communes Coeur de France,city,Communauté de Communes Coeur de France,data.europa.eu,data.europa.eu,1,demand,,
+FRA,,Conseil départemental de l'Isère,county,Conseil départemental de l'Isère,data.europa.eu,data.europa.eu,1,generation;plants,,
+FRA,,Conseil départemental de l'Isère,county,Conseil départemental de l'Isère,data.gouv.fr,data.gouv.fr,1,generation;plants,,
+FRA,,DEPARTEMENT DE LA SAVOIE,county,DEPARTEMENT DE LA SAVOIE,data.europa.eu,data.europa.eu,1,generation;plants,,
+FRA,,Département de la Seine-Maritime,county,Département de la Seine-Maritime,data.europa.eu,data.europa.eu,1,demand;generation;plants,,
+FRA,,Département des Hauts-de-Seine,county,Département des Hauts-de-Seine,data.europa.eu,data.europa.eu,1,capacity,,
+FRA,,Département du Loiret,county,Département du Loiret,data.europa.eu,data.europa.eu,1,plants,,
+FRA,,GRAND ANNECY Agglomération,city,GRAND ANNECY Agglomération,data.europa.eu,data.europa.eu,1,demand,,
+FRA,,MAIRIE DES PONTS DE CE,city,MAIRIE DES PONTS DE CE,data.europa.eu,data.europa.eu,1,plants,,
+FRA,,Mulhouse Alsace Agglomération,city,Mulhouse Alsace Agglomération,data.gouv.fr,data.gouv.fr,1,demand;grid,,
+FRA,,Mulhouse Alsace Agglomération,city,Mulhouse Alsace Agglomération,data.europa.eu,data.europa.eu,1,demand,,
+FRA,,Métropole Européenne de Lille ,city,Métropole Européenne de Lille,data.europa.eu,data.europa.eu,1,grid,,
+FRA,,Orléans Métropole,city,Orléans Métropole,data.europa.eu,data.europa.eu,1,demand;generation,,
+FRA,,Rennes Métropole en accès libre,city,Rennes Métropole en accès libre,data.europa.eu,data.europa.eu,1,generation;plants,,
+FRA,,Région Hauts-de-France,state,,data.europa.eu,data.europa.eu,1,generation;plants,,
+FRA,,Région Provence-Alpes-Côte-d'Azur,state,,data.europa.eu,data.europa.eu,1,demand;grid;plants,,
+FRA,,Toulouse Métropole,city,Toulouse Métropole,data.europa.eu,data.europa.eu,1,demand;plants,,
+FRA,,Toulouse métropole,city,Toulouse métropole,data.gouv.fr,data.gouv.fr,1,demand;generation;grid;plants,,
+FRA,,Ville de Béthune,city,Ville de Béthune,data.europa.eu,data.europa.eu,1,demand;generation,,
+FRA,,Ville de Soissons,city,Ville de Soissons,data.europa.eu,data.europa.eu,1,demand,,
+FRA,,Ville de Soissons,city,Ville de Soissons,data.gouv.fr,data.gouv.fr,1,demand,,
+GBR,,Moray Council,county,Moray Council,arcgis-hub,mapping.moray.gov.uk,8,capacity;grid;plants,-3.2061,57.4922
+GBR,,Bristol City Council,county,Bristol City Council,arcgis-hub,maps2.bristol.gov.uk,7,plants,-2.6025,51.5860
+GBR,,Perth & Kinross Council,county,Perth & Kinross Council,arcgis-hub,utility.arcgis.com,7,plants,-3.8753,56.5454
+GBR,,Bristol City Council,county,Bristol City Council,ckan:data.gov.uk,data.gov.uk,5,demand;generation;plants,,
+GBR,,Northumberland County Council,county,Northumberland County Council,arcgis-hub,services2.arcgis.com,5,demand;grid;plants,-1.6808,53.0015
+GBR,,City of Cape Town,city,Cape Town,arcgis-hub,services6.arcgis.com,4,demand;grid;plants,,
+GBR,,Department of Energy and Climate Change,state,,ckan:data.gov.uk,data.gov.uk,4,capacity;demand;generation;plants,,
+GBR,,North Ayrshire Council,county,North Ayrshire Council,arcgis-hub,services6.arcgis.com,4,plants,-4.8045,55.6648
+GBR,,Bristol City Council,county,Bristol City Council,data.europa.eu,data.europa.eu,3,demand;generation;plants,,
+GBR,,Calderdale Metropolitan Borough Council,county,Calderdale Metropolitan Borough Council,ckan:data.gov.uk,data.gov.uk,3,capacity;demand;generation;grid;plants,,
+GBR,,Carbon Co-op,utility,,arcgis-hub,services-eu1.arcgis.com,3,demand,,
+GBR,,Salford City Council,county,Salford City Council,ckan:data.gov.uk,data.gov.uk,3,generation;plants,,
+GBR,,County of Los Angeles,county,Los Angeles,arcgis-hub,services.arcgis.com,2,grid;plants,-118.2767,34.0756
+GBR,,East Riding of Yorkshire Council,county,East Riding of Yorkshire Council,arcgis-hub,services6.arcgis.com,2,generation;plants,-0.4736,53.6867
+GBR,,Hertfordshire County Council,county,Hertfordshire County Council,arcgis-hub,services1.arcgis.com,2,capacity;generation;plants,-0.2733,51.8385
+GBR,,North Ayrshire Council,county,North Ayrshire Council,arcgis-hub,maps.north-ayrshire.gov.uk,2,generation;plants,-4.9277,55.6533
+GBR,,Perth and Kinross Council,county,Perth and Kinross Council,arcgis-hub,hub.arcgis.com,2,demand,,
+GBR,,Plymouth City Council,county,Plymouth City Council,ckan:data.gov.uk,data.gov.uk,2,demand;generation,,
+GBR,,Salford City Council,county,Salford City Council,data.europa.eu,data.europa.eu,2,generation;plants,,
+GBR,,Stirling Council - insights by location,county,Stirling Council - insights by location,arcgis-hub,services-eu1.arcgis.com,2,plants,-4.3301,56.2513
+GBR,,Allerdale Borough Council,county,Allerdale Borough Council,data.europa.eu,data.europa.eu,1,plants,,
+GBR,,Allerdale Borough Council,county,Allerdale Borough Council,ckan:data.gov.uk,data.gov.uk,1,plants,,
+GBR,,Argyll and Bute Council,county,Argyll and Bute Council,arcgis-hub,arcgis.argyll-bute.gov.uk,1,capacity;plants,-5.7542,55.9943
+GBR,,Bassetlaw District Council,county,Bassetlaw District Council,arcgis-hub,services1.arcgis.com,1,plants,-0.9797,53.3328
+GBR,,Blackpool Council,county,Blackpool Council,arcgis-hub,services-eu1.arcgis.com,1,generation;plants,-3.0630,53.7614
+GBR,,Calderdale Metropolitan Borough Council,county,Calderdale Metropolitan Borough Council,data.europa.eu,data.europa.eu,1,capacity;demand;generation;plants,,
+GBR,,City of Brampton,city,Brampton,arcgis-hub,services3.arcgis.com,1,demand;generation;plants,-79.7690,43.7100
+GBR,,Cornwall Council,county,Cornwall Council,data.europa.eu,data.europa.eu,1,generation;plants,,
+GBR,,Cornwall Council,county,Cornwall Council,ckan:data.gov.uk,data.gov.uk,1,generation;plants,,
+GBR,,Dacorum Borough Council,county,Dacorum Borough Council,data.europa.eu,data.europa.eu,1,plants,,
+GBR,,Dacorum Borough Council,county,Dacorum Borough Council,ckan:data.gov.uk,data.gov.uk,1,plants,,
+GBR,,Department of Energy and Climate Change,state,,data.europa.eu,data.europa.eu,1,demand;generation,,
+GBR,,Durham County Council,county,Durham County Council,arcgis-hub,spatial.durham.gov.uk,1,plants,,
+GBR,,Durham County Council,county,Durham County Council,arcgis-hub,services5.arcgis.com,1,plants,-1.7054,54.6884
+GBR,,Fife Council (ArcGIS Online),county,Fife Council (ArcGIS Online),arcgis-hub,services1.arcgis.com,1,plants,-3.1891,56.2593
+GBR,,Forest Stewardship Council® · FSC®,county,Forest Stewardship Council® · FSC®,arcgis-hub,services8.arcgis.com,1,plants,36.4862,0.5086
+GBR,,Forest Stewardship Council® · FSC®,county,Forest Stewardship Council® · FSC®,arcgis-hub,hub.arcgis.com,1,plants,,
+GBR,,Gateshead Council AGOL,county,Gateshead Council AGOL,arcgis-hub,services7.arcgis.com,1,plants,-1.6762,54.9264
+GBR,,Kent County Council,county,Kent County Council,arcgis-hub,services.arcgis.com,1,plants,1.0868,51.1221
+GBR,,Leeds City Council,county,Leeds City Council,arcgis-hub,services1.arcgis.com,1,demand;grid,-1.5602,53.7734
+GBR,,London Borough of Camden,county,London Borough of Camden,ckan:data.gov.uk,data.gov.uk,1,demand,,
+GBR,,London Borough of Lambeth,county,London Borough of Lambeth,data.europa.eu,data.europa.eu,1,plants,,
+GBR,,London Borough of Merton,county,London Borough of Merton,arcgis-hub,services-eu1.arcgis.com,1,plants,-0.1934,51.4111
+GBR,,Maldon District Council,county,Maldon District Council,data.europa.eu,data.europa.eu,1,plants,,
+GBR,,Maldon District Council,county,Maldon District Council,ckan:data.gov.uk,data.gov.uk,1,plants,,
+GBR,,Merthyr Tydfil County Borough Council Maps,county,Merthyr Tydfil County Borough Council Maps,arcgis-hub,services2.arcgis.com,1,plants,-3.3161,51.7157
+GBR,,Oxford City Council,county,Oxford City Council,data.europa.eu,data.europa.eu,1,demand,,
+GBR,,Oxford City Council,county,Oxford City Council,ckan:data.gov.uk,data.gov.uk,1,demand,,
+GBR,,Perth & Kinross Council,county,Perth & Kinross Council,arcgis-hub,maps.pkc.gov.uk,1,grid,-3.8770,56.4852
+GBR,,Plymouth City Council,county,Plymouth City Council,data.europa.eu,data.europa.eu,1,demand,,
+GBR,,Powys County Council,county,Powys County Council,data.europa.eu,data.europa.eu,1,plants,,
+GBR,,Powys County Council,county,Powys County Council,ckan:data.gov.uk,data.gov.uk,1,plants,,
+GBR,,Sedgemoor District Council,county,Sedgemoor District Council,ckan:data.gov.uk,data.gov.uk,1,plants,,
+GBR,,Southwark London Borough Council,county,Southwark London Borough Council,ckan:data.gov.uk,data.gov.uk,1,demand,,
+GBR,,Tipperary County Council,county,Tipperary County Council,arcgis-hub,services-eu1.arcgis.com,1,plants,-7.8236,52.5168
+GBR,,Town of Oakville,city,Oakville,arcgis-hub,services5.arcgis.com,1,demand,,
+GBR,,Uttlesford District Council,county,Uttlesford District Council,arcgis-hub,services.arcgis.com,1,plants,0.2950,51.9301
+GBR,,West Somerset District Council,county,West Somerset District Council,ckan:data.gov.uk,data.gov.uk,1,plants,,
+IRL,,Fingal County Council,county,Fingal County Council,data.europa.eu,data.europa.eu,5,capacity;demand;plants,,
+IRL,,Fingal County Council,county,Fingal County Council,ckan:data.gov.ie,data.gov.ie,5,capacity;demand;plants,,
+IRL,,Offaly County Council,county,Offaly County Council,arcgis-hub,services.arcgis.com,4,plants,-7.5115,53.2110
+IRL,,Carlow County Council,county,Carlow County Council,arcgis-hub,services.arcgis.com,3,plants,-6.8381,52.7792
+IRL,,Dublin City Council,county,Dublin City Council,data.europa.eu,data.europa.eu,2,demand,,
+IRL,,Dublin City Council,county,Dublin City Council,ckan:data.gov.ie,data.gov.ie,2,demand,,
+IRL,,Heritage Council,county,Heritage Council,arcgis-hub,services-eu1.arcgis.com,2,generation;grid;plants,-8.3401,53.4323
+IRL,,Offaly County Council,county,Offaly County Council,arcgis-hub,services-eu1.arcgis.com,2,plants,-7.4690,53.2494
+IRL,,Heritage Council,county,Heritage Council,data.europa.eu,data.europa.eu,1,plants,,
+IRL,,Wexford County Council EU,county,Wexford County Council EU,arcgis-hub,services-eu1.arcgis.com,1,plants,-6.5923,52.4619
+ITA,,Regione Toscana,state,,ckan:dati.gov.it,dati.gov.it,48,plants,,
+ITA,,Regione Emilia Romagna,state,,ckan:dati.gov.it,dati.gov.it,40,demand;generation;plants,,
+ITA,,Comune di Milano,city,Comune di Milano,ckan:dati.gov.it,dati.gov.it,35,demand;generation;plants,,
+ITA,,Provincia Autonoma di Trento,county,Provincia Autonoma di Trento,ckan:dati.gov.it,dati.gov.it,17,demand;generation;plants,,
+ITA,,Provincia autonoma di Bolzano,county,Provincia autonoma di Bolzano,ckan:dati.gov.it,dati.gov.it,12,demand;plants,,
+ITA,,Comune di Reggio nell'Emilia,city,Comune di Reggio nell'Emilia,data.europa.eu,data.europa.eu,6,demand;generation;plants,,
+ITA,,Regione Veneto,state,,ckan:dati.gov.it,dati.gov.it,6,demand;generation;plants,,
+ITA,,Comune di Bari,city,Comune di Bari,data.europa.eu,data.europa.eu,4,demand,,
+ITA,,ISPAT Istituto di statistica della provincia di Trento,county,ISPAT Istituto di statistica della provincia di Trento,data.europa.eu,data.europa.eu,4,demand;generation,,
+ITA,,Regione Puglia,state,,ckan:dati.gov.it,dati.gov.it,4,demand;generation;plants,,
+ITA,,Regione del Veneto,state,,data.europa.eu,data.europa.eu,4,demand,,
+ITA,,Comune di Bologna,city,Comune di Bologna,ckan:dati.gov.it,dati.gov.it,3,generation;plants,,
+ITA,,Comune di Firenze,city,Comune di Firenze,data.europa.eu,data.europa.eu,2,demand;plants,,
+ITA,,Comune di Genova,city,Comune di Genova,ckan:dati.gov.it,dati.gov.it,2,generation;plants,,
+ITA,,Comune di Palermo,city,Comune di Palermo,data.europa.eu,data.europa.eu,2,capacity;demand;plants,,
+ITA,,Comune di Torino,city,Comune di Torino,ckan:dati.gov.it,dati.gov.it,2,plants,,
+ITA,,Regione Lombardia,state,,ckan:dati.gov.it,dati.gov.it,2,plants,,
+ITA,,ARPA - Regione Lombardia,state,,socrata,www.dati.lombardia.it,1,plants,,
+ITA,,Comune di Camerano,city,Comune di Camerano,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Comune di Castelfidardo,city,Comune di Castelfidardo,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Comune di Castelfranco Piandiscò,city,Comune di Castelfranco Piandiscò,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Comune di Genova,city,Comune di Genova,data.europa.eu,data.europa.eu,1,demand,,
+ITA,,Comune di Lecce,city,Comune di Lecce,data.europa.eu,data.europa.eu,1,demand,,
+ITA,,Comune di Matera,city,Comune di Matera,ckan:dati.gov.it,dati.gov.it,1,demand,,
+ITA,,Comune di Messina,city,Comune di Messina,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Comune di Milano - Direzione Innovazione Tecnologica e Digitale,city,Comune di Milano - Direzione Innovazione Tecnologica e Digitale,data.europa.eu,data.europa.eu,1,demand,,
+ITA,,Comune di Milano - Unità Servizi Statistici,city,Comune di Milano - Unità Servizi Statistici,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Consorzio dei Comuni della Provincia di Bolzano Societa' Cooperativa,county,Consorzio dei Comuni della Provincia di Bolzano Societa' Cooperativa,data.europa.eu,data.europa.eu,1,grid,,
+ITA,,Provincia Autonoma di Bolzano,county,Provincia Autonoma di Bolzano,data.europa.eu,data.europa.eu,1,demand;plants,,
+ITA,,Provincia Autonoma di Trento - Agenzia Provinciale per le Risorse Idriche e l'Energia - Ufficio Studi e Pianificazione d,county,Provincia Autonoma di Trento - Agenzia Provinciale per le Risorse Idriche e l'En,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Provincia di Rovigo,county,Provincia di Rovigo,ckan:dati.gov.it,dati.gov.it,1,plants,,
+ITA,,Regione Calabria,state,,ckan:dati.gov.it,dati.gov.it,1,plants,,
+ITA,,Regione Campania,state,,data.europa.eu,data.europa.eu,1,plants,,
+ITA,,Regione Lazio,state,,ckan:dati.gov.it,dati.gov.it,1,plants,,
+ITA,,Regione Piemonte,state,,ckan:dati.gov.it,dati.gov.it,1,demand,,
+ITA,,Regione Siciliana,state,,ckan:dati.gov.it,dati.gov.it,1,plants,,
+LUX,,SIG-GR @ Ministère du Logement et de l'Aménagement du territoire - Département de l’aménagement du territoire,county,SIG-GR @ Ministère du Logement et de l'Aménagement du territoire - Département d,data.europa.eu,data.europa.eu,3,capacity;generation;grid;plants,,
+NLD,,Provincie Overijssel,county,Provincie Overijssel,arcgis-hub,services8.arcgis.com,7,plants,6.4421,52.4843
+NLD,,Gemeente Groningen,city,Gemeente Groningen,ckan:data.overheid.nl,data.overheid.nl,3,demand;plants,,
+NLD,,Gemeente Hilversum,city,Gemeente Hilversum,ckan:data.overheid.nl,data.overheid.nl,3,demand;plants,,
+NLD,,Gemeente Den Haag,city,Gemeente Den Haag,ckan:data.overheid.nl,data.overheid.nl,2,demand;plants,,
+NLD,,Provincie Flevoland,county,Provincie Flevoland,arcgis-hub,services2.arcgis.com,2,plants,6.9726,52.5276
+NLD,,Provincie Noord-Holland,county,Provincie Noord-Holland,arcgis-hub,geoservices.noord-holland.nl,2,plants,4.8475,52.4486
+NLD,,Gemeente Amsterdam,city,Gemeente Amsterdam,ckan:data.overheid.nl,data.overheid.nl,1,generation;plants,,
+NLD,,Gemeente Rotterdam,city,Gemeente Rotterdam,arcgis-hub,services.arcgis.com,1,plants,4.2667,51.9200
+NLD,,Gemeente Utrecht,city,Gemeente Utrecht,ckan:data.overheid.nl,data.overheid.nl,1,plants,,
+NZL,,  Waimakariri District Council,county,Waimakariri District Council,arcgis-hub,gisservices.waimakariri.govt.nz,11,grid;plants,172.3569,-43.3056
+NZL,,Bay of Plenty Regional Council,county,Bay of Plenty Regional Council,arcgis-hub,services1.arcgis.com,11,generation;plants,177.0294,-38.1595
+NZL,,Christchurch City Council,county,Christchurch City Council,arcgis-hub,gis.ccc.govt.nz,2,demand;generation;plants,172.7442,-43.6445
+NZL,,Gisborne District Council,county,Gisborne District Council,arcgis-hub,services7.arcgis.com,2,grid,177.7694,-38.3333
+NZL,,Greater Wellington Regional Council,county,Greater Wellington Regional Council,arcgis-hub,mapping.gw.govt.nz,2,grid,174.4055,-41.3231
+NZL,,Kaipara District Council,county,Kaipara District Council,arcgis-hub,services9.arcgis.com,2,demand;grid;plants,174.0754,-35.9669
+NZL,,Otago Regional Council,county,Otago Regional Council,arcgis-hub,services6.arcgis.com,2,plants,169.5444,-45.5019
+NZL,,Wellington City Council,county,Wellington City Council,arcgis-hub,gis.wcc.govt.nz,2,grid;plants,174.7592,-41.2268
+NZL,,Canterbury Regional Council,county,Canterbury Regional Council,arcgis-hub,services1.arcgis.com,1,plants,172.8326,-42.4543
+NZL,,Canterbury Regional Council,county,Canterbury Regional Council,arcgis-hub,gis.ecan.govt.nz,1,grid,171.6721,-43.5600
+NZL,,Mackenzie District Council,county,Mackenzie District Council,arcgis-hub,services3.arcgis.com,1,grid,170.5157,-44.0979
+NZL,,Manawatu District Council,county,Manawatu District Council,arcgis-hub,services9.arcgis.com,1,grid,175.6331,-40.1143
+NZL,,Masterton District Council,county,Masterton District Council,arcgis-hub,services.arcgis.com,1,grid,175.4409,-40.9351
+NZL,,Nelson City Council,county,Nelson City Council,arcgis-hub,services1.arcgis.com,1,generation;plants,173.3876,-41.2224
+NZL,,Queenstown Lakes District Council,county,Queenstown Lakes District Council,arcgis-hub,services1.arcgis.com,1,grid,168.8701,-44.6756
+NZL,,Tararua District Council,county,Tararua District Council,arcgis-hub,services-ap1.arcgis.com,1,generation;plants,175.9096,-40.4727
+NZL,,Tasman District Council,county,Tasman District Council,arcgis-hub,gispublic.tasman.govt.nz,1,grid,172.6630,-41.3410
+PRT,,Câmara Municipal da Calheta,city,Câmara Municipal da Calheta,data.europa.eu,data.europa.eu,1,grid,,
+QAT,,National Planning Council,county,National Planning Council,arcgis-hub,gis.psa.gov.qa,6,capacity;demand;generation;plants,51.5760,25.3250
+SWE,,Lidingö stad,city,Lidingö stad,data.europa.eu,data.europa.eu,2,demand,,
+SWE,,Stockholms stad,city,Stockholms stad,data.europa.eu,data.europa.eu,2,generation;plants,,
+SWE,,Håbo kommun,city,Håbo kommun,data.europa.eu,data.europa.eu,1,generation;plants,,
+SWE,,Malmö stad,city,Malmö stad,data.europa.eu,data.europa.eu,1,demand;generation;plants,,
+SWE,,Region Uppsala,state,,data.europa.eu,data.europa.eu,1,generation;plants,,
+SWE,,Simrishamns kommun,city,Simrishamns kommun,data.europa.eu,data.europa.eu,1,plants,,
+USA,,Department of Buildings (DOB),city,Department of Buildings (DOB),socrata,data.cityofnewyork.us,13,demand;plants,,
+USA,,Cook County Department of Facilities Management,county,Cook County Department of Facilities Management,socrata,datacatalog.cookcountyil.gov,6,demand,,
+USA,,data.ny.gov,state,,data.gov,catalog.data.gov,6,capacity;demand;generation;grid;plants,,
+USA,,Department of Citywide Administrative Services (DCAS),city,Department of Citywide Administrative Services (DCAS),socrata,data.cityofnewyork.us,5,capacity;demand;grid;plants,,
+USA,,data.bloomington.in.gov,city,data.bloomington.in.gov,data.gov,catalog.data.gov,4,capacity;generation;plants,,
+USA,,data.lacity.org,city,data.lacity.org,data.gov,catalog.data.gov,4,capacity;plants,,
+USA,,City of Encinitas,city,Encinitas,socrata,datainsights.encinitasca.gov,2,plants,,
+USA,,Department of Education (DOE),city,Department of Education (DOE),socrata,data.cityofnewyork.us,2,demand;plants,,
+USA,,King County Department of Natural Resources and Parks,county,King County Department of Natural Resources and Parks,socrata,data.kingcounty.gov,2,demand;plants,,
+USA,,Cary,city,Cary,data.gov,catalog.data.gov,1,plants,,
+USA,,City of Cincinnati,city,Cincinnati,socrata,data.cincinnati-oh.gov,1,demand,,
+USA,,City of New Orleans,city,New Orleans,socrata,data.nola.gov,1,plants,,
+USA,,City of Seattle - OSE,city,Seattle - OSE,socrata,performance.seattle.gov,1,demand,,
+USA,,"City of Somerville, Office of Sustainability and Environment",city,Somerville,socrata,data.somervillema.gov,1,plants,,
+USA,,"Curley, Emily S.",county,Curley,socrata,data.montgomerycountymd.gov,1,demand,,
+USA,,DEP,county,DEP,socrata,data.montgomerycountymd.gov,1,demand,,
+USA,,DERLAU01@MontgomeryCountyMD.gov,county,DERLAU01@MontgomeryCountyMD.gov,socrata,data.montgomerycountymd.gov,1,demand,,
+USA,,DREAM EnergyCAP,county,DREAM EnergyCAP,socrata,sharefulton.fultoncountyga.gov,1,plants,,
+USA,,Department of Environmental Protection (DEP),city,Department of Environmental Protection (DEP),socrata,data.cityofnewyork.us,1,grid;plants,,
+USA,,Department of Transportation (DOT),city,Department of Transportation (DOT),socrata,data.cityofnewyork.us,1,capacity;demand;generation,,
+USA,,Environmental Protection,county,Environmental Protection,socrata,data.montgomerycountymd.gov,1,demand,,
+USA,,FIN Research and Data Analysis,county,FIN Research and Data Analysis,socrata,internal.open.piercecountywa.gov,1,demand;grid,,
+USA,,Kathy Luh,county,Kathy Luh,socrata,data.montgomerycountymd.gov,1,demand,,
+USA,,Mayor's Office of Climate and Environmental Justice (MOCEJ),city,Mayor's Office of Climate and Environmental Justice (MOCEJ),socrata,data.cityofnewyork.us,1,demand,,
+USA,,National Renewable Energy Laboratory,county,National Renewable Energy Laboratory,socrata,sharefulton.fultoncountyga.gov,1,plants,,
+USA,,Office of Management and Budget (OMB),city,Office of Management and Budget (OMB),socrata,data.cityofnewyork.us,1,demand;generation;plants,,
+USA,,Penn State Data Commons,state,,data.gov,catalog.data.gov,1,plants,,
+USA,,U.S. Department of Energy,state,,socrata,data.norfolk.gov,1,demand,,
+USA,,data.austintexas.gov,city,data.austintexas.gov,data.gov,catalog.data.gov,1,capacity;plants,,
+USA,,data.cityofchicago.org,city,data.cityofchicago.org,data.gov,catalog.data.gov,1,plants,,
+USA,,data.cityofnewyork.us,city,data.cityofnewyork.us,data.gov,catalog.data.gov,1,capacity;demand;plants,,
+USA,,data.ct.gov,state,,data.gov,catalog.data.gov,1,capacity;plants,,
+USA,US-CA,California Department of Water Resources,state,,data.gov,catalog.data.gov,33,demand;plants,,
+USA,US-CA,California Energy Commission,state,,data.gov,catalog.data.gov,20,capacity;demand;generation;grid;plants,,
+USA,US-CA,California Public Utilities Commission,utility,,arcgis-hub,services2.arcgis.com,4,generation;grid;plants,-119.4474,36.7358
+USA,US-CA,"City of Fairfield, CA",city,Fairfield,arcgis-hub,services1.arcgis.com,2,demand;grid;plants,-122.0338,38.2361
+USA,US-CA,California Department of Fish and Wildlife,state,,data.gov,catalog.data.gov,1,plants,,
+USA,US-CA,"City of Palm Desert, CA",city,Palm Desert,arcgis-hub,services2.arcgis.com,1,capacity;plants,-116.3795,33.7481
+USA,US-CA,"City of Riverside, CA",city,Riverside,arcgis-hub,services.arcgis.com,1,plants,-117.3962,33.9459
+USA,US-CA,"City of Vista, CA",city,Vista,arcgis-hub,services3.arcgis.com,1,plants,,
+USA,US-CA,"Mariposa County, California, USA.",county,Mariposa County,arcgis-hub,services2.arcgis.com,1,capacity;plants,,
+USA,US-CA,"Mono County & the Town of Mammoth Lakes, CA",county,Mono County & the Town of Mammoth Lakes,arcgis-hub,services.arcgis.com,1,plants,-118.7421,38.0879
+USA,US-CO,"City of Aurora, Colorado Maps",city,Aurora,arcgis-hub,services3.arcgis.com,5,plants,-104.7715,39.6862
+USA,US-CO,"City of Boulder, Colorado",city,Boulder,arcgis-hub,services.arcgis.com,2,demand;generation;grid;plants,-105.2792,40.0157
+USA,US-CO,"City of Westminster, Colorado",city,Westminster,arcgis-hub,maps.cityofwestminster.us,1,plants,-105.0606,39.8927
+USA,US-CO,"Douglas County, CO",county,Douglas County,arcgis-hub,services.arcgis.com,1,grid,-104.9860,39.3476
+USA,US-CO,"Lake County, Colorado GIS",county,Lake County,arcgis-hub,services1.arcgis.com,1,grid,-106.3406,39.2171
+USA,US-CT,Connecticut Green Bank,state,,socrata,data.ct.gov,4,capacity;demand;grid;plants,,
+USA,US-CT,CT DEEP Emergency Response and Spill Prevention Division,state,,socrata,data.ct.gov,1,demand;plants,,
+USA,US-CT,Department of Consumer Protection,state,,socrata,data.ct.gov,1,plants,,
+USA,US-CT,"Department of Energy & Environmental Protection, Emergency Response and Spill Prevention Division",state,,socrata,data.ct.gov,1,plants,,
+USA,US-CT,U.S. Environmental Protection Agency,state,,socrata,data.ct.gov,1,generation,,
+USA,US-DC,"City of Washington, DC",city,Washington,arcgis-hub,services2.arcgis.com,6,capacity;demand;generation;grid;plants,,
+USA,US-DC,"City of Washington, DC",city,Washington,arcgis-hub,services.arcgis.com,5,plants,-77.0102,38.9058
+USA,US-DC,"City of Washington, DC",city,Washington,arcgis-hub,maps2.dcgis.dc.gov,3,demand;grid,-77.0150,38.8950
+USA,US-DC,"City of Washington, DC",city,Washington,arcgis-hub,coast.noaa.gov,3,capacity;demand;generation;grid;plants,-73.4995,39.0063
+USA,US-DC,"City of Washington, DC",city,Washington,arcgis-hub,energy.virginia.gov,1,plants,-79.4833,37.7963
+USA,US-DE,State of Delaware,state,,arcgis-hub,services1.arcgis.com,2,plants,-75.4592,39.1836
+USA,US-DE,                          Delaware Electric Cooperative,utility,,arcgis-hub,hub.arcgis.com,1,grid,,
+USA,US-DE,Delaware County Planning Department,county,Delaware County Planning Department,arcgis-hub,services3.arcgis.com,1,plants,,
+USA,US-DE,"Kent County, Delaware",county,Kent County,arcgis-hub,services1.arcgis.com,1,plants,-75.5368,39.0982
+USA,US-FL,"Miami-Dade County, Florida",county,Miami-Dade County,arcgis-hub,services.arcgis.com,4,plants,-80.2361,25.7274
+USA,US-FL,"Donnie Arbeau, Central Florida Regional Planning Council, GIS Manager",county,Donnie Arbeau,arcgis-hub,services5.arcgis.com,2,generation;plants,-81.5141,27.7430
+USA,US-FL,"City of Lakeland, Florida",city,Lakeland,arcgis-hub,services1.arcgis.com,1,grid,-81.9229,28.0915
+USA,US-FL,"Donnie Arbeau, Central Florida Regional Planning Council, GIS Program Manager",county,Donnie Arbeau,arcgis-hub,services5.arcgis.com,1,generation;plants,-81.3463,27.6260
+USA,US-FL,Lee County Florida GIS,county,Lee County Florida GIS,arcgis-hub,services2.arcgis.com,1,plants,-82.0000,26.5516
+USA,US-GA,"City of Albany, GA",city,Albany,arcgis-hub,services6.arcgis.com,2,grid;plants,-84.1450,31.5527
+USA,US-GA,"City of Tucker, GA",city,Tucker,arcgis-hub,services6.arcgis.com,1,grid,-84.2391,33.8439
+USA,US-GA,"Cobb County, Georgia",county,Cobb County,arcgis-hub,hub.arcgis.com,1,plants,-84.5502,33.9136
+USA,US-IA,Linn County Iowa GIS,county,Linn County Iowa GIS,arcgis-hub,services.arcgis.com,3,plants,-91.5985,42.0763
+USA,US-IA,"City of Ames, Iowa",city,Ames,arcgis-hub,services.arcgis.com,2,plants,-93.6390,42.0302
+USA,US-IA,State of Iowa,state,,arcgis-hub,services.arcgis.com,1,plants,-93.3752,41.9394
+USA,US-ID,State of Idaho,state,,arcgis-hub,hub.arcgis.com,4,plants,-114.6048,44.9787
+USA,US-ID,"Bonneville County, Idaho",county,Bonneville County,arcgis-hub,services2.arcgis.com,2,grid;plants,-112.4225,43.5331
+USA,US-ID,"City of Boise, Idaho",city,Boise,arcgis-hub,services1.arcgis.com,2,demand;plants,-116.2000,43.6000
+USA,US-ID,Blaine County Idaho GIS,county,Blaine County Idaho GIS,arcgis-hub,gis.idwr.idaho.gov,1,plants,-114.1456,45.0129
+USA,US-ID,State of Idaho,state,,arcgis-hub,services1.arcgis.com,1,demand;plants,-114.1433,45.4945
+USA,US-ID,"Teton County, Idaho GIS",county,Teton County,arcgis-hub,services1.arcgis.com,1,grid,-113.4924,43.5056
+USA,US-IL,Lake County Illinois GIS,county,Lake County Illinois GIS,data.gov,catalog.data.gov,7,generation;plants,,
+USA,US-IL,"Adams County, Illinois",county,Adams County,arcgis-hub,services3.arcgis.com,1,plants,-91.1714,39.9506
+USA,US-IL,"Morgan County, Illinois Maps & Applications Portal",county,Morgan County,arcgis-hub,services3.arcgis.com,1,plants,-90.0668,39.6925
+USA,US-IL,"Peoria County, Illinois",county,Peoria County,arcgis-hub,services.arcgis.com,1,plants,-89.7192,40.7558
+USA,US-IN,City of Bloomington Utilities,city,Bloomington Utilities,socrata,data.bloomington.in.gov,5,demand;generation;plants,,
+USA,US-KS,City of Kansas City Missouri- Office of Environmental Quality,city,Kansas City Missouri- Office of Environmental Quality,socrata,data.kcmo.org,2,demand,,
+USA,US-KS,City of Kansas City,city,Kansas City,socrata,data.kcmo.org,1,demand,,
+USA,US-KS,"City of Kansas City, City Manager's Office/Office of Environmental Quality",city,Kansas City,socrata,data.kcmo.org,1,demand,,
+USA,US-MA,"City of Cambridge, MA",city,Cambridge,socrata,data.cambridgema.gov,1,demand,,
+USA,US-MA,"Department of Inspectional Services, City of Worcester, MA",city,Department of Inspectional Services,arcgis-hub,services1.arcgis.com,1,demand;plants,,
+USA,US-MA,"Dukes County, MA GIS",county,Dukes County,arcgis-hub,services1.arcgis.com,1,plants,-70.6969,41.3652
+USA,US-MA,"Town of Amherst, MA",city,Amherst,arcgis-hub,services.arcgis.com,1,plants,-72.5016,42.3674
+USA,US-MD,"Dorchester County, Maryland",county,Dorchester County,arcgis-hub,services7.arcgis.com,4,grid;plants,-76.0697,38.3574
+USA,US-MD,"Montgomery County, MD",county,Montgomery County,socrata,data.montgomerycountymd.gov,3,generation;grid;plants,,
+USA,US-MD,"Carroll County, Maryland",county,Carroll County,arcgis-hub,services.arcgis.com,2,grid;plants,-77.0524,39.5377
+USA,US-MD,opendata.maryland.gov,state,,data.gov,catalog.data.gov,2,capacity;generation;plants,,
+USA,US-MD,"Anne Arundel County, MD",county,Anne Arundel County,arcgis-hub,gis.aacounty.org,1,plants,0.0000,0.0000
+USA,US-MD,"Frederick County, MD",county,Frederick County,arcgis-hub,fcgis.frederickcountymd.gov,1,plants,-77.3856,39.4657
+USA,US-MD,"Maryland Department of Natural Resources, Land Acquisition and PlanningLands Division",state,,arcgis-hub,services.arcgis.com,1,generation,-75.7293,38.8467
+USA,US-MD,"Montgomery County, MD",county,Montgomery County,arcgis-hub,services.arcgis.com,1,plants,-77.4533,39.2043
+USA,US-ME,State of Maine,state,,arcgis-hub,gis.maine.gov,7,demand;plants,-70.4288,43.5813
+USA,US-ME,State of Maine,state,,arcgis-hub,services1.arcgis.com,2,grid;plants,-69.0679,44.6360
+USA,US-MI,"Oakland County, Michigan",county,Oakland County,arcgis-hub,gisservices.oakgov.com,2,generation,-83.3843,42.6598
+USA,US-MN,State of Minnesota,state,,arcgis-hub,services.arcgis.com,3,generation;plants,-93.3335,46.4196
+USA,US-MN,"City of Bloomington, MN AGOL",city,Bloomington,arcgis-hub,services6.arcgis.com,1,plants,,
+USA,US-MN,"City of Golden Valley, MN",city,Golden Valley,arcgis-hub,gis.goldenvalleymn.gov,1,capacity;plants,-93.3593,44.9897
+USA,US-MN,"Lyon County, Minnesota",county,Lyon County,arcgis-hub,services.arcgis.com,1,grid,-95.8363,44.4127
+USA,US-MN,Minnesota Public Utilities Commission,utility,,arcgis-hub,enterprise.gisdata.mn.gov,1,demand,-93.3800,46.4350
+USA,US-MO,The City of Missouri City,city,Missouri City,arcgis-hub,services2.arcgis.com,8,plants,-95.5508,29.5571
+USA,US-MO,"City of Kansas City, MO",city,Kansas City,arcgis-hub,services.arcgis.com,3,generation;plants,-94.5929,39.1088
+USA,US-MO,The City of Missouri City,city,Missouri City,arcgis-hub,gis.missouricitytx.gov,1,plants,-95.5331,29.5502
+USA,US-NC,"Town of Apex, North Carolina",city,Apex,arcgis-hub,services1.arcgis.com,1,plants,-78.8857,35.7211
+USA,US-NE,"Sarpy County, Nebraska",county,Sarpy County,arcgis-hub,services.arcgis.com,1,plants,-96.0927,41.0934
+USA,US-NH,"Town of Peterborough, NH",city,Peterborough,arcgis-hub,services1.arcgis.com,2,plants,-71.9324,42.9104
+USA,US-NJ,"Middlesex County, NJ",county,Middlesex County,arcgis-hub,services.arcgis.com,1,generation;grid;plants,-74.3012,40.4865
+USA,US-NM,"Luna County, New Mexico",county,Luna County,arcgis-hub,services2.arcgis.com,1,plants,,
+USA,US-NM,New Mexico State Land Office,state,,arcgis-hub,cloud.wafwachat.org,1,plants,,
+USA,US-NY,New York State Energy Research and Development Authority (NYSERDA),state,,socrata,data.ny.gov,27,capacity;demand;generation;plants,,
+USA,US-NY,New York State Energy Research and Development Authority,state,,socrata,data.ny.gov,7,demand;generation;plants,,
+USA,US-NY,New York Power Authority,state,,socrata,data.ny.gov,3,demand;generation;grid;plants,,
+USA,US-NY,New York State Public Service Commission,state,,socrata,data.ny.gov,3,demand;plants,,
+USA,US-NY,"Lewis County, New York",county,Lewis County,arcgis-hub,services8.arcgis.com,2,grid;plants,-75.4880,43.7294
+USA,US-NY,New York State Energy Research and Development (NYSERDA),state,,socrata,data.ny.gov,2,plants,,
+USA,US-NY,New York State Energy Research and Development Authority,state,,opendatasoft,data.opendatasoft.com,2,capacity;demand;grid;plants,,
+USA,US-NY,"The New York State Energy Research and Development Authority,  New York Residential Existing Homes Program",state,,socrata,data.ny.gov,2,demand;generation;grid;plants,,
+USA,US-NY,The New York State Energy Research and Development Authority’s New York Residential Existing Homes Program,state,,socrata,data.ny.gov,2,capacity;demand,,
+USA,US-NY,Department of Agriculture and Markets,state,,socrata,data.ny.gov,1,capacity;plants,,
+USA,US-NY,NYS Energy Research and Development Authority (NYSERDA),state,,socrata,data.ny.gov,1,plants,,
+USA,US-NY,New York City Housing Authority (NYCHA),city,New York City Housing Authority (NYCHA),socrata,data.cityofnewyork.us,1,demand,,
+USA,US-NY,"New York State Department of Environmental Conservation, Division of Mineral Resources",state,,socrata,data.ny.gov,1,plants,,
+USA,US-NY,New York State Energy Research and Development Authority (NYSERDA),state,,opendatasoft,data.opendatasoft.com,1,demand;plants,,
+USA,US-NY,New York State Energy Research and Development Authority Energy Storage Incentive Programs,state,,socrata,data.ny.gov,1,plants,,
+USA,US-NY,New York State Energy Research and Development Authority Multifamily Performance Program,state,,socrata,data.ny.gov,1,demand;plants,,
+USA,US-NY,New York State Energy Research and Development Authority Performance Management and Evaluation Services Group,state,,socrata,data.ny.gov,1,demand;generation,,
+USA,US-NY,New York State Energy Research and Development Authority Solar Electric Programs,state,,socrata,data.ny.gov,1,capacity;generation;plants,,
+USA,US-NY,New York State Energy Research and Development Authority: Multifamily Performance Program,state,,socrata,data.ny.gov,1,demand;plants,,
+USA,US-NY,New York State Energy and research Development Authority (NYSERDA),state,,socrata,data.ny.gov,1,capacity,,
+USA,US-NY,Office of Information Technology Services,state,,socrata,data.ny.gov,1,demand;plants,,
+USA,US-NY,"Office of Parks, Recreation and Historic Preservation",state,,socrata,data.ny.gov,1,capacity;grid;plants,,
+USA,US-NY,"Ulster County, NY",county,Ulster County,arcgis-hub,services2.arcgis.com,1,demand,-74.2053,41.8629
+USA,US-OH,"Delaware County, Ohio",county,Delaware County,arcgis-hub,services2.arcgis.com,2,grid,-82.8008,40.1739
+USA,US-OH,Fayette County Ohio GIS,county,Fayette County Ohio GIS,arcgis-hub,services8.arcgis.com,2,capacity;demand;grid;plants,-83.7584,39.5625
+USA,US-OH,"City of Upper Arlington, Ohio",city,Upper Arlington,arcgis-hub,services5.arcgis.com,1,plants,-83.0571,40.0266
+USA,US-OR,Oregon Department of Energy,state,,socrata,data.oregon.gov,4,capacity;generation;grid;plants,,
+USA,US-OR,"City of Ashland, OR",city,Ashland,arcgis-hub,gis.ashland.or.us,1,demand,-122.6875,42.1866
+USA,US-OR,"City of Bend, Oregon",city,Bend,arcgis-hub,services5.arcgis.com,1,capacity,-121.2901,44.0610
+USA,US-OR,"City of Salem, Oregon",city,Salem,arcgis-hub,services.arcgis.com,1,plants,-123.0498,44.9212
+USA,US-OR,Marion County Oregon,county,Marion County Oregon,arcgis-hub,services6.arcgis.com,1,grid,-122.8383,45.4656
+USA,US-OR,data.oregon.gov,state,,data.gov,catalog.data.gov,1,capacity;plants,,
+USA,US-PA,"Montgomery County, Pennsylvania",county,Montgomery County,arcgis-hub,services1.arcgis.com,2,grid;plants,-75.1680,40.1225
+USA,US-PA,"ChescoMaps - Chester County, PA",county,ChescoMaps - Chester County,arcgis-hub,services.arcgis.com,1,grid,-75.7447,39.9729
+USA,US-PA,Commonwealth of Pennsylvania ArcGIS Online,state,,arcgis-hub,utility.arcgis.com,1,plants,,
+USA,US-SC,"York County, SC - GIS Online",county,York County,arcgis-hub,services1.arcgis.com,2,plants,-81.0247,34.9482
+USA,US-TN,"Blount County, TN AGOL",county,Blount County,arcgis-hub,services7.arcgis.com,1,grid,-83.9424,35.7871
+USA,US-TX,"Montgomery County, Texas IT-GIS",county,Montgomery County,arcgis-hub,services1.arcgis.com,5,demand;grid,-95.4660,30.3211
+USA,US-TX,"City of Austin, Texas - data.austintexas.gov",city,Austin,socrata,datahub.austintexas.gov,3,capacity;demand;plants,,
+USA,US-TX,Bell County Texas,county,Bell County Texas,arcgis-hub,services3.arcgis.com,2,plants,-97.4722,31.0563
+USA,US-TX,Electric Reliability Council of Texas (ERCOT),county,Electric Reliability Council of Texas (ERCOT),opendatasoft,data.opendatasoft.com,1,generation;grid;plants,,
+USA,US-VA,Virginia Department of Energy,state,,arcgis-hub,services1.arcgis.com,4,demand;grid;plants,-78.9058,37.8588
+USA,US-VA,"City of Richmond, VA",city,Richmond,arcgis-hub,services1.arcgis.com,3,capacity;generation;grid;plants,-77.4929,37.5247
+USA,US-VA,"Orange County, VA",county,Orange County,arcgis-hub,services8.arcgis.com,3,plants,-78.0358,38.2559
+USA,US-VA,"City of Roanoke, VA",city,Roanoke,arcgis-hub,services.arcgis.com,2,grid;plants,-105.5496,38.9986
+USA,US-VA,"Prince William County, Virginia",county,Prince William County,arcgis-hub,services2.arcgis.com,2,grid,-77.4562,38.7205
+USA,US-VA,Grayson County Virginia,county,Grayson County Virginia,arcgis-hub,services2.arcgis.com,1,grid;plants,-81.0788,36.6704
+USA,US-VA,"Isle of Wight County, Virginia GIS",county,Isle of Wight County,arcgis-hub,services.arcgis.com,1,plants,-76.7056,37.0435
+USA,US-VA,"Isle of Wight County, Virginia GIS Department",county,Isle of Wight County,arcgis-hub,services.arcgis.com,1,plants,-76.6896,37.0739
+USA,US-VA,"Loudoun County, VA, Department of Planning",county,Loudoun County,arcgis-hub,services1.arcgis.com,1,demand;grid,-77.5793,39.0829
+USA,US-WA,Metropolitan Washington Council of Governments,county,Metropolitan Washington Council of Governments,arcgis-hub,gis.mwcog.org,3,capacity;demand;generation;grid;plants,-77.1853,38.9904
+USA,US-WA,Washington Department of Fish and Wildlife Data,state,,socrata,data.wa.gov,3,generation,,
+USA,US-WA,"Grant County, Washington",county,Grant County,arcgis-hub,services2.arcgis.com,2,grid,-119.4820,47.2954
+USA,US-WA,"City of Wenatchee, WA GIS Mapping",city,Wenatchee,arcgis-hub,services1.arcgis.com,1,grid,-120.3253,47.4211
+USA,US-WA,Washington State Department of Ecology,state,,socrata,data.wa.gov,1,plants,,
+USA,US-WA,Washington State Department of Licensing,state,,socrata,data.wa.gov,1,plants,,
+USA,US-WI, Pierce County - Wisconsin,county,Pierce County - Wisconsin,arcgis-hub,hub.arcgis.com,4,plants,,
+USA,US-WI, Pierce County - Wisconsin,county,Pierce County - Wisconsin,arcgis-hub,services3.arcgis.com,1,plants,-92.3286,44.8457
+USA,US-WI,"City of Stoughton, Wisconsin",city,Stoughton,arcgis-hub,services7.arcgis.com,1,plants,-89.2087,42.9137
+USA,US-WI,Gathering Waters: Wisconsin's Alliance for Land Trusts,state,,arcgis-hub,services2.arcgis.com,1,grid,-89.6882,43.0022
+USA,US-WI,"Village of Shorewood, Wisconsin",city,Shorewood,arcgis-hub,services6.arcgis.com,1,grid;plants,-87.8893,43.0911
+ZAF,,City of Cape Town,city,Cape Town,arcgis-hub,esapqa.capetown.gov.za,7,capacity;demand;generation;grid;plants,18.5325,-33.9225
+ZAF,,City of Cape Town,city,Cape Town,arcgis-hub,hub.arcgis.com,2,demand;plants,,
+ZAF,,George Municipality,city,George Municipality,arcgis-hub,services3.arcgis.com,1,plants,,
