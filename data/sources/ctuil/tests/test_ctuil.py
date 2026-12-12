@@ -77,3 +77,23 @@ def test_list_and_classify_links():
     assert " " not in docs[1]["url"]
     assert classify("Summary Margin-31-08-2025_approved.pdf") == "summary"
     assert date_in_name("Summary Margin-31-08-2025.pdf") == "2025-08-31"
+
+
+def test_archive_page_links_are_listed_and_classified():
+    # Names as linked from https://ctuil.in/renewable-energy-ol (monthly files, Aug 2022 to Aug 2025)
+    names = {
+        "Non RE Ss_28-02-2025.pdf": "non-re-ss-margin",
+        "RE Ss_28-02-2025.pdf": "re-ss-margin",
+        "Summary_31-01-2025_final.pdf": "summary",
+        "RE Margin at Non RE SS_31-01-2024.pdf": "non-re-ss-margin",
+        "Cluster Wise RE SS Margin_31-01-2024.pdf": "re-ss-margin",
+        "Margins in ISTS_Summary_31-12-2023_approved.pdf": "summary",
+        "Allocation of bays Aug25_Approved.pdf": "bay-allocation",
+        "Status of allocation of bays 30042023.pdf": "bay-allocation",
+        "Status of margins available at existing ISTS_31-12-2022_final_new.pdf": "status-margins",
+    }
+    html = "".join(f'<a href="/uploads/assets/17{i:010d}{n}">x</a>' for i, n in enumerate(names))
+    html += '<a href="/uploads/assets/CTUIL Holiday Calender 2026..pdf">h</a>'
+    docs = list_pdfs(html, "https://ctuil.in/renewable-energy-ol")
+    assert [d["kind"] for d in docs] == list(names.values())
+    assert date_in_name("Status of allocation of bays 30042023.pdf") == "2023-04-30"

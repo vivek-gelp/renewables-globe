@@ -22,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 INDEX_URL = "https://ctuil.in/renewable-energy"
+ARCHIVE_URL = "https://ctuil.in/renewable-energy-ol"  # monthly margin and bay files, Aug 2022 to Aug 2025
 SOURCE = {
     "source_id": "ctuil-margin",
     "name": "CTUIL margins at ISTS substations",
@@ -34,6 +35,8 @@ UA = {"User-Agent": "re-products-ctuil-archiver/0.1"}
 
 # ---------- fetch and archive ----------
 
+# words in the file names of margin, summary, bay-allocation and coordinates PDFs (current and archive page)
+LINK_WORDS = ("margin", "annex", "coordinat", "summary", "re ss", "allocation of bays", "bay allocation")
 PDF_LINK = re.compile(r'href="([^"]+?\.pdf)"', re.IGNORECASE)
 
 
@@ -42,7 +45,7 @@ def list_pdfs(index_html: str, base: str = INDEX_URL) -> list[dict]:
     for href in PDF_LINK.findall(index_html):
         url = urllib.parse.urljoin(base, href.replace(" ", "%20"))
         name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
-        if not any(k in name.lower() for k in ("margin", "annex", "coordinat")):
+        if not any(k in name.lower() for k in LINK_WORDS):
             continue
         if url in seen:
             continue
@@ -57,6 +60,10 @@ def classify(name: str) -> str:
         return "annex-c"
     if "summary" in n:
         return "summary"
+    if "allocation of bays" in n or "bay allocation" in n:
+        return "bay-allocation"
+    if "status of margins" in n:
+        return "status-margins"
     if "non re" in n or "non-re" in n:
         return "non-re-ss-margin"
     if "re ss" in n or "re-ss" in n:
@@ -65,7 +72,7 @@ def classify(name: str) -> str:
 
 
 def date_in_name(name: str) -> str | None:
-    m = re.search(r"(\d{2})[-_.](\d{2})[-_.](\d{4})", name)
+    m = re.search(r"(\d{2})[-_.](\d{2})[-_.](\d{4})", name) or re.search(r"(?<!\d)(\d{2})(\d{2})(20\d{2})(?!\d)", name)
     if not m:
         return None
     d, mth, y = map(int, m.groups())
