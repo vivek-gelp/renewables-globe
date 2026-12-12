@@ -19,6 +19,8 @@ def unit_of(parts: tuple[str, ...]) -> tuple[str, ...]:
         return parts[:3]
     if parts[0] == "shared":
         return parts[:2]
+    if parts[:2] in (("services", "jobs"), ("services", "research")):
+        return parts[:3]  # one folder per job or study
     return parts[:2]
 
 

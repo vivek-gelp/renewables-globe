@@ -2,33 +2,42 @@
 
 ## Purpose
 
-Scheduled jobs that turn sources into served data. Every job can be re-run safely and prints what it read.
+Live jobs that turn sources into served data, one folder per job. Each is re-runnable, prints what it read, and runs as `python -m services.jobs.<job>`.
+
+| Folder | Job |
+|---|---|
+| `build_globe/` | plants and weather files for the globe, plants/v1 records for the API |
+| `build_grid/` | India grid layer from OSM |
+| `build_readiness/` | CTUIL readiness cards |
+| `scan_sources/` | source register checks and sources/v1 export |
+| `check_accuracy/` | daily estimate vs measured generation |
+| `india_boundary/` | shared point-in-India test used by the jobs above |
+
+One-off experiments live in `services/research/`, not here.
 
 ## Inputs
 
-Raw files under `data/raw/`.
+See each job's README.
 
 ## Outputs
 
-`apps/web/public/data/plants.geojson` and `meta.json` (build_globe); with `--api-out apps/web/api-data`, also `plants_v1.json.gz`, the plants/v1 records the API serves (same plants as the globe, every contract field); `readiness.json` (build_readiness); `sources.json` (scan_sources export); weekly scan reports `scan_out/{status,candidates,leads,new_leads}.csv` and `summary.md` (scan_sources all). No estimate is frozen in them; the browser computes the current hour.
+See each job's README.
 
 ## How to run and test
 
-`python -m services.jobs.build_globe` (fetches the pinned GPPD file if missing); `python -m services.jobs.build_readiness --pdfs data/raw/ctuil` (CTUIL Annex-C PDFs to `readiness.json`); `python -m services.jobs.ctuil_spike` (network: archives PDFs and the coordinates page); `python -m services.jobs.scan_sources export|check|discover|all|leads`; `python -m pytest services/jobs`.
+`python -m pytest services/jobs`.
 
 ## Depends on
 
-All layers and features above.
+Data sources, layers and features below this tier.
 
 ## How it fails
 
 Any validation failure stops the job before writing (exit code 1 in Actions, which alerts by email).
 
-`build_globe` drops plants in `HIDDEN_COUNTRIES` (Russia) and plants inside India's point-of-view outline (`apps/web/src/data/countries_ne_ind.json`) that the source codes to another country; `meta.json` lists both. If a plant looks missing near India's borders, check `hidden_inside_india` first.
-
 ## Data freshness
 
-Driven by the workflows in `.github/workflows/` (source-scan.yml: Mondays 08:00 IST).
+Driven by the Vercel build and the workflows in `.github/workflows/`.
 
 ## Owner and status
 

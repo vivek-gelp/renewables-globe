@@ -1,0 +1,3 @@
+# Vercel deployment limit
+
+- 10 Dec 2026: the account hit Vercel's free limit of 100 deployments a day. Job data branches (`spike/*`, `spike-results/*`, `source-scan/*`, `source-scan-results/*`, `checks/*`) no longer deploy. The rule lives in two places: `apps/web/scripts/vercel-ignore.sh` via `ignoreCommand` in `vercel.json` (for commits cut from main after PR 6), and the same `case` command in the Vercel dashboard (Settings, Build and Deployment, Ignored Build Step, set by Claude through Chrome) for older branches whose vercel.json lacks it. Revert the dashboard to "Automatic" if the rule is ever dropped.

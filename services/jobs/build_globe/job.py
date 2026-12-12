@@ -33,7 +33,7 @@ from services.jobs.india_boundary import inside_india
 
 MIN_PLANTS = 10_000  # validation floor for a world build; a broken download fails here
 # Countries whose law restricts publishing plant and grid locations. Plants there are dropped from
-# served files. Source and date for each entry are in docs/decisions/ (2026-12-10-setup.md).
+# served files. Source and date for each entry are in docs/decisions/2026-12-10-pre-merge-review.md.
 HIDDEN_COUNTRIES = {"RUS"}
 
 

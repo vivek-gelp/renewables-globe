@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e .
-      - run: python -m services.jobs.ctuil_spike --raw data/raw/ctuil --report spike_ctuil
+      - run: python -m services.research.ctuil_spike --raw data/raw/ctuil --report spike_ctuil
       - name: Commit results to a spike-results branch
         if: always() && github.event_name == 'push'
         run: |
@@ -38,7 +38,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e ".[weather]" eccodes
       - run: python -c "import cfgrib, eccodes; print('eccodes', eccodes.__version__)"
-      - run: python -m services.jobs.weather_spike --out spike_weather
+      - run: python -m services.research.weather_spike --out spike_weather
       - name: Commit results to a spike-results branch
         if: always() && github.event_name == 'push'
         run: |
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e .
-      - run: python -m services.jobs.grid_spike --raw data/raw/osm --out spike_grid
+      - run: python -m services.research.grid_spike --raw data/raw/osm --out spike_grid
       - name: Commit results to a spike-results branch
         if: always() && github.event_name == 'push'
         run: |

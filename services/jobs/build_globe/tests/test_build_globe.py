@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from services.jobs import build_globe
+from services.jobs.build_globe import job as build_globe
 
-SAMPLE = Path(__file__).parents[3] / "data/sources/gppd/samples/gppd_sample.csv"
+SAMPLE = Path(__file__).parents[4] / "data/sources/gppd/samples/gppd_sample.csv"
 
 
 def test_build_on_sample(tmp_path, monkeypatch):
@@ -24,21 +24,7 @@ def test_too_few_plants_publishes_nothing(tmp_path):
     assert not (tmp_path / "plants.geojson").exists()
 
 
-def test_build_readiness_on_real_samples(tmp_path):
-    import datetime as dt
-
-    from services.jobs import build_readiness
-
-    samples = Path(__file__).parents[3] / "data/sources/ctuil/samples"
-    res = build_readiness.build(str(samples), str(tmp_path), today=dt.date(2026, 12, 10))
-    assert res["declarations"] == 3 and res["latest"] == "2026-11-16" and res["substations"] > 100
-    doc = json.loads((tmp_path / "readiness.json").read_text())
-    assert [d["as_of"] for d in doc["declarations"]] == ["2026-08-13", "2026-10-01", "2026-11-16"]
-    c = next(s for s in doc["substations"] if s["name"] == "Bhadla PS")
-    assert c["solar"]["status"] == "red" and c["nonsolar"]["margin_mw"] == 2830
-
-
-WX = Path(__file__).parents[3] / "layers/weather/samples/ifs_rajasthan_2026121006.npz"
+WX = Path(__file__).parents[4] / "layers/weather/samples/ifs_rajasthan_2026121006.npz"
 
 
 def test_build_with_weather_sample(tmp_path, monkeypatch):

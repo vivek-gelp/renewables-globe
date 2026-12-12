@@ -10,7 +10,7 @@ import numpy as np
 # The India point-of-view outline the map draws (apps/web/src/data/README.md). A plant inside it that the
 # source codes to another country (GEM puts some PoK and Aksai Chin plants in PAK/CHN) is not served: it would
 # show a plant labelled Pakistan or China inside India. Hidden, not relabelled, so the source is not misstated.
-INDIA_BOUNDARY = Path(__file__).parents[2] / "apps/web/src/data/countries_ne_ind.json"
+INDIA_BOUNDARY = Path(__file__).parents[3] / "apps/web/src/data/countries_ne_ind.json"
 
 
 @lru_cache(maxsize=8)

@@ -8,7 +8,7 @@ from data.sources.energy_charts import parse_installed, parse_public_power
 from layers.weather import load_npz
 from services.jobs.check_accuracy import compare
 
-ROOT = Path(__file__).parents[3]
+ROOT = Path(__file__).parents[4]
 
 
 def test_compare_on_real_samples():

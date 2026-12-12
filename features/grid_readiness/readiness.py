@@ -67,23 +67,14 @@ def trend_per_month(history: pd.DataFrame, value_col: str = "margin") -> float |
     return 0.0 if abs(slope) < FLAT_MW_PER_MONTH else slope
 
 
-def card(history: pd.DataFrame, requested_mw: float = 50.0, hour: str = "solar", today: dt.date | None = None) -> dict:
-    """history: all declarations for ONE substation (columns: as_of, margin_solar_mw, margin_nonsolar_mw,
-    under_process_solar_mw, under_process_nonsolar_total_mw, bays_free_220, bays_free_400, url, page;
-    older generic names margin_total_mw, under_process_mw, bays_free are also accepted)."""
-    today = today or dt.datetime.now(dt.UTC).date()
-    h = history.sort_values("as_of").copy()
-    h["margin"] = [_margin_for(r, hour) for _, r in h.iterrows()]
-    last = h.iloc[-1]
-    since = (today - last["as_of"]).days
-    margin = last["margin"]
-    queue = _queue_for(last, hour)
-    bays = _bays_free(last)
-
+def status_for(margin: float | None, queue: float | None, bays: int | None, days_old: int,
+               requested_mw: float, hour: str) -> tuple[str, list[str]]:
+    """The readiness rule for one substation, hour type and request. apps/web/src/readiness.js has the
+    same rule for the MW input in the browser; tests/fixtures/readiness_cases.json keeps them equal."""
     reasons = []
-    if since > STALE_DAYS:
+    if days_old > STALE_DAYS:
         status = "grey"
-        reasons.append(f"last CTUIL figure is {since} days old")
+        reasons.append(f"last CTUIL figure is {days_old} days old")
     elif margin is None:
         status = "grey"
         reasons.append("no margin figure in the latest declaration")
@@ -99,6 +90,23 @@ def card(history: pd.DataFrame, requested_mw: float = 50.0, hour: str = "solar",
         if queue is not None and margin - queue < requested_mw:
             status = "amber"
             reasons.append(f"{queue:.0f} MW under process ahead of you would leave {max(margin - queue, 0):.0f} MW")
+    return status, reasons
+
+
+def card(history: pd.DataFrame, requested_mw: float = 50.0, hour: str = "solar", today: dt.date | None = None) -> dict:
+    """history: all declarations for ONE substation (columns: as_of, margin_solar_mw, margin_nonsolar_mw,
+    under_process_solar_mw, under_process_nonsolar_total_mw, bays_free_220, bays_free_400, url, page;
+    older generic names margin_total_mw, under_process_mw, bays_free are also accepted)."""
+    today = today or dt.datetime.now(dt.UTC).date()
+    h = history.sort_values("as_of").copy()
+    h["margin"] = [_margin_for(r, hour) for _, r in h.iterrows()]
+    last = h.iloc[-1]
+    since = (today - last["as_of"]).days
+    margin = last["margin"]
+    queue = _queue_for(last, hour)
+    bays = _bays_free(last)
+
+    status, reasons = status_for(margin, queue, bays, since, requested_mw, hour)
 
     slope = trend_per_month(h[h["as_of"] >= last["as_of"] - dt.timedelta(days=366)])
     months_to_full = None

@@ -1,6 +1,6 @@
 # Version 1 spec (gate 7)
 
-Combined from the dossiers `ideas/renewables-globe/v1.md`, `ideas/grid-availability-map/brief.md` and `ideas/site-selection-map/v1.md`. Scope changes edit this file first.
+Combined from the dossiers `docs/dossier/ideas/renewables-globe/v1.md`, `docs/dossier/ideas/grid-availability-map/brief.md` and `docs/dossier/ideas/site-selection-map/v1.md`. Scope changes edit this file first.
 
 ## In
 1. **Free globe.** Every solar, wind and hydro plant we can source (WRI GPPD now, GEM once its licence is confirmed), India transmission lines and substations from OSM, and the estimated output this hour for every solar and wind plant from ECMWF open data. Source, licence and record date on every plant. Country totals compared daily with Grid-India (India) and Energy-Charts (Germany).

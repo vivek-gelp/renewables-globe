@@ -7,7 +7,7 @@ Runs in GitHub Actions (this cloud session cannot reach ECMWF). Writes into --ou
   ifs_germany.npz   Germany box subset (47-55.5N, 5.5-15.5E)
   energy_charts_*.json  raw responses, untouched
 
-    python -m services.jobs.weather_spike --out spike_weather
+    python -m services.research.weather_spike --out spike_weather
 """
 from __future__ import annotations
 

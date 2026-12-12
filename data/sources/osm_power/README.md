@@ -6,7 +6,7 @@ India's transmission network from OpenStreetMap: power lines and substations at 
 
 ## Inputs
 
-One Overpass query (`QUERY` in `adapter.py`) over a bounding box around India (6-37.5 N, 68-97.5 E). A bounding box, not OSM's India area, because OSM's admin boundary does not follow India's official boundary; `services/jobs/build_grid.py` keeps what falls inside the India point-of-view outline.
+One Overpass query (`QUERY` in `adapter.py`) over a bounding box around India (6-37.5 N, 68-97.5 E). A bounding box, not OSM's India area, because OSM's admin boundary does not follow India's official boundary; `services/jobs/build_grid` keeps what falls inside the India point-of-view outline.
 
 ## Outputs
 

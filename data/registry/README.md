@@ -14,7 +14,7 @@ Two tiers:
   - `countries`: ISO 3166-1 alpha-3 codes joined by `;`, or `*` for global. `subdivision`: ISO 3166-2 (e.g. `IN-RJ`) for state publishers.
   - `kinds`: plants, grid, generation, demand, capacity, market, queue, outages, weather, resource, regulation.
   - `access`: api, download, pdf, html. `auth`: none, free_key, account, paid.
-  - `licence_status`: `read` only when someone read the terms; otherwise `to_confirm`. Detailed licence findings stay in the root `shared-sources.md`.
+  - `licence_status`: `read` only when someone read the terms; otherwise `to_confirm`. Detailed licence findings stay in the `docs/dossier/shared-sources.md`.
   - `source_id`: equals the adapter's `SOURCE_ID` and the `sources` table key (`data/schema/001_base.sql`) when we already ingest it.
   - `used_by`: globe, forecast, ledger. `status`: listed, sampled, in_use, retired.
 - `leads.csv`, rebuilt from saved copies of the curated lists with `python -m services.jobs.scan_sources leads`.
@@ -22,7 +22,7 @@ Two tiers:
 
 ## Outputs
 
-Python entry (`from data.registry import ...`): `load`, `validate`, `problems`, `find(country=, kind=, product=, subdivision=)`, `load_leads`, `served` (the `sources/v1` document, see `docs/contracts/sources-v1.md`), and the pure scan parsers used by `services/jobs/scan_sources.py`.
+Python entry (`from data.registry import ...`): `load`, `validate`, `problems`, `find(country=, kind=, product=, subdivision=)`, `load_leads`, `served` (the `sources/v1` document, see `docs/contracts/sources-v1.md`), and the pure scan parsers used by `services/jobs/scan_sources`.
 
 ## How to run and test
 

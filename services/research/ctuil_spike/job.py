@@ -1,7 +1,7 @@
 """Spike: archive every CTUIL margin PDF linked from the index page and the archive page (monthly files since 2022), parse the Annex-C ones with the
 totals check, and save the "Tentative Coordinates of RE PS" page for substation matching.
 
-    python -m services.jobs.ctuil_spike --raw data/raw/ctuil --report spike_ctuil
+    python -m services.research.ctuil_spike --raw data/raw/ctuil --report spike_ctuil
 
 Writes report.json (per PDF: kind, sha256, rows, totals check) and coordinates.html.
 Re-runnable: PDFs are stored by hash.

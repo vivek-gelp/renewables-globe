@@ -1,9 +1,10 @@
 import json
 from pathlib import Path
 
-from services.jobs import build_grid, build_readiness
+from services.jobs import build_readiness
+from services.jobs.build_grid import job as build_grid
 
-ROOT = Path(__file__).parents[3]
+ROOT = Path(__file__).parents[4]
 SAMPLE = ROOT / "data/sources/osm_power/samples/osm_power_bhadla_20261210.json.gz"
 
 

@@ -1,6 +1,6 @@
 import json
 
-from services.jobs import scan_sources as S
+from services.jobs.scan_sources import job as S
 
 
 def test_export_writes_sources_v1(tmp_path):

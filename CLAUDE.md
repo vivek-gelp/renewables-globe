@@ -1,7 +1,7 @@
 # renewables-globe
 
 ## Purpose
-A free, live 3D globe of the world's renewable plants (estimated output now, per plant, with source and date on every record) that is the front door to paid India layers: connection readiness per ISTS substation from CTUIL margins, then site selection for one state. Spec: `docs/spec.md`. Validation dossiers: `ideas/`.
+A free, live 3D globe of the world's renewable plants (estimated output now, per plant, with source and date on every record) that is the front door to paid India layers: connection readiness per ISTS substation from CTUIL margins, then site selection for one state. Spec: `docs/spec.md`. Validation dossiers: `docs/dossier/ideas/`.
 
 ## Stack
 - Data jobs: Python 3.12+, pandas, numpy, pdfplumber; run in GitHub Actions.
@@ -10,7 +10,7 @@ A free, live 3D globe of the world's renewable plants (estimated output now, per
 - No AGPL code in this repo (World Monitor, Open-Meteo server excluded). No Cesium ion free-tier assets.
 
 ## Layout and folder rules
-`data/sources/<source>` -> `layers/<layer>` -> `features/<feature>` -> `apps/web`, plus `services/jobs`, `shared/py`, `infra`.
+`data/sources/<source>` -> `layers/<layer>` -> `features/<feature>` -> `apps/web`, plus `services/jobs/<job>` (live jobs, one folder each), `services/research/<study>` (spikes, kept apart), `shared/py`, `infra`. Docs: `docs/spec.md`, `docs/architecture.md`, `docs/decisions/` (one dated file per decision), `docs/contracts/`, `docs/dossier/` (validation).
 - Dependencies run one way: sources, layers, features, apps. Never back up the chain.
 - Import a folder only through its `__init__.py` (Python) or `src/` entry (web), never its internals.
 - A feature can be removed by deleting its folder; each feature has an `ENABLED` switch.
@@ -26,6 +26,7 @@ python scripts/check_imports.py
 ruff check .
 python -m services.jobs.build_globe            # fetches pinned GPPD if missing
 python scripts/make_clearsky_fixture.py        # Python reference for the browser estimate
+python scripts/make_readiness_fixture.py       # Python reference for the browser readiness rule
 python -m services.jobs.build_globe --api-out apps/web/api-data && python -m services.jobs.scan_sources export --out apps/web/api-data
 cd apps/web && npm ci && npm run build && npm test && npm run dev
 API_DATA_DIR=api-data node scripts/api-server.mjs 8787   # /v1/plants, /v1/sources, /mcp locally
@@ -40,7 +41,7 @@ API_DATA_DIR=api-data node scripts/api-server.mjs 8787   # /v1/plants, /v1/sourc
 - Data: raw, cleaned and served data kept apart; raw files stored untouched with fetch date and URL; validate counts, required fields and ranges on ingest and stop on failure; every record shows its source and as-of date; stale data must look stale; PDF extraction is checked against the PDF's own totals.
 - A milestone is done when tests pass and the deployed preview shows it, with a link or screenshot.
 - One thread per milestone, started from `docs/spec.md` and the dossier.
-- Decisions a later session would have to ask again go in `docs/decisions/`. Dropping a rule needs its reason written there.
+- Decisions a later session would have to ask again go in `docs/decisions/`, one dated file per decision (`YYYY-MM-DD-topic.md`). Dropping a rule needs its reason written there.
 
 ## Other product repos
 Vivek wants one repo per product (10 Dec 2026) and, since the same day, a separate database per product with no shared code between repos. This repo owns the plants, grid and weather base. Other products (forecasting, `plant-ledger`) keep their own database, store our `plant_id` as a foreign key, and pull plant data from this repo's API or MCP server (`/v1/plants`, `/v1/sources`, `/mcp`; `apps/web/server`) under the `plants/v1` and `sources/v1` contracts (`docs/contracts/`). Never copy code between repos and never point another product at this database. A contract change is versioned (`plants/v2`), never edited in place.

@@ -1,6 +1,6 @@
 """Spike: fetch OSM India power data once from Actions and report counts (no network in Claude sessions).
 
-    python -m services.jobs.grid_spike --raw data/raw/osm --out spike_grid
+    python -m services.research.grid_spike --raw data/raw/osm --out spike_grid
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Pure parsing for the weekly source scan. No network here: services/jobs/scan_sources.py fetches,
+"""Pure parsing for the weekly source scan. No network here: services/jobs/scan_sources fetches,
 these functions turn responses into candidate rows, so they can be tested on saved samples.
 
 A candidate is a web address that looks like a grid or plant data source and is not yet in the register.
