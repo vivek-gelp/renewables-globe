@@ -14,7 +14,7 @@ How other products (forecasting `open-re-forecast`, `plant-ledger`) and the glob
 ## Endpoints
 Now: `GET {GLOBE_WEB_URL}/data/sources.json` (static, rebuilt on every deploy from `data/registry`).
 
-Milestone 4 API: `GET {GLOBE_API_URL}/v1/sources?country=IND&kind=grid&product=forecast&subdivision=IN-RJ&include_leads=false`. `country` matches the code or a global (`*`) row. The MCP server exposes `find_sources(...)` with the same arguments and response.
+API (live since 12 Dec 2026): `GET {GLOBE_API_URL}/v1/sources?country=IND&kind=grid&product=forecast&subdivision=IN-RJ&include_leads=false`. All arguments are optional. `country` matches the code or a global (`*`) row; `product` matches `used_by`; leads are returned only with `include_leads=true` and, when `country` is given, only leads tagged with that country. The MCP server at `POST {GLOBE_API_URL}/mcp` exposes `find_sources(...)` with the same arguments and response. A product that finds a new source sends it back as a row for `data/registry/sources.csv` in a pull request to this repo, never as its own copy.
 
 ## Response
 ```json

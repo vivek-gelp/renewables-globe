@@ -10,3 +10,4 @@ apps/web/public/data/
 .env*
 !.env.example
 .pydeps/
+apps/web/api-data/

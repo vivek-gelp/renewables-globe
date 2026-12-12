@@ -26,7 +26,9 @@ python scripts/check_imports.py
 ruff check .
 python -m services.jobs.build_globe            # fetches pinned GPPD if missing
 python scripts/make_clearsky_fixture.py        # Python reference for the browser estimate
+python -m services.jobs.build_globe --api-out apps/web/api-data && python -m services.jobs.scan_sources export --out apps/web/api-data
 cd apps/web && npm ci && npm run build && npm test && npm run dev
+API_DATA_DIR=api-data node scripts/api-server.mjs 8787   # /v1/plants, /v1/sources, /mcp locally
 ```
 
 ## Build rules
@@ -41,4 +43,4 @@ cd apps/web && npm ci && npm run build && npm test && npm run dev
 - Decisions a later session would have to ask again go in `docs/decisions/`. Dropping a rule needs its reason written there.
 
 ## Other product repos
-Vivek wants one repo per product (10 Dec 2026) and, since the same day, a separate database per product with no shared code between repos. This repo owns the plants, grid and weather base. Other products (forecasting, `plant-ledger`) keep their own database, store our `plant_id` as a foreign key, and pull plant data from this repo's API or MCP server under the `plants/v1` contract (`docs/contracts/plants-v1.md`). Never copy code between repos and never point another product at this database. A contract change is versioned (`plants/v2`), never edited in place.
+Vivek wants one repo per product (10 Dec 2026) and, since the same day, a separate database per product with no shared code between repos. This repo owns the plants, grid and weather base. Other products (forecasting, `plant-ledger`) keep their own database, store our `plant_id` as a foreign key, and pull plant data from this repo's API or MCP server (`/v1/plants`, `/v1/sources`, `/mcp`; `apps/web/server`) under the `plants/v1` and `sources/v1` contracts (`docs/contracts/`). Never copy code between repos and never point another product at this database. A contract change is versioned (`plants/v2`), never edited in place.

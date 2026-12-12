@@ -85,3 +85,39 @@ def test_gem_build_hides_foreign_coded_plants_inside_india(tmp_path):
     lon = [f["geometry"]["coordinates"][0] for f in feats]
     assert not build_globe.inside_india(lat, lon).any()
     assert meta["hidden_inside_india"]["count"] >= 7
+
+
+def _api_rows(api_dir):
+    import gzip
+
+    doc = json.loads(gzip.decompress((api_dir / "plants_v1.json.gz").read_bytes()))
+    return doc, [dict(zip(doc["columns"], r, strict=True)) for r in doc["rows"]]
+
+
+def test_api_export_matches_served_plants_and_contract(tmp_path):
+    # plants/v1 (docs/contracts/plants-v1.md) is served from this file by apps/web/api; same plants as the globe
+    from layers.plants import PLANT_COLUMNS
+
+    meta = build_globe.build(None, str(tmp_path / "web"), source="gem", api_out=str(tmp_path / "api"))
+    doc, rows = _api_rows(tmp_path / "api")
+    assert doc["contract"] == "plants/v1" and doc["columns"] == PLANT_COLUMNS
+    assert doc["count"] == len(rows) == meta["plants"]
+    assert all(r["country_code"] != "RUS" for r in rows)
+    foreign = [r for r in rows if r["country_code"] != "IND"]
+    assert not build_globe.inside_india([r["lat"] for r in foreign], [r["lon"] for r in foreign]).any()
+    states = {r["state_code"] for r in rows if r["state_code"]}
+    assert {"IN-TS", "IN-OD", "IN-CG", "IN-UK", "IN-RJ"} <= states and not {"IN-TG", "IN-OR", "IN-CT", "IN-UT"} & states
+    # unknowns are null, never NaN or 0; ids sorted so pages are stable
+    for r in rows[:2000]:
+        for k, v in r.items():
+            assert v == v, (k, r)  # NaN != NaN
+    assert any(r["capacity_dc_mwp"] is None for r in rows) and all(r["connection"] is None for r in rows)
+    assert all(isinstance(r["commissioned_year"], int | None) for r in rows)
+    assert [r["plant_id"] for r in rows] == sorted(r["plant_id"] for r in rows)
+    assert rows[0]["as_of"] == "2026-09-01" and rows[0]["status"] == "operating"
+
+
+def test_api_export_is_optional(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_globe, "MIN_PLANTS", 1)
+    build_globe.build(str(SAMPLE), str(tmp_path / "web"))
+    assert not (tmp_path / "api").exists()
