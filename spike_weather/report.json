@@ -1,0 +1,112 @@
+{
+  "hosts": {
+    "https://ctuil.in/": "HTTP 200",
+    "https://grid-india.in/": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+    "https://report.grid-india.in/": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "https://cea.gov.in/": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "https://cercind.gov.in/": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+    "https://data.gov.in/": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "https://merit-india.in/": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "https://vidyutpravah.in/": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+  },
+  "run": "2026-12-12T06:00:00+00:00",
+  "steps_h": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48
+  ],
+  "grid": {
+    "lats": [
+      -90.0,
+      90.0,
+      721
+    ],
+    "lons": [
+      -180.0,
+      179.75,
+      1440
+    ]
+  },
+  "ranges": {
+    "ghi_max": 1262.1748046875,
+    "ghi_min": 0.0,
+    "t2m_c": [
+      -57.15995788574219,
+      46.12652587890625
+    ],
+    "ws100_max": 57.14358139038086
+  },
+  "factors": {
+    "rows": 16009,
+    "steps": 17,
+    "none_share": 0.412,
+    "bytes": 272153
+  },
+  "germany": [
+    {
+      "valid_at": "2026-12-12T09:00:00+00:00",
+      "solar": {
+        "our_cf": 0.063,
+        "plants_mw": 6771,
+        "actual_mw": 3939,
+        "installed_gw": 0,
+        "actual_cf": null
+      },
+      "wind": {
+        "our_cf": 0.468,
+        "plants_mw": 5059,
+        "actual_mw": 25595,
+        "installed_gw": 84.526,
+        "actual_cf": 0.303
+      }
+    },
+    {
+      "valid_at": "2026-12-12T12:00:00+00:00",
+      "solar": {
+        "our_cf": 0.138,
+        "plants_mw": 6771,
+        "actual_mw": 8754,
+        "installed_gw": 0,
+        "actual_cf": null
+      },
+      "wind": {
+        "our_cf": 0.327,
+        "plants_mw": 5059,
+        "actual_mw": 24710,
+        "installed_gw": 84.526,
+        "actual_cf": 0.292
+      }
+    },
+    {
+      "valid_at": "2026-12-12T15:00:00+00:00",
+      "solar": {
+        "our_cf": 0.014,
+        "plants_mw": 6771,
+        "actual_mw": 750,
+        "installed_gw": 0,
+        "actual_cf": null
+      },
+      "wind": {
+        "our_cf": 0.26,
+        "plants_mw": 5059,
+        "actual_mw": 27458,
+        "installed_gw": 84.526,
+        "actual_cf": 0.325
+      }
+    }
+  ]
+}
