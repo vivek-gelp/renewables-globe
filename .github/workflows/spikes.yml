@@ -51,6 +51,7 @@ jobs:
           git push -f origin "$B"
 
   grid:
+    if: ${{ startsWith(github.ref_name, 'spike/grid') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
