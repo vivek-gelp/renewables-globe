@@ -1,0 +1,1073 @@
+[
+  {
+    "url": "https://ctuil.in/uploads/assets/176011721061Website%20sheet_solar%20non%20solar%20margins_all.pdf",
+    "title": "176011721061Website sheet_solar non solar margins_all.pdf",
+    "kind": "other",
+    "sha256": "5b671cce7e91cad647a0f33928fea160105d915158dbbfca7f4033282f5c0560"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085687379Annex-A_Revised%20Key%20Considerations_A.pdf",
+    "title": "179085687379Annex-A_Revised Key Considerations_A.pdf",
+    "kind": "other",
+    "sha256": "1622d9020f4589a71f395510b9bbfb1056ed5191843ef53289faf338107bc9e1"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179491239580Annexure-B.pdf",
+    "title": "179491239580Annexure-B.pdf",
+    "kind": "other",
+    "sha256": "d80637adfc522a84017199e9d48e507a86620bf2b7cbb464f000ca8caaf7e799"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179491242381Annexure-C.pdf",
+    "title": "179491242381Annexure-C.pdf",
+    "kind": "annex-c",
+    "sha256": "cb7fba27fcdb69f4404c9745f4519f637766dedd3ca50c6a3c85b9cc4b24faad",
+    "as_of": "2026-11-16",
+    "rows": 101,
+    "checks": {
+      "ok": true,
+      "fields": {
+        "granted_solar_mw": {
+          "extracted": 287045.1,
+          "printed": 287045.0,
+          "diff": 0.1
+        },
+        "granted_nonsolar_mw": {
+          "extracted": 181905.3,
+          "printed": 181905.0,
+          "diff": 0.3
+        },
+        "margin_solar_mw": {
+          "extracted": 9163.3,
+          "printed": 9163.0,
+          "diff": 0.3
+        },
+        "margin_nonsolar_mw": {
+          "extracted": 87758.0,
+          "printed": 87758.0,
+          "diff": -0.0
+        }
+      }
+    }
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179482133356Annexure-D.pdf",
+    "title": "179482133356Annexure-D.pdf",
+    "kind": "other",
+    "sha256": "f3f3cbbc89dcee59d10eb2be00b932c05c30924e7db8d366227fe87736c2b693"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085662541Annex-B_Solar%20non%20solar%20margins_01102026_A.pdf",
+    "title": "179085662541Annex-B_Solar non solar margins_01102026_A.pdf",
+    "kind": "other",
+    "sha256": "f17f46cc3b7e6c85c454f130a687620dc94f8a49269e9f847e6b2a5ba925a59a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085665016Annex-C_Substation%20wise%20margins_01102026_A.pdf",
+    "title": "179085665016Annex-C_Substation wise margins_01102026_A.pdf",
+    "kind": "annex-c",
+    "sha256": "466c1091ebea578cf4a983706f12de756b6beee88bb08b1d2307b52fa9843d0f",
+    "as_of": "2026-10-01",
+    "rows": 102,
+    "checks": {
+      "ok": true,
+      "fields": {
+        "granted_solar_mw": {
+          "extracted": 276210.8,
+          "printed": 276211.0,
+          "diff": -0.2
+        },
+        "granted_nonsolar_mw": {
+          "extracted": 162045.0,
+          "printed": 162045.0,
+          "diff": 0.0
+        },
+        "margin_solar_mw": {
+          "extracted": 18097.6,
+          "printed": 18098.0,
+          "diff": -0.4
+        },
+        "margin_nonsolar_mw": {
+          "extracted": 116425.2,
+          "printed": 116425.0,
+          "diff": 0.2
+        }
+      }
+    }
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179085667517Annex-D_Solar%20non%20solar%20Thermal_01102026_A.pdf",
+    "title": "179085667517Annex-D_Solar non solar Thermal_01102026_A.pdf",
+    "kind": "other",
+    "sha256": "dec159c43559be255c46552d0f7400e47e85d138ef408276df11d680e88a304e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178662364754Approved_Annex-B-Entitiy%20wise%20conn%20and%20baywise%20margins.pdf",
+    "title": "178662364754Approved_Annex-B-Entitiy wise conn and baywise margins.pdf",
+    "kind": "other",
+    "sha256": "9c4dd7f11e1eff78e3eaa8c0cf6001ac4398f8b7bca5d43565198535643c3a22"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178662366461Approved_Annex-C_Substaion%20wise%20margins_13082026.pdf",
+    "title": "178662366461Approved_Annex-C_Substaion wise margins_13082026.pdf",
+    "kind": "annex-c",
+    "sha256": "7f83d9f79dbaeac7a45d7f1d26cedbcc88511d65635edcd90d5fd2fd30d28970",
+    "as_of": "2026-08-13",
+    "rows": 101,
+    "checks": {
+      "ok": true,
+      "fields": {
+        "granted_solar_mw": {
+          "extracted": 276134.0,
+          "printed": 276134.0,
+          "diff": -0.0
+        },
+        "granted_nonsolar_mw": {
+          "extracted": 162118.2,
+          "printed": 162118.0,
+          "diff": 0.2
+        },
+        "margin_solar_mw": {
+          "extracted": 22424.4,
+          "printed": 22424.0,
+          "diff": 0.4
+        },
+        "margin_nonsolar_mw": {
+          "extracted": 116988.0,
+          "printed": 116988.0,
+          "diff": 0.0
+        }
+      }
+    }
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178662368062Approved_Annex-D_Thermal%20RE_13082026.pdf",
+    "title": "178662368062Approved_Annex-D_Thermal RE_13082026.pdf",
+    "kind": "other",
+    "sha256": "888ed9b1679655e2ac940448a52d33969706b0999a3a7cbeee83b06228faacbd"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176011721061Website%20sheet_solar%20non%20solar%20margins_all.pdf",
+    "title": "176011721061Website sheet_solar non solar margins_all.pdf",
+    "kind": "coordinates",
+    "sha256": "5b671cce7e91cad647a0f33928fea160105d915158dbbfca7f4033282f5c0560"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179266950877Solapur%20PS%20Coordinates.pdf",
+    "title": "179266950877Solapur PS Coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "151996a8638d028d21042d24226849d743e2a0c302d2235012b53a19f495df3a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178669056775Lakadia-II%20Coordinates.pdf",
+    "title": "178669056775Lakadia-II Coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "2ae7acc6b99a0fc5b267b74bc2149eaacf3d642664135226a4f6a0a7672a5124"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178669058394Kalyanpur%20coordinates.pdf",
+    "title": "178669058394Kalyanpur coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "09575adb707e97f29111262238b4cec61831c89fb9bbd45ee4bd5a0519617baf"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178669059557Jamnagar%20Coordinates.pdf",
+    "title": "178669059557Jamnagar Coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "f04bf89b3a31867e5dab82b3e2c495dcf05a7b44263db06b7cb44552dbe8448d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178663596279Proposed%20coordinates%20of%20Bikaner-V%20PS.pdf",
+    "title": "178663596279Proposed coordinates of Bikaner-V PS.pdf",
+    "kind": "coordinates",
+    "sha256": "8a86520ff7655775cf2de00c79604a911d5543dfd0b6df04669c99ee1c1f7046"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/178663593275Proposed%20Coordinates%20of%20%20Pallu%20Ss.pdf",
+    "title": "178663593275Proposed Coordinates of  Pallu Ss.pdf",
+    "kind": "coordinates",
+    "sha256": "51e1d3303d0ec75309e179d50aed972b6d7e7b7feb25925e832edd0d05b43f1f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/177314040117Ananthapuaram-III%20PS%20substation%20coordinates.pdf",
+    "title": "177314040117Ananthapuaram-III PS substation coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "5ea3930c3f6b7eaa466e7b9b37204b5b4acf7885d396844ed3f588f8cbeddf77"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176978986102Tentative%20Coordinates%20Krishanagiri%20PS%20Substation.pdf",
+    "title": "176978986102Tentative Coordinates Krishanagiri PS Substation.pdf",
+    "kind": "coordinates",
+    "sha256": "37beaad2a084382601c34092b0fb44392591df6ae0a7edc555d5ae03ff46e005"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176978989206Tentative%20Coordinates%20for%20Pendurthy%20(Vizag)%20GH%20Ss.pdf",
+    "title": "176978989206Tentative Coordinates for Pendurthy (Vizag) GH Ss.pdf",
+    "kind": "coordinates",
+    "sha256": "f098b0b5078e160b1181d11a6c6004c31c2f9e8c3bf3ec90353894b6926e66f7"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/179066041133Kadapa-II%20PS%20substation%20coordinates.pdf",
+    "title": "179066041133Kadapa-II PS substation coordinates.pdf",
+    "kind": "coordinates",
+    "sha256": "64ccee2817d4ffbebc308d18676cb51ef482631c88b9c8f53fc7c369ded23930"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175931720504Allocation%20of%20bays%20Aug25_Approved.pdf",
+    "title": "175931720504Allocation of bays Aug25_Approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "3d6f6ea7cb29ffed2c20647c6aa06cf3ed239eb6256b7ffe5a3d02dda2a52f51"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175767739530Allocation%20of%20bays%20Jul'25_Approved.pdf",
+    "title": "175767739530Allocation of bays Jul'25_Approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "1147c44fbe9b1b38c423a454089fe8d1483dcc53af2ef34416ea3be5e15ee314"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175618519817Allocation%20of%20bays%20Jun'25.pdf",
+    "title": "175618519817Allocation of bays Jun'25.pdf",
+    "kind": "bay-allocation",
+    "sha256": "bd8ba5b0465f1696e8feb173d15717fa7357e52749a21c5f1f313ca9b7ef6d33"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175618512815Allocation%20of%20bays%20May'25.pdf",
+    "title": "175618512815Allocation of bays May'25.pdf",
+    "kind": "bay-allocation",
+    "sha256": "73b446d8537c9190c9865c041b84aa8cc3a6fa7aa7aae54d07c8de76407c9e84"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175136171111Allocation%20of%20bays%20Apr'25_R3.pdf",
+    "title": "175136171111Allocation of bays Apr'25_R3.pdf",
+    "kind": "bay-allocation",
+    "sha256": "85e70231f9db3c91d47e568a0a3494f93169a34b5f72990f98aa6da1940e900a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174644354946Allocation%20of%20bays%20Mar'25_R4.pdf",
+    "title": "174644354946Allocation of bays Mar'25_R4.pdf",
+    "kind": "bay-allocation",
+    "sha256": "e5bfacfbc4643c791500ada18625cfea97e3e9257250394c25193eb82437faba"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174644368967Allocation%20of%20bays%20Feb'25_R3.pdf",
+    "title": "174644368967Allocation of bays Feb'25_R3.pdf",
+    "kind": "bay-allocation",
+    "sha256": "c0fad071902073ba45c1d4749bfbb198bcdd67ae5034e61b52a99e17369841de"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174117463961Allocation%20of%20bays%20Jan'25_R2.pdf",
+    "title": "174117463961Allocation of bays Jan'25_R2.pdf",
+    "kind": "bay-allocation",
+    "sha256": "98628bcf350124ca2bef29282d22995bc228c3d9d531fed7742e7999229304a9"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174117461392Allocation%20of%20bays%20Dec'24_R2.pdf",
+    "title": "174117461392Allocation of bays Dec'24_R2.pdf",
+    "kind": "bay-allocation",
+    "sha256": "d79034405181cb3e10e0c556b29d5c7d68b0994014bd7c1d3c4b16e5672f6840"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173634258858Allocation%20of%20bays%20Nov'24.pdf",
+    "title": "173634258858Allocation of bays Nov'24.pdf",
+    "kind": "bay-allocation",
+    "sha256": "87a51096c4a49c14578583181f57a3fc5cc48bccc11a5cfe477aff890d97a34e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173634255849Allocation%20of%20bays%20Oct'24.pdf",
+    "title": "173634255849Allocation of bays Oct'24.pdf",
+    "kind": "bay-allocation",
+    "sha256": "e0c0fdf148b19a2cdd51f137bf9eb551aabca0f1e5102ec44155e33ccf170391"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172975385856Allocation%20of%20bays%20at%20ISTS%20as%20on%2030-09-2024%20(1).pdf",
+    "title": "172975385856Allocation of bays at ISTS as on 30-09-2024 (1).pdf",
+    "kind": "bay-allocation",
+    "sha256": "9793a8d9d410ecb78d2668bd6d6cb593cd0cb705ee978f4a1cb9ed1481fc1296"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172967836952Allocation%20of%20bays%20at%20ISTS%20as%20on%2031-08-2024.pdf",
+    "title": "172967836952Allocation of bays at ISTS as on 31-08-2024.pdf",
+    "kind": "bay-allocation",
+    "sha256": "349fe7ad64a25f7fd25cf0a6fdb8a2fe9f808ce8dc6b00a6ea92b07c0ca43b4e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172594509563Allocation%20of%20bays_Jul_24_R2.pdf",
+    "title": "172594509563Allocation of bays_Jul_24_R2.pdf",
+    "kind": "bay-allocation",
+    "sha256": "d95e92ec7a5e87e481b19303c2d8a8a1d493ae2b1af6126e842e1f379206fbc1"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172191741124Allocation%20of%20bays_Jun_24_approved.pdf",
+    "title": "172191741124Allocation of bays_Jun_24_approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "20953e1308cbd4b96e4f102a0d7eb7aec84aa5b04dc653cd5e71c535b612c9d4"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171923963286Allocation%20of%20bays_May%202024_R2.pdf",
+    "title": "171923963286Allocation of bays_May 2024_R2.pdf",
+    "kind": "bay-allocation",
+    "sha256": "c1455399bee6e1509828bf8a9818e30aee4c5bcb4333b3a391da6d9b2a231901"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171626627113Allocation%20of%20bays%20as%20on%2030042024.pdf",
+    "title": "171626627113Allocation of bays as on 30042024.pdf",
+    "kind": "bay-allocation",
+    "sha256": "8afef7388e8821a2e042c5658d467e735a89260c534a41d451b11f5c61296b1b"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171346001728Approved_Allocation%20of%20bays_Mar%202024.pdf",
+    "title": "171346001728Approved_Allocation of bays_Mar 2024.pdf",
+    "kind": "bay-allocation",
+    "sha256": "df012f9fc4fb60d1e1b271acdc972b51a60485e004f7691d085c00e37fafbd38"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171145026379Allocation%20of%20bays_Feb%202024_final.pdf",
+    "title": "171145026379Allocation of bays_Feb 2024_final.pdf",
+    "kind": "bay-allocation",
+    "sha256": "30f95127b564ee8ec4384deb2815042767b934d3053709252ba5f3375cbb32dd"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170868357751Approved_Allocation%20of%20bays_Jan%202024.pdf",
+    "title": "170868357751Approved_Allocation of bays_Jan 2024.pdf",
+    "kind": "bay-allocation",
+    "sha256": "90b9f0b220f205878204f44a29599d450b9eb77e44d65b7390e03e3a477f20dd"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170566460698Allocation%20of%20bays%20at%20ISTS-31122023_approved.pdf",
+    "title": "170566460698Allocation of bays at ISTS-31122023_approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "73d3eedd4ef78626a8532c85f7c6b15601559c38141edb869d22973029a26cd1"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170270067058Bay%20allocation%20as%20on%2030-11-2023.pdf",
+    "title": "170270067058Bay allocation as on 30-11-2023.pdf",
+    "kind": "bay-allocation",
+    "sha256": "2b39cc90d8f436a574c26aa73fe2d244d993dd215adbd3ea6104ce7b5de9d61b"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170034962454Allocation%20of%20bays%20at%20ISTS-Oct-23_final%20approved.pdf",
+    "title": "170034962454Allocation of bays at ISTS-Oct-23_final approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "228edf9129c4e5f9d434028fc70ed379c3301147cac4caa638a90623f4203ecc"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169765054166Allocation%20of%20bays%20at%20ISTS-Sep-2023_approved.pdf",
+    "title": "169765054166Allocation of bays at ISTS-Sep-2023_approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "bd7493698917d5aae0952277c3443190a10570b54921a8c75d5c6242a7de2c23"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169539936357Allocation%20of%20Bays_31082023_approved.pdf",
+    "title": "169539936357Allocation of Bays_31082023_approved.pdf",
+    "kind": "bay-allocation",
+    "sha256": "4f419717b7de7c9acf81038e25c45de4383f46b37c625d1423e410693c22bc74"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169339868707Status%20of%20Bay%20Allocation%2031.07.2023.pdf",
+    "title": "169339868707Status of Bay Allocation 31.07.2023.pdf",
+    "kind": "bay-allocation",
+    "sha256": "303d2ede517b55daa9354fba5e54aec57435f292550b66d05553891e477cfa17"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169052266210Status%20of%20allocation%20of%20bays-June.pdf",
+    "title": "169052266210Status of allocation of bays-June.pdf",
+    "kind": "bay-allocation",
+    "sha256": "09628c823d7b3f092fc31cfe5336ac293a0d9dd621c063db381e12319ec5f611"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169027955882Allocation%20of%20bays%20at%20ISTS%20SS-May'23-R1.pdf",
+    "title": "169027955882Allocation of bays at ISTS SS-May'23-R1.pdf",
+    "kind": "bay-allocation",
+    "sha256": "f8d127632ad4739e8941b54d347ce98b65f7063923afec5f5eeca064ec224e6e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168474121642Status%20of%20allocation%20of%20bays%2030042023.pdf",
+    "title": "168474121642Status of allocation of bays 30042023.pdf",
+    "kind": "bay-allocation",
+    "sha256": "f4fba28ef4372edcf6ae9a6341d90ee7e19502cb89655811eac02d1281ab3ab8"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168421690121Status%20of%20allocation%20of%20bays%20at%20ISTS%20substations%2031_03_2023.pdf",
+    "title": "168421690121Status of allocation of bays at ISTS substations 31_03_2023.pdf",
+    "kind": "bay-allocation",
+    "sha256": "a2878ab2f52c7d6c87f8ed81f442a895bba0127dc10954bc4827aef0f822fe33"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168479102066Status%20of%20allocation%20of%20bays%20as%20on%2031_03_2023-re.pdf",
+    "title": "168479102066Status of allocation of bays as on 31_03_2023-re.pdf",
+    "kind": "bay-allocation",
+    "sha256": "4327113203d98ac03b5f229afb5766ba68e5c2954eeea2f9f66c505bd23e8c02"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168421707485Status%20of%20allocation%20of%20bays%2028022023.pdf",
+    "title": "168421707485Status of allocation of bays 28022023.pdf",
+    "kind": "bay-allocation",
+    "sha256": "c43bfe6c38e4f22935bbf1af84d3fe30452ae3ace34ada636e70f8130828bb6f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168421712730Status%20of%20allocation%20of%20bays%2031_01_2023.pdf",
+    "title": "168421712730Status of allocation of bays 31_01_2023.pdf",
+    "kind": "bay-allocation",
+    "sha256": "e28d41d22fc5f8318d56d082a08943f6b23002031fbc9e6cb28ffb94f0ee67c2"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168480236519Status%20of%20Allocation%20of%20bays%20311222.pdf",
+    "title": "168480236519Status of Allocation of bays 311222.pdf",
+    "kind": "bay-allocation",
+    "sha256": "1f74c39fccd04e36295317318ecfc964aefeac11eaf75c98240e053640af0fdd"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167206193301Status%20of%20allocation%20of%20bays_30112022.pdf",
+    "title": "167206193301Status of allocation of bays_30112022.pdf",
+    "kind": "bay-allocation",
+    "sha256": "1ed3b9d0ea904ed0c870d04d7741fcd7628228121f818382461e3337e0f7eaed"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213384736Status%20of%20Allocation%20of%20bays%20311022.pdf",
+    "title": "167213384736Status of Allocation of bays 311022.pdf",
+    "kind": "bay-allocation",
+    "sha256": "b88455a2fa92e613943f81484afd970eb5693b5194b12197a1a990adb85339dc"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213390880Status%20of%20Allocation%20of%20bays_30092022.pdf",
+    "title": "167213390880Status of Allocation of bays_30092022.pdf",
+    "kind": "bay-allocation",
+    "sha256": "2de592e552ef425e024f1cfa889be0e2eb60e5473cad8ce1b6b67b2d9534af46"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213394541Status%20of%20allocation%20of%20bays_31082022.pdf",
+    "title": "167213394541Status of allocation of bays_31082022.pdf",
+    "kind": "bay-allocation",
+    "sha256": "1585c3e2183b3199a3275ca6e90746ced1b04e52a1d543f3cfdcd7eca38e946b"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213399798Status%20of%20Allocation%20of%20bays_310822%20(Bik-2).pdf",
+    "title": "167213399798Status of Allocation of bays_310822 (Bik-2).pdf",
+    "kind": "bay-allocation",
+    "sha256": "da4ca424a89541842360e02042233d69fb206731f13bc0b9466d38ac66b8abe3"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176415763298Summary%20Margin-31-08-2025_approved.pdf",
+    "title": "176415763298Summary Margin-31-08-2025_approved.pdf",
+    "kind": "summary",
+    "sha256": "f551f044465777afcd84469b6d98e9aa3feed6cec2bea959410eee37e9c9e9da"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176415769613Non%20RE%20SS%20Margin-31-08-2025_approved.pdf",
+    "title": "176415769613Non RE SS Margin-31-08-2025_approved.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "fb4a4f79d95110a7048422670e6d3002f70484086815a861d838415c9af0e554"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/176415766716RE%20SS%20Margin-31-08-2025_approved.pdf",
+    "title": "176415766716RE SS Margin-31-08-2025_approved.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "4d5cb52c944027242b08da0435504692491ac1c952f81a8d5095d9db52c56d27"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175975395359Summary%20Margin-31-07-2025_approved.pdf",
+    "title": "175975395359Summary Margin-31-07-2025_approved.pdf",
+    "kind": "summary",
+    "sha256": "fbec1ca97a283bd0bae766c807ec2e2cf6e34617538ba5d367dc3a2a8db32c7f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175975416641Non%20RE%20SS%20Margin-31-07-2025_approved.pdf",
+    "title": "175975416641Non RE SS Margin-31-07-2025_approved.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "d7f42ebed7361d6531b85c57924f941ddd462677e2a609404ef342721c351e68"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175975398586RE%20SS%20Margin-31-07-2025_approved.pdf",
+    "title": "175975398586RE SS Margin-31-07-2025_approved.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "797ab38686790b2d6bbfbdcfb7203a4723b5f8fb9baeba9367b04f0901256541"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175742187254Summary%20Margin-30-06-2025_final.pdf",
+    "title": "175742187254Summary Margin-30-06-2025_final.pdf",
+    "kind": "summary",
+    "sha256": "385638b992484cd4eedd7731336033d71935ec9e4a9b8268505bf3f64aa0eef2"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175742189372Non%20RE%20SS%20Margin_30-06-2025_final.pdf",
+    "title": "175742189372Non RE SS Margin_30-06-2025_final.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "82ff774775a2acb472d9a24f2b8d82e1b670f5ba60265c256a69eef83a81dc78"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175742184847RE%20SS%20Margin-30-06-2025_final.pdf",
+    "title": "175742184847RE SS Margin-30-06-2025_final.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "b51da647ae8afcf0665ab5b5bc46b0b90fa2417c30a2b97c9e33699d0c0de0d7"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175507681151Summary%20Margin_31-05-2025_final.pdf",
+    "title": "175507681151Summary Margin_31-05-2025_final.pdf",
+    "kind": "summary",
+    "sha256": "bd55458e5fca81dcf4f67478f85dd24d56873b9f443c8fbb5581e3d17b291ad2"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175507684337Non%20RE%20SS%20Margin_31-05-2025_final.pdf",
+    "title": "175507684337Non RE SS Margin_31-05-2025_final.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "8e4149187727574ddac651bcb135aa75b9f8a9c8a15bc5544541298672bb3877"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175507689534RE%20SS%20Margin_31-05-2025_final.pdf",
+    "title": "175507689534RE SS Margin_31-05-2025_final.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "ad171bc7b8e8d7e8a61b348e64b4f3a5213d3150d58e096cd1ec5ab91f5feeb9"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175186611211Summary%20Margin_30-04-2025_final.pdf",
+    "title": "175186611211Summary Margin_30-04-2025_final.pdf",
+    "kind": "summary",
+    "sha256": "435fa43d1b9787b98c7a3ff4c7d41e76120f040bd0890d695d00088f0459436c"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175186607706Non%20RE%20SS%20Margin_30-04-2025_final.pdf",
+    "title": "175186607706Non RE SS Margin_30-04-2025_final.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "07cce835e0e1bab062c8d3f467114912425d18619bced67c7eda697dfaac760a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/175186609524RE%20SS%20Margin_30-04-2025_final.pdf",
+    "title": "175186609524RE SS Margin_30-04-2025_final.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "04501dc528b203f7ae4de6c00ca20ee3d72179d01d46e7d47e39bd724b736d4d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174833066292Summary%20Margin_31-03-2025_final.pdf",
+    "title": "174833066292Summary Margin_31-03-2025_final.pdf",
+    "kind": "summary",
+    "sha256": "a1e10726e58ffa18ce15ff233947dc3505a2fbf58b76146f33a8e3365ca74b0e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174833058680Non%20RE%20SS%20Margin_31-03-2025_final.pdf",
+    "title": "174833058680Non RE SS Margin_31-03-2025_final.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "c466d10367ed83211e15cba69721e8c5672589fa232354e52c9f187927adcf82"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174833063691RE%20SS%20Margin_31-03-2025_final.pdf",
+    "title": "174833063691RE SS Margin_31-03-2025_final.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "d02604f760d73fa080e77c8a4cf5f370d20e91cae114536aa78f2a5dcb66e90d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174585875097Summary%20margin_28-02-2025.pdf",
+    "title": "174585875097Summary margin_28-02-2025.pdf",
+    "kind": "summary",
+    "sha256": "f24fc3bf46cf16a9ce1bc818a12f611054ec89a39257bb0b305281f02ab76732"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174585879446Non%20RE%20Ss_28-02-2025.pdf",
+    "title": "174585879446Non RE Ss_28-02-2025.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "2e926c6d93c287caa98c7a3d2399069edd1549c6fbf70232e22e55035b54c716"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174585870181RE%20Ss_28-02-2025.pdf",
+    "title": "174585870181RE Ss_28-02-2025.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "6698e36147be8a4c7f2b63329ddd51113c0b30348594625646e2ee257db5216d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174322843779Summary_31-01-2025_final.pdf",
+    "title": "174322843779Summary_31-01-2025_final.pdf",
+    "kind": "summary",
+    "sha256": "62c72c2cce5603450f0204c8969c9ee15c5257c11bed8960ae9d185cc3a04e04"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174322828489Non%20RE%20SS%20Margin_31-01-2025_final.pdf",
+    "title": "174322828489Non RE SS Margin_31-01-2025_final.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "b48d67b571733365b5ce2bddd48cc26723f12b247c2fafc9b1abfd58a981d0e7"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174322839089RE%20SS%20Margin_31-01-2025_final.pdf",
+    "title": "174322839089RE SS Margin_31-01-2025_final.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "06b3b280cea0291873999f878008dd29c5861808ba02d2905ffb4b8b7223a909"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174134355187Summary%20Margin_web-final_31-12-2024.pdf",
+    "title": "174134355187Summary Margin_web-final_31-12-2024.pdf",
+    "kind": "summary",
+    "sha256": "44ecc273482efe268b87a6c399c715635643548b03475cc24fa5fe433c9a7f1d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174134353496Non%20RE%20SS%20Margin_web_31-12-2024.pdf",
+    "title": "174134353496Non RE SS Margin_web_31-12-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "476a248a4bfd236e3a7cc56666d3602f578603380db9ab271bf99cab67bfdca5"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/174134357997RE%20SS%20Margin_web_31-12-2024.pdf",
+    "title": "174134357997RE SS Margin_web_31-12-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "9d19727ba142ae7351a878f880571b73dfdc441edb1918b9e1126e50a0654de8"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173694759686Summary%20Margin_30-11-2024.pdf",
+    "title": "173694759686Summary Margin_30-11-2024.pdf",
+    "kind": "summary",
+    "sha256": "7f019a815267e1a67a8ab49f5c1f4ad1e71c9d824df9ce952e80db2e38b5a53c"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173694761589Non%20RE%20SS%20Margin_30-11-2024.pdf",
+    "title": "173694761589Non RE SS Margin_30-11-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "8b21134484b7f1a5bc489ab4344233395391066211b73c6f13d90f6c4a3262f6"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173694757984RE%20SS%20Margin_30-11-2024.pdf",
+    "title": "173694757984RE SS Margin_30-11-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "547cc2a8232fdb16d3855be88ac7039fbb2397111d6b3f3230ba3e859a05f96c"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173579863392Summary%20Margin_31-10-2024.pdf",
+    "title": "173579863392Summary Margin_31-10-2024.pdf",
+    "kind": "summary",
+    "sha256": "87ef031319fdc607205e0e8cb447e82535971916e3cf7bfa72e2a41a36aa7321"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173579861100Non%20RE%20SS%20Margin_31-10-2024.pdf",
+    "title": "173579861100Non RE SS Margin_31-10-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "c7b45d3078c784dc51343830e4ff877cddea57cf0a7a6612b24a72707d4297e4"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173579857690RE%20SS%20Margin_31-10-2024.pdf",
+    "title": "173579857690RE SS Margin_31-10-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "a7935f7df78e3112290e226d6cf0e89e6cea7beaf55d2db763407d6a50ef410a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173039146108Summary%20Margin_30-09-2024.pdf",
+    "title": "173039146108Summary Margin_30-09-2024.pdf",
+    "kind": "summary",
+    "sha256": "ed9e1bd40765f7022816e5de957be0fd5601762ab685c64780860745527609f0"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173039140209Non%20RE%20SS%20Margin_30-09-2024.pdf",
+    "title": "173039140209Non RE SS Margin_30-09-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "338b46cd5104350f688293d74381bb57ca635226940485a98b4d18ba26790af3"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173039159992RE%20SS%20Margin_30-09-2024.pdf",
+    "title": "173039159992RE SS Margin_30-09-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "caf4031992dbf9dabb01fd2fe9ea935e4c0309a76c89d210ff618ebc6706b3a9"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173039143194Summary%20Margin_31-08-2024.pdf",
+    "title": "173039143194Summary Margin_31-08-2024.pdf",
+    "kind": "summary",
+    "sha256": "311ff8437f8fb8587617f6eded58e55ffa6aa1934080ea450a34bb49f1189d7c"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173039137191Non%20RE%20SS%20Margin_31-08-2024.pdf",
+    "title": "173039137191Non RE SS Margin_31-08-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "86d6f5fe006af9c4d01dec5d1bbcd39e41761f8dbaf6843a75ed5af66f32de77"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/173039155828RE%20SS%20Margin_31-08-2024.pdf",
+    "title": "173039155828RE SS Margin_31-08-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "dd1a987eb028881d157adae85d5a4b2ecb90ea29bac864564beace88deff168e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172637418673Summary%20Margin_31-07-2024.pdf",
+    "title": "172637418673Summary Margin_31-07-2024.pdf",
+    "kind": "summary",
+    "sha256": "34ca3d19afc5d829caee86d6cb21a861e16ce677ecfe887f47c700fb5d61ab4c"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172637413577Non%20RE%20SS%20Margin_31-07-2024.pdf",
+    "title": "172637413577Non RE SS Margin_31-07-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "f74ceb22e6b46a9689d1645b0665218000d084e80016f8fa8cdcabdb0109aa2f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172637408091RE%20SS%20Margin_31-07-2024.pdf",
+    "title": "172637408091RE SS Margin_31-07-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "fea2d5c597fdc4e22de4359d84f8df431017426d26f3960e148a25e1f0238b43"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172224767880Summary%20Margin_30-06-2024_R1.pdf",
+    "title": "172224767880Summary Margin_30-06-2024_R1.pdf",
+    "kind": "summary",
+    "sha256": "651991ef2320e5541c8b6d05784966a2fe4ceb6d9dd00437d5459becca5b6265"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172224764349Non%20RE%20SS%20Margin_30-06-2024.pdf",
+    "title": "172224764349Non RE SS Margin_30-06-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "b1fe7486350619e0949c204f3c59fe66badc73ec4725e09b39aeef8a22cf68b4"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172224761750RE%20SS%20Margin_30-06-2024_R1.pdf",
+    "title": "172224761750RE SS Margin_30-06-2024_R1.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "d5484a7f8b81a8d67519a7e85ff445eb7963668755a03d1295e81571c1bb2f07"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172191760034Summary%20Margin_30-06-2024.pdf",
+    "title": "172191760034Summary Margin_30-06-2024.pdf",
+    "kind": "summary",
+    "sha256": "c369f77954159f16457fa85b70b596a087168e24cbdb83b5f05df7b1e3156ccb"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172191746738Non%20RE%20SS%20Margin_30-06-2024.pdf",
+    "title": "172191746738Non RE SS Margin_30-06-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "b1fe7486350619e0949c204f3c59fe66badc73ec4725e09b39aeef8a22cf68b4"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/172191756630RE%20SS%20Margin_30-06-2024.pdf",
+    "title": "172191756630RE SS Margin_30-06-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "6a32567dccdbdc9d88174d4e44cc7121d4c14e57a9930f7ee6b0a244601bde86"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171923967875Summary%20Margin_31-05-2024_rev-3.pdf",
+    "title": "171923967875Summary Margin_31-05-2024_rev-3.pdf",
+    "kind": "summary",
+    "sha256": "dd57fa5c3a0557bd05bbcdf65fc7667d05304ec72b23eb542462cb2f0dbee1e6"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171923974577Non%20RE%20SS%20Margin_31-05-2024_rev-3.pdf",
+    "title": "171923974577Non RE SS Margin_31-05-2024_rev-3.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "373f6a734d6c40104dbd3aea704e1573208e006d9f411334a3c9c73a121215b6"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171923971610RE%20SS%20Margin_31-05-2024_rev-3.pdf",
+    "title": "171923971610RE SS Margin_31-05-2024_rev-3.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "b7033a73b9537c6103d0f32153cca5a96fa9833bab74178c2e47fb086ccff901"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171689734266RE%20SS%20Margin_30-04-2024_rev-1.pdf",
+    "title": "171689734266RE SS Margin_30-04-2024_rev-1.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "b143940a9e9a4780a05850354508bd9d2726d228e7aaec574bcd78abf69da57f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171618287586Summary%20Margin_30-04-2024.pdf",
+    "title": "171618287586Summary Margin_30-04-2024.pdf",
+    "kind": "summary",
+    "sha256": "a4d5dfb8ead552b1080792405f49f769bbead1bda1c7c039f73f8a748d2142c3"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171618283582Non%20RE%20SS%20Margin_30-04-2024.pdf",
+    "title": "171618283582Non RE SS Margin_30-04-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "c47f6226377b79a1960d6209fdd5dca99e14c30a706f9740d0ef385c9fc4d641"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171618293974RE%20SS%20Margin_30-04-2024.pdf",
+    "title": "171618293974RE SS Margin_30-04-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "b66c3345490e12902f106c6ddcd0af78224bae5213c49e7d8e86f042db391874"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171506128165Summary%20Margin_31-03-2024_R1.pdf",
+    "title": "171506128165Summary Margin_31-03-2024_R1.pdf",
+    "kind": "summary",
+    "sha256": "7faabfdb59facb5953e37ed56efd209385010a9e006bf45a03dd53c7b29b88f8"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171506119999Approved_Non%20RE%20SS%20Margin_31-03-2024.pdf",
+    "title": "171506119999Approved_Non RE SS Margin_31-03-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "baf5653fee8b08edfe59801566c6bcb4a79ca289b6acad5f339be01f0d6b4733"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171506124841RE%20SS%20Margin_31-03-2024_R1.pdf",
+    "title": "171506124841RE SS Margin_31-03-2024_R1.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "647f92b906cbe23532d9a427984f885ade28e33f32466f10f8797bb3181e62a0"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171346039687Approved_Summary%20Margin_31-03-2024%20for%20approval.pdf",
+    "title": "171346039687Approved_Summary Margin_31-03-2024 for approval.pdf",
+    "kind": "summary",
+    "sha256": "f1644ccb55444a10ad84954485f8c2766142a683ff357ec31a9a4586c1d9c1d6"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171346035379Approved_Non%20RE%20SS%20Margin_31-03-2024.pdf",
+    "title": "171346035379Approved_Non RE SS Margin_31-03-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171346037802Approved_RE%20SS%20Margin_31-03-2024.pdf",
+    "title": "171346037802Approved_RE SS Margin_31-03-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "bd1524b703979cbfd25e0ce09ae8cd88e442765b36f053f01f1b4cda2d65986a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171145074998Summary%20Margin_29-02-2024_approved.pdf",
+    "title": "171145074998Summary Margin_29-02-2024_approved.pdf",
+    "kind": "summary",
+    "sha256": "c77daa59b97e2b91c39af905b174f1af6deec861259bb2ff43a452871c220632"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171145071355Non%20RE%20SS%20Margin_29-02-2024_approved.pdf",
+    "title": "171145071355Non RE SS Margin_29-02-2024_approved.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "4fbfd2d2b943fab4269c614da914fee08c4492a90b56b9160a9b2a98ca0e847a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/171145073128RE%20SS%20Margin_29-02-2024_approved.pdf",
+    "title": "171145073128RE SS Margin_29-02-2024_approved.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "bbd7f7bc3e503631a6006884bdea2b82c3140d2dac21b8aea57a33f365b6a22e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170868891452Summary%20of%20margin%20available_31-01-2024.pdf",
+    "title": "170868891452Summary of margin available_31-01-2024.pdf",
+    "kind": "summary",
+    "sha256": "f2db1522a33dc7724a3342a84db00a039480f18b74d831c042400ade0435cb25"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170868880668RE%20Margin%20at%20Non%20RE%20SS_31-01-2024.pdf",
+    "title": "170868880668RE Margin at Non RE SS_31-01-2024.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "48beb256ba7e1890387de6e016d53a5889d988fd22f7a2acf6720f053dbcc171"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170868492749Cluster%20Wise%20RE%20SS%20Margin_31-01-2024.pdf",
+    "title": "170868492749Cluster Wise RE SS Margin_31-01-2024.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "fdb1f044e2cdaf84379201c836014933d0d90e950d674110caffa3afcc2d52eb"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170566468068Margins%20in%20ISTS_Summary_31-12-2023_approved.pdf",
+    "title": "170566468068Margins in ISTS_Summary_31-12-2023_approved.pdf",
+    "kind": "summary",
+    "sha256": "f3fb4e91a42ae1f7e7a260994cf30db51d9439da98477c26c47f23eb292df01f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170566478408Non%20RE%20SS%20margins_31-12-2023_approved.pdf",
+    "title": "170566478408Non RE SS margins_31-12-2023_approved.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "49cf1a87d420051e60a0fb0a2c0899ca30934e12ab46f489b8bf4827f5a0e824"
+  },
+  {
+    "url": "https://ctuil.in/uploads/assets/170566483125RE%20SS%20Margin_31-12-2023_approved.pdf",
+    "title": "170566483125RE SS Margin_31-12-2023_approved.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "94b4d3870b7e6810c9171090310580b2c140da2434a9673d6b45e2603c848a84"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170270033669Summary_30-11-2023.pdf",
+    "title": "170270033669Summary_30-11-2023.pdf",
+    "kind": "summary",
+    "sha256": "c286f9584f35366f1960f217b5a86d879369c20c21317f5bd2dddb806350194e"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170270015365RE%20Margin%20at%20Non%20RE%20SS_30-11-2023.pdf",
+    "title": "170270015365RE Margin at Non RE SS_30-11-2023.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "7c78a6bbdee548feacefa8d79c626f4402df088941b71e5382b1da081e090176"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170269971269Cluster%20Wise%20RE%20SS%20Margin_30-11-2023.pdf",
+    "title": "170269971269Cluster Wise RE SS Margin_30-11-2023.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "d17ad5adbaf7dc24bc58e20cdc60eae751960ca1ed2d023300ada7eefdff6211"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170035029051Summary_31-10-2023.pdf",
+    "title": "170035029051Summary_31-10-2023.pdf",
+    "kind": "summary",
+    "sha256": "80e73f775d78daf425db986a104fcdf682501083edbf28c2f006ba6b7e3a111f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170035020800RE%20Margin%20at%20Non%20RE%20SS_31-10-2023.pdf",
+    "title": "170035020800RE Margin at Non RE SS_31-10-2023.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "d4d2bd5dfa5493e15648fdd48e5da808c389098b467200e9e858c20195262244"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/170035003016Cluster%20Wise%20RE%20SS%20Margin_31-10-2023.pdf",
+    "title": "170035003016Cluster Wise RE SS Margin_31-10-2023.pdf",
+    "kind": "re-ss-margin",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169765039702Summary_30-09-2023_approved.pdf",
+    "title": "169765039702Summary_30-09-2023_approved.pdf",
+    "kind": "summary",
+    "sha256": "b16f43a4fe1195cb071432163cfd0b7393672d56b0752440211cbdd817f4edfd"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169765032847RE%20Margin%20at%20Non%20RE%20SS_30-09-2023_approved.pdf",
+    "title": "169765032847RE Margin at Non RE SS_30-09-2023_approved.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "3cd044452abd835cf02993670814bea913998f130a02574d267dd425f7dae637"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169765022844Cluster%20Wise%20RE%20SS%20Margin_30-09-2023_approved.pdf",
+    "title": "169765022844Cluster Wise RE SS Margin_30-09-2023_approved.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "e29dc2697892843f2a638dc5d766307a0771719333a3f39aad60bd2f623f57a0"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169540014121Summary_31-08-2023_approved.pdf",
+    "title": "169540014121Summary_31-08-2023_approved.pdf",
+    "kind": "summary",
+    "sha256": "af75a475987d665ec19317d9d5e055b2fc0531664372105d98dbb724a5bcd88f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169540001316RE%20Margin%20at%20Non%20RE%20SS_31-08-2023_approved.pdf",
+    "title": "169540001316RE Margin at Non RE SS_31-08-2023_approved.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "ebc60c93b425ad6b90773edb3fbd0b150266b826cc3cc7fdc27e32f293d26b5d"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169539978899Cluster%20Wise%20RE%20SS%20Margin_31-08-2023_approved.pdf",
+    "title": "169539978899Cluster Wise RE SS Margin_31-08-2023_approved.pdf",
+    "kind": "re-ss-margin",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169346364702Summary%2031.07.2023.pdf",
+    "title": "169346364702Summary 31.07.2023.pdf",
+    "kind": "summary",
+    "sha256": "e26a5b2febb89f532599a8faec493a08d1e379d44294aa3f402ebb8563cf8f2b"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169346370722RE%20Margin%20at%20Non%20RE%20SS.pdf",
+    "title": "169346370722RE Margin at Non RE SS.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "6c38bb37ecf715f72978d99ed0d6c3bf839126af3101f3cdeb18a17b4d3e0fc7"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169346358771Cluster%20wise%20RE%20Ss%2031.07.2023.pdf",
+    "title": "169346358771Cluster wise RE Ss 31.07.2023.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "67f3a2f1eaefe641c35fe5fbb560e0af91fe03e348ad3cc425ec4961cd8d4fd5"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169052436561Summary%20Connectivity%20-%2030%20June%2023.pdf",
+    "title": "169052436561Summary Connectivity - 30 June 23.pdf",
+    "kind": "summary",
+    "sha256": "f211d41c85ecdf8a43f03fe56d7d4f5dcf3e735f13d4af7ebcdd3831926c084b"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169052395822RE%20margin%20at%20Non%20RE%20-%2030%20June%2023.pdf",
+    "title": "169052395822RE margin at Non RE - 30 June 23.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "a7405f931e308826504e43841b79f24b9006b552bf7464a726dcf2e2e4fd0367"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169052441496Cluster%20wise%20RE%20SS%20-%2030%20June%2023.pdf",
+    "title": "169052441496Cluster wise RE SS - 30 June 23.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "51a2711884aef375ee2915f3fd9ebab42acfe9a6d2337b03f96beac750fb6d2a"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169027983543Summary_31-05-2023-ver1.pdf",
+    "title": "169027983543Summary_31-05-2023-ver1.pdf",
+    "kind": "summary",
+    "sha256": "08648f74868d6ae434012889d7b1b89a49884cce6f489c7f217be4dbbdf0ab59"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169027989810RE%20Margin%20at%20Non%20RE%20SS_31-05-2023-ver1.pdf",
+    "title": "169027989810RE Margin at Non RE SS_31-05-2023-ver1.pdf",
+    "kind": "non-re-ss-margin",
+    "sha256": "6305fca86ac1165708183eb4375571efec18c23face67928306345811d219263"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/169027994538Cluster%20Wise%20RE%20SS%20Margin_31-05-2023.pdf",
+    "title": "169027994538Cluster Wise RE SS Margin_31-05-2023.pdf",
+    "kind": "re-ss-margin",
+    "sha256": "2c03b2b061fcd36a68498d60f0cf3f2d6be7c582912fce773e59a5b07fd03411"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168570089305Summary%20of%20Available%20Margins_final_as%20on%2015052023.pdf",
+    "title": "168570089305Summary of Available Margins_final_as on 15052023.pdf",
+    "kind": "summary",
+    "sha256": "078d06ef9e8d0f1030e4d232df078783ef1c1ffdab6f183265b8820ffdf6a77b"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168570096330Status%20of%20margins%20available%20at%20existing%20ISTS-15052023_rev-2.pdf",
+    "title": "168570096330Status of margins available at existing ISTS-15052023_rev-2.pdf",
+    "kind": "status-margins",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168570099302Available%20Margins_final_as%20on%2015052023.pdf",
+    "title": "168570099302Available Margins_final_as on 15052023.pdf",
+    "kind": "other",
+    "sha256": "9e3f9602d57f68a357c1d107b08e628823dc844edf20e24e3b502eaf34c686f2"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168491138479Status%20of%20margins%20available%20at%20existing%20ISTS%20Ss_30-04-2023_final.pdf",
+    "title": "168491138479Status of margins available at existing ISTS Ss_30-04-2023_final.pdf",
+    "kind": "status-margins",
+    "sha256": "8cf673c4183bec7372c1a422decb4555a2fea6ab9d40a97f9988cfb43c5e873f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168480820038Status%20of%20margins%2031_03_2023.pdf",
+    "title": "168480820038Status of margins 31_03_2023.pdf",
+    "kind": "status-margins",
+    "sha256": "67b311c9d8bb22e3ffe98c5a5030098315e32e64f6911785978672e5014c96d8"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168414620966Status%20of%20margins_28022023.pdf",
+    "title": "168414620966Status of margins_28022023.pdf",
+    "kind": "status-margins",
+    "sha256": "fd0c0b945ef33445335c04e172eda50140cbfbead861ed6232503872dd1381c9"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/168414698557Status%20of%20margins%2031_01_2023.pdf",
+    "title": "168414698557Status of margins 31_01_2023.pdf",
+    "kind": "status-margins",
+    "sha256": "b839eef086b5f54bab764f76b9953bebe22235d1e00d2b0a1508b408a7667b82"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167412426456Status%20of%20margins%20available%20at%20existing%20ISTS_31-12-2022_final_new.pdf",
+    "title": "167412426456Status of margins available at existing ISTS_31-12-2022_final_new.pdf",
+    "kind": "status-margins",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167206180294Status%20of%20margins%20available%20at%20Existing%20ISTS_30-11-2022_Rev.pdf",
+    "title": "167206180294Status of margins available at Existing ISTS_30-11-2022_Rev.pdf",
+    "kind": "status-margins",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213350903Status%20of%20Margins%20311022.pdf",
+    "title": "167213350903Status of Margins 311022.pdf",
+    "kind": "status-margins",
+    "sha256": "cf49cf17154431ffc3f294b98e497be821b982ef8f5fc42e1bfd1087257acf75"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213354761Status%20of%20Margins%2030_09_2022.pdf",
+    "title": "167213354761Status of Margins 30_09_2022.pdf",
+    "kind": "status-margins",
+    "sha256": "1cce649baa7cb9be256a2ecba2f00fbfb88c77cd22e99278cada394b20003d4f"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213363148Status%20of%20margins_310822%20(Bik-2).pdf",
+    "title": "167213363148Status of margins_310822 (Bik-2).pdf",
+    "kind": "status-margins",
+    "sha256": "4a8f928111003b551599005ebea7563c5d25988d1f523e2bb314cc8fa9c65ee9"
+  },
+  {
+    "url": "https://ctuil.in/uploads/renewable_energy/167213358289Status%20of%20margins_31082022.pdf",
+    "title": "167213358289Status of margins_31082022.pdf",
+    "kind": "status-margins",
+    "sha256": "5a0679032f67dff2a020c4d85579361b66ceb4b3ff01e6db8e7cd0d7deb5b045"
+  }
+]
