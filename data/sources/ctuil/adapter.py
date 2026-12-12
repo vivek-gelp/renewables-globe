@@ -86,7 +86,7 @@ def archive(doc: dict, raw_dir: str | Path) -> dict:
     """Download one PDF untouched, store by sha256, write a manifest next to it. Safe to re-run."""
     raw_dir = Path(raw_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(urllib.request.Request(doc["url"], headers=UA), timeout=120) as r:
+    with urllib.request.urlopen(urllib.request.Request(doc["url"], headers=UA), timeout=60) as r:
         body = r.read()
     if not body.startswith(b"%PDF"):
         raise ValueError(f"not a PDF: {doc['url']}")

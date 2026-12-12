@@ -12,6 +12,7 @@ jobs:
   ctuil:
     if: ${{ !startsWith(github.ref_name, 'spike/grid') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
