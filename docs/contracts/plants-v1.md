@@ -46,5 +46,8 @@ The MCP server at `POST {GLOBE_API_URL}/mcp` (Streamable HTTP, JSON replies, no 
 ```
 Field meanings and allowed values are those of the `plants` table in `data/schema/001_base.sql`: `country_code` ISO 3166-1 alpha-3, `state_code` ISO 3166-2 or null, `technology` one of solar, wind, hydro, storage, geothermal, biomass, other, `connection` one of ists, state, distribution or null. Unknown numbers are null, never 0.
 
+## Changes inside v1
+- 12 Dec 2026: `state_code` follows ISO 3166-2:IN as updated on 23 Nov 2023. Telangana is `IN-TS` (was `IN-TG`), Odisha `IN-OD` (was `IN-OR`), Chhattisgarh `IN-CG` (was `IN-CT`), Uttarakhand `IN-UK` (was `IN-UT`). Every Indian state and union territory now has its code, so plants in Delhi, Goa, the north-east and the union territories now carry a `state_code` where they had null. A consumer that stored the old codes must map them; a join on the old codes finds nothing.
+
 ## Not in v1
 Live estimated output, grid and substation data, and weather. Each gets its own contract when a consumer needs it.

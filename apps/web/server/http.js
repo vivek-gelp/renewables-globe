@@ -35,7 +35,13 @@ export function queryOf(req) {
     q[k] = v;
   }
   const m = u.pathname.match(/\/v1\/plants\/([^/]+)$/);
-  if (m) q.id = decodeURIComponent(m[1]);
+  if (m) {
+    try {
+      q.id = decodeURIComponent(m[1]);
+    } catch {
+      throw new BadRequest('plant_id is not a valid URL path segment');
+    }
+  }
   return q;
 }
 

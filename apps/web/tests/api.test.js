@@ -138,6 +138,7 @@ test('HTTP: /v1/plants/{id} 200 and 404, list with filters, 400 on bad input, CO
   assert.equal(one.headers['access-control-allow-origin'], '*');
   assert.equal((await call(h, { url: `/api/plants?id=${id}` })).json.plants[0].plant_id, id);
   assert.equal((await call(h, { url: '/v1/plants/pl_000000000000' })).status, 404);
+  assert.equal((await call(h, { url: '/v1/plants/%E0%A4' })).status, 400); // malformed percent-escape
   const list = await call(h, { url: `/v1/plants?near=${BHADLA}&radius_km=25&limit=2` });
   assert.equal(list.json.contract, 'plants/v1');
   assert.equal(list.json.plants.length, 2);

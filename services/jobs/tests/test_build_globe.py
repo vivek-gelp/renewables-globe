@@ -106,7 +106,7 @@ def test_api_export_matches_served_plants_and_contract(tmp_path):
     foreign = [r for r in rows if r["country_code"] != "IND"]
     assert not build_globe.inside_india([r["lat"] for r in foreign], [r["lon"] for r in foreign]).any()
     states = {r["state_code"] for r in rows if r["state_code"]}
-    assert {"IN-TS", "IN-OD", "IN-CG", "IN-RJ"} <= states and not {"IN-TG", "IN-OR", "IN-CT"} & states
+    assert {"IN-TS", "IN-OD", "IN-CG", "IN-UK", "IN-RJ"} <= states and not {"IN-TG", "IN-OR", "IN-CT", "IN-UT"} & states
     # unknowns are null, never NaN or 0; ids sorted so pages are stable
     for r in rows[:2000]:
         for k, v in r.items():
