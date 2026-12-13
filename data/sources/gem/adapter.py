@@ -3,7 +3,7 @@
 Licence: CC BY 4.0, per the release's own About sheet (September 2026 release, checked 10 Dec 2026).
 Exception: rows whose "Other IDs (unit/phase)" carry a TZ ID come from TransitionZero's Solar Asset
 Mapper, which is CC BY-NC 4.0. They are dropped in `extract`, because the globe is the front of a paid
-product. See docs/decisions/2026-12-10-setup.md.
+product. See docs/decisions/2026-12-10-milestone-2-weather.md and 2026-12-10-gem-plants.md.
 
 The release is an XLSX behind a form on globalenergymonitor.org, so it cannot be fetched by a job.
 Flow: raw XLSX (kept untouched in project files, sha256 below) -> `extract` -> cleaned CSV committed in

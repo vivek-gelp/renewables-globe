@@ -1,7 +1,20 @@
 # renewables-globe
 
-Free live globe of the world's renewable plants, and the paid India grid-readiness layer behind it.
+Free live globe of the world's renewable plants, and the paid India grid-readiness layer behind it. Live at https://renewables-globe.vercel.app, with an API and MCP server for other products (`docs/contracts/`).
 
-- What we are building and why: `docs/spec.md` (version 1), `ideas/` (validation dossiers).
-- How the code is laid out and the rules: `CLAUDE.md`, `docs/architecture.md`.
-- How it grows: `docs/scale.md`. Decisions: `docs/decisions/`. Data sources and licences: `shared-sources.md`.
+Start with `docs/spec.md` (what version 1 is), then `CLAUDE.md` (folder rules, how to run and test). Every folder below has a README with the same eight headings.
+
+| Folder | What is in it |
+|---|---|
+| `data/sources/` | one adapter per outside source (GEM, GPPD, CTUIL, OSM, ECMWF): fetch, parse, validate, samples, tests |
+| `data/registry/` | the source register (which websites publish what, per country) |
+| `data/schema/` | database tables and migrations (Supabase, not live yet) |
+| `layers/` | one folder per map layer: plants, grid, India substations, weather |
+| `features/` | product features with an on/off switch: live output estimate, grid readiness |
+| `apps/web/` | the site: `src/` (globe page), `api/` + `server/` (API and MCP), `scripts/` (build, smoke, local API) |
+| `services/jobs/` | live jobs, one folder each, run on every deploy or on a schedule |
+| `services/research/` | one-off spikes and studies, run in GitHub Actions |
+| `shared/py/` | ids and country codes used across tiers |
+| `scripts/` | CI checks (READMEs, import rules) and fixture generators |
+| `infra/` | hosting notes |
+| `docs/` | spec, architecture, scale plan, decisions (one file each), contracts, validation dossiers (`docs/dossier/`) |

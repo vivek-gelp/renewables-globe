@@ -1,7 +1,7 @@
 """Load, validate and query the source register (sources.csv).
 
 The register lists websites, per country, that publish grid and renewable plant data. It is
-hand-curated: the weekly scan (services/jobs/scan_sources.py) only proposes candidates and records
+hand-curated: the weekly scan (services/jobs/scan_sources) only proposes candidates and records
 whether each URL still answers; a person moves a row into sources.csv.
 """
 from __future__ import annotations

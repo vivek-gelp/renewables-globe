@@ -3,15 +3,16 @@ import sys
 from pathlib import Path
 
 REQUIRED = ["Purpose", "Inputs", "Outputs", "How to run and test", "Depends on", "How it fails", "Data freshness", "Owner and status"]
-PARENTS = ["data/sources", "layers", "features", "apps", "services", "shared"]
+PARENTS = ["data/sources", "layers", "features", "apps", "apps/web", "apps/web/src", "services", "services/jobs", "services/research", "shared"]
 SINGLE = ["data/schema", "data/registry", "infra"]
-SKIP = {"tests", "samples", "__pycache__", "node_modules", "dist", "public", "src"}
+# sample and fixture folders hold data, not code; their READMEs list provenance only
+SKIP = {"tests", "samples", "fixtures", "__pycache__", "node_modules", "dist", "public", "scripts", "api-data"}
 
 
 def units(root: Path):
     for p in PARENTS:
         for d in sorted((root / p).iterdir()):
-            if d.is_dir() and d.name not in SKIP:
+            if d.is_dir() and d.name not in SKIP and not d.name.startswith("."):
                 yield d
     for s in SINGLE:
         yield root / s

@@ -1,5 +1,5 @@
 // plants/v1 queries (docs/contracts/plants-v1.md). Pure functions over the columnar file that
-// services/jobs/build_globe.py writes (--api-out); no I/O here, so tests run on a fixture.
+// services/jobs/build_globe writes (--api-out); no I/O here, so tests run on a fixture.
 
 export const CONTRACT = 'plants/v1';
 export const MAX_LIMIT = 1000;

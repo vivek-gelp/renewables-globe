@@ -6,7 +6,7 @@ The globe web app: MapLibre globe with plants coloured by technology and lit by 
 
 ## Inputs
 
-`public/data/plants.geojson` and `public/data/meta.json` built by `services/jobs/build_globe.py`; country outlines in `src/data/`. The clear-sky estimate for the current hour is computed in the browser (`src/clearsky.js`) and refreshed as the hour turns.
+`public/data/plants.geojson` and `public/data/meta.json` built by `services/jobs/build_globe`; country outlines in `src/data/`. The clear-sky estimate for the current hour is computed in the browser (`src/clearsky.js`) and refreshed as the hour turns.
 
 ## Outputs
 

@@ -1,0 +1,8 @@
+# Live API and MCP instead of copies (12 Dec 2026)
+
+- Vivek, 12 Dec 2026: "Why do we need copies of the data? Can we not share the data through a API or MCP?", then "Yes do that". Rule: one owner per dataset, served to other products by API or MCP, no duplicate downloads. The globe owns plants and the source register, so it serves `plants/v1` and `sources/v1` now instead of in milestone 4.
+- No database is needed for this: the build writes the served records (`plants_v1.json.gz`, 3.5 MB) and the functions in `apps/web/api` query them in memory. The Supabase project waits on Vivek's choice (two free projects used); milestone 4's substation history still needs it. Move plants into Postgres when a filter we need is too slow in memory or records change between deploys.
+- Functions live in the web project (`apps/web/api`, query code in `apps/web/server`) because the Vercel project's root is `apps/web`; a second Vercel project would add deployments against the shared 100-a-day limit.
+- No auth and no rate limit while everything served is public and free. Paid India layers must not be added to these routes without auth.
+- Other products (forecasting, Plant Ledger, paper trading) read these routes and send new sources back as rows for `data/registry/sources.csv` in a pull request here.
+- Indian state codes follow ISO 3166-2:IN as updated 23 Nov 2023: Telangana IN-TS, Odisha IN-OD, Chhattisgarh IN-CG, Uttarakhand IN-UK (were IN-TG, IN-OR, IN-CT, IN-UT), and all 36 states and union territories are mapped (before: 22). The GEM cleaned extract was regenerated from the same pinned workbook: 188 plants changed code, and 2,155 of 2,156 Indian plants now have a state code (before: 2,102). Consumers were told; the change is noted in docs/contracts/plants-v1.md.

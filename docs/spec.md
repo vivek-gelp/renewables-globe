@@ -1,6 +1,6 @@
 # Version 1 spec (gate 7)
 
-Combined from the dossiers `ideas/renewables-globe/v1.md`, `ideas/grid-availability-map/brief.md` and `ideas/site-selection-map/v1.md`. Scope changes edit this file first.
+Combined from the dossiers `docs/dossier/ideas/renewables-globe/v1.md`, `docs/dossier/ideas/grid-availability-map/brief.md` and `docs/dossier/ideas/site-selection-map/v1.md`. Scope changes edit this file first.
 
 ## In
 1. **Free globe.** Every solar, wind and hydro plant we can source (WRI GPPD now, GEM once its licence is confirmed), India transmission lines and substations from OSM, and the estimated output this hour for every solar and wind plant from ECMWF open data. Source, licence and record date on every plant. Country totals compared daily with Grid-India (India) and Energy-Charts (Germany).
@@ -27,7 +27,7 @@ Site selection (version 1.1, states in this order: Tamil Nadu, Andhra Pradesh, G
 | 1 | (PR 2) CTUIL: archive all margin PDFs since 2022 -> parse the Aug 2025 summary and 13 Aug 2026 Annex-C -> totals check -> match 90% to coordinates -> one readiness card on the globe | Totals check report, match rate, card on preview | 3 |
 | 2 | (PR 4) ECMWF 3-hourly weather factors -> browser estimate for every solar and wind plant -> daily capacity-factor check against Energy-Charts (Germany; India once a reachable source exists) | Accuracy table for 3 days on branch checks/accuracy | 2 |
 | 3 | OSM India lines and substations on the globe; substation click opens readiness card (PR 7: 22,895 lines and 3,069 substations at 220 kV+, 37 of 101 CTUIL substations linked; PoK and Aksai Chin grid hidden) | Preview | 1 |
-| 4 | All ISTS substations with history chart, MW and hour inputs, data into Supabase. (API and MCP for plants and sources moved forward, 12 Dec: `/v1/plants`, `/v1/sources`, `/mcp`) | Preview | 3 |
+| 4 | (PR 11) All ISTS substations in the latest declaration (101) with margin history since Dec 2023 (21 monthly files matching CTUIL's totals, then the Aug 2026+ declarations), MW and hour-type inputs judged in the browser. API and MCP for plants and sources moved forward (PR 10). Not yet: Supabase (waits on Vivek's plan choice), 2022 to Nov 2023 files (other layout) | Preview | 3 |
 | 5 | Sign-in, watch, email on change | Test alert email | 2 |
 | 6 | Launch checklist: licences shown, dates shown, error tracking, analytics, report-wrong-data | Checklist ticked | 1 |
 | 1.1 | Site selection, one state | separate spec update | 5+ |
