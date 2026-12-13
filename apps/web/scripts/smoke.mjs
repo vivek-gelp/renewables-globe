@@ -45,7 +45,8 @@ if (hasReadiness) {
   console.log(`readiness ok: ${small} substations fit 1 MW, ${big} fit 2000 MW, ${charts} history charts`);
   // watch (milestone 5): the changes list shows, and a watched card survives a reload
   const changes = await page.evaluate(() => !!document.querySelector('#readiness .changes'));
-  const served = await page.evaluate(() => fetch('/data/changes.json').then((r) => r.ok));
+  // a dev server answers unknown paths with index.html, so "served" means it parses as the changes document
+  const served = await page.evaluate(() => fetch('/data/changes.json').then((r) => r.json()).then((j) => Array.isArray(j.events)).catch(() => false));
   if (served && !changes) { console.error('changes.json is served but the changes list is missing'); process.exit(1); }
   const first = await page.getAttribute('#readiness [data-watch]', 'data-watch');
   await page.click('#readiness [data-watch]');
