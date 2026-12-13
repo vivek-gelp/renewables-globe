@@ -1,13 +1,14 @@
 // Pure helpers, tested in tests/format.test.js
 
+// Plant dots on the light steel map (DESIGN.md): marks only, each 3:1 or more on land #eef1f4
 export const TECH_COLORS = {
-  solar: '#ffb703',
-  wind: '#4cc9f0',
-  hydro: '#4361ee',
-  storage: '#c77dff',
-  geothermal: '#f15bb5',
-  biomass: '#80b918',
-  other: '#adb5bd',
+  solar: '#c25e0c',
+  wind: '#1f5fa6',
+  hydro: '#0e7c7b',
+  storage: '#7b3fbf',
+  geothermal: '#b0306a',
+  biomass: '#4d7a12',
+  other: '#6d747a',
 };
 
 export function mw(v) {
