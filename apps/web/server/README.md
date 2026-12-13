@@ -4,6 +4,8 @@
 
 Serves what the globe owns to other products, live, so no product keeps its own copy (Vivek, 12 Dec 2026): plant records under `plants/v1` (`docs/contracts/plants-v1.md`), the source register under `sources/v1` (`docs/contracts/sources-v1.md`), and an MCP server with tools `get_plant`, `find_plants` and `find_sources`.
 
+`clientError.js` checks and trims browser error reports (message, script file name, line, page path; nothing personal) for `/api/client-error`, which logs one line each and answers 204.
+
 ## Inputs
 
 `apps/web/api-data/plants_v1.json.gz` (written by `python -m services.jobs.build_globe --api-out apps/web/api-data`) and `apps/web/api-data/sources.json` (copied from `scan_sources export`). Both are built on every deploy by `scripts/vercel-build.sh` and bundled with the functions (`vercel.json` `functions.includeFiles`). They are not in git.

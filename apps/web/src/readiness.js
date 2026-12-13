@@ -2,6 +2,7 @@
 // Cards come from services/jobs/build_readiness; every figure links to its CTUIL PDF.
 import { escapeHtml, mw } from './format.js';
 import { loadWatched, renderChanges, toggleWatched, watchButton } from './watch.js';
+import { markVisit } from './analytics.js';
 
 const STATUS_LABEL = { green: 'Room', amber: 'Tight', red: 'Full', grey: 'Not yet set' };
 
@@ -133,12 +134,19 @@ export function renderReadiness(el, doc, query = '', changes = null) {
     <input id="ss-q" type="search" placeholder="Search substation or state" value="${escapeHtml(query)}" />
     <p class="note" id="ss-count"><b>${fits}</b> of ${ranked.length} substations have room for ${escapeHtml(req.mw)} MW in ${hour === 'solar' ? 'solar' : 'non-solar'} hours, by the latest declaration. Indicative only: CTUIL decides on application.</p>
     <ul class="cards">${list}</ul>`;
+  if (!el.dataset.counted) {
+    // the first interaction with the India panel counts as a click into the readiness cards
+    el.dataset.counted = '1';
+    el.addEventListener('click', () => markVisit('/india'));
+    el.addEventListener('input', () => markVisit('/india'));
+  }
   el.querySelectorAll('[data-hour]').forEach((b) => b.addEventListener('click', () => {
     req.hour = b.dataset.hour;
     renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
   }));
   el.querySelectorAll('[data-watch]').forEach((b) => b.addEventListener('click', () => {
     toggleWatched(b.dataset.watch);
+    markVisit('/india/watch');
     renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
   }));
   const keepFocus = (id, fn) => (e) => {

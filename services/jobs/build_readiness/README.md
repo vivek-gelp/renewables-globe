@@ -14,7 +14,7 @@ Archived CTUIL PDFs (`data/sources/ctuil`): Annex-C declarations since Aug 2026 
 
 ## How to run and test
 
-`python -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples --out apps/web/public/data`; `python -m pytest services/jobs/build_readiness`.
+`python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive --out apps/web/public/data`; `python -m pytest services/jobs/build_readiness`.
 
 ## Depends on
 

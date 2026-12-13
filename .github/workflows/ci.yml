@@ -36,7 +36,7 @@ jobs:
         run: |
           python -m services.jobs.build_globe --api-out apps/web/api-data
           python -m services.jobs.scan_sources export --out apps/web/api-data
-          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples
+          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive
           python -m services.jobs.watch_changes
           python -m services.jobs.build_grid
           python scripts/make_clearsky_fixture.py apps/web/tests/fixtures/clearsky.json
@@ -64,5 +64,6 @@ jobs:
           curl -sS -o /dev/null -w '%{http_code}' http://localhost:8787/v1/plants/pl_000000000000 | grep -qx 404
           curl -sSf 'http://localhost:8787/v1/sources?country=IND&kind=grid' | python -c "import json,sys; d=json.load(sys.stdin); assert d['count']>3, d['count']"
           curl -sSf -X POST http://localhost:8787/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python -c "import json,sys; assert len(json.load(sys.stdin)['result']['tools'])==3"
+          curl -sS -o /dev/null -w '%{http_code}' -X POST http://localhost:8787/api/client-error -H 'content-type: application/json' -d '{"message":"ci check","file":"main.js","line":1,"col":1,"path":"/"}' | grep -qx 204
       - uses: actions/upload-artifact@v4
         with: { name: globe-screenshot, path: apps/web/smoke.png }

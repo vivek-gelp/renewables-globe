@@ -2,10 +2,10 @@
 // Usage: API_DATA_DIR=api-data node scripts/api-server.mjs [port]
 import http from 'node:http';
 import { deps } from '../server/data.js';
-import { mcpHandler, plantsHandler, sourcesHandler } from '../server/http.js';
+import { clientErrorHandler, mcpHandler, plantsHandler, sourcesHandler } from '../server/http.js';
 
 const routes = [[/^\/v1\/plants(\/|$|\?)/, plantsHandler(deps)], [/^\/v1\/sources(\/?$|\?)/, sourcesHandler(deps)],
-  [/^\/mcp\/?($|\?)/, mcpHandler(deps)]];
+  [/^\/mcp\/?($|\?)/, mcpHandler(deps)], [/^\/api\/client-error\/?$/, clientErrorHandler()]];
 const port = Number(process.argv[2] || 8787);
 http.createServer((req, res) => {
   const r = routes.find(([re]) => re.test(req.url));

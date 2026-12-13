@@ -29,7 +29,7 @@ Site selection (version 1.1, states in this order: Tamil Nadu, Andhra Pradesh, G
 | 3 | OSM India lines and substations on the globe; substation click opens readiness card (PR 7: 22,895 lines and 3,069 substations at 220 kV+, 37 of 101 CTUIL substations linked; PoK and Aksai Chin grid hidden) | Preview | 1 |
 | 4 | (PR 11) All ISTS substations in the latest declaration (101) with margin history since Dec 2023 (21 monthly files matching CTUIL's totals, then the Aug 2026+ declarations), MW and hour-type inputs judged in the browser. API and MCP for plants and sources moved forward (PR 10). Not yet: Supabase (waits on Vivek's plan choice), 2022 to Nov 2023 files (other layout) | Preview | 3 |
 | 5 | (PR 12) Watch without an account: watch list in the browser, "what changed" in the latest declaration with PDF links, Atom changes feed, daily CTUIL check in Actions (new file -> branch + issue -> reviewed PR), alert email rendered as a test .eml. Not yet: sign-in and sending email (wait on Vivek: Supabase plan and a sender) | Test alert email (.eml) + preview | 2 |
-| 6 | Launch checklist: licences shown, dates shown, error tracking, analytics, report-wrong-data | Checklist ticked | 1 |
+| 6 | (PR 13) Launch checklist (`docs/launch-checklist.md`): licences and dates shown (CTUIL and grid lines in the sources list), error tracking (`/api/client-error` to Vercel logs), Vercel Web Analytics with `/india` counted. Report-wrong-data waits on Vivek (address or token) | Checklist ticked | 1 |
 | 1.1 | Site selection, one state | separate spec update | 5+ |
 
 ## Open (needs Vivek)

@@ -1,0 +1,7 @@
+# Milestone 6: launch checklist (13 Dec 2026)
+
+- Analytics: Vercel Web Analytics, because it is already the host, is cookieless (no consent banner) and free up to 50,000 events a month across the account. Hobby has no custom events, so a click into India readiness is recorded as a page view of the virtual path `/india` (once per visit), and watching as `/india/watch`. The script runs only on a non-local host, so local and CI servers make no request to `/_vercel/insights`.
+- Error tracking: our own `/api/client-error` function writes browser errors to Vercel's runtime logs (at most 5 per visit; message, script file name, line and page path only). Chosen over Sentry because Sentry needs an account in Vivek's name. Hobby keeps runtime logs only briefly, so this catches regressions after a deploy but is not a history; move to a hosted tracker when someone needs one.
+- Report wrong data stays hidden until Vivek gives an address (he said "none for now" on 10 Dec) or a GitHub token for opening issues.
+- The checklist lives in `docs/launch-checklist.md`; items waiting on Vivek are listed there, not worked around.
+- Review follow-ups from PR 12, done here: the CTUIL check lists only http(s) links on ctuil.in (they end up in hrefs and the feed); a failing file is reported once (issue title keyed on its hash, no empty branch); the branch and issue step runs only on the schedule or a manual run, never on a test push; served declarations moved to `data/sources/ctuil/archive`, while `samples/` stays fixed for tests.

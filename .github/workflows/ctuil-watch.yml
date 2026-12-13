@@ -11,7 +11,7 @@ on:
     - cron: "15 4 * * *"  # 09:45 IST daily
   workflow_dispatch:
   push:
-    branches: ['spike/ctuil-watch**']  # test run without a merge (spike branches never deploy)
+    branches: ['spike/ctuil-watch**']  # test run of the check only: no branch or issue (spike branches never deploy)
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -25,7 +25,7 @@ jobs:
         run: python -m services.jobs.check_ctuil --add --raw out/ctuil-new --report out/ctuil-watch.json
       - name: What changed (for the issue)
         run: |
-          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples --out out/site
+          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive --out out/site
           python -m services.jobs.watch_changes --readiness out/site/readiness.json --out out/site
           python - <<'PY'
           import json, os, re
@@ -45,7 +45,9 @@ jobs:
                   lines.append(f"- {e['display_name']} ({e['hour']}): {e['kind']} {b} -> {a} MW")
           lines += ["", "To publish: open a PR from this run's ctuil-watch branch; it goes through the usual review."]
           open("out/issue.md", "w").write("\n".join(lines) + "\n")
-          open(os.environ["GITHUB_OUTPUT"], "a").write(f"as_of={ok[-1]['as_of'] if ok else ''}\nfailed={len(rep['new_failed'])}\n")
+          # one issue per file: a failing file is keyed on its hash, so it is reported once, not every day
+          failed_key = "-".join(sorted(r["sha256"][:12] for r in rep["new_failed"] if re.fullmatch(r"[0-9a-f]{64}", r.get("sha256", "")))[:3])
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"as_of={ok[-1]['as_of'] if ok else ''}\nfailed_key={failed_key}\n")
           PY
           cat out/issue.md >> "$GITHUB_STEP_SUMMARY"
         id: summary
@@ -53,19 +55,26 @@ jobs:
         if: always()
         with: { name: ctuil-watch, path: out/ }
       - name: Branch and issue for a new declaration
-        if: steps.summary.outputs.as_of != '' || steps.summary.outputs.failed != '0'
+        # scheduled and manual runs only: a test push to a spike branch never opens issues or branches
+        if: github.event_name != 'push' && (steps.summary.outputs.as_of != '' || steps.summary.outputs.failed_key != '')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AS_OF: ${{ steps.summary.outputs.as_of }}
+          FAILED_KEY: ${{ steps.summary.outputs.failed_key }}
         run: |
-          TAG="${AS_OF:-unparsed-$(date -u +%F)}"
-          BRANCH="ctuil-watch/${TAG}"
-          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then echo "already reported: $BRANCH"; exit 0; fi
-          git config user.name "ctuil-watch-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add data/sources/ctuil/samples
-          git commit -m "CTUIL declaration ${TAG} (found by ctuil-watch)" || true
-          git push origin "$BRANCH"
-          jq -n --arg t "New CTUIL declaration: ${TAG}" --rawfile b out/issue.md '{title:$t, body:($b + "\nBranch: '"$BRANCH"'\n")}' > out/issue.json
+          if [ -n "$AS_OF" ]; then TITLE="New CTUIL declaration: ${AS_OF}"; else TITLE="CTUIL file failed its totals check: ${FAILED_KEY}"; fi
+          # already reported (open or closed)? one issue per declaration or failing file
+          if gh api "repos/${GITHUB_REPOSITORY}/issues?state=all&per_page=100" --jq '.[].title' | grep -qxF "$TITLE"; then echo "already reported: $TITLE"; exit 0; fi
+          BRANCH=""
+          if [ -n "$AS_OF" ]; then
+            BRANCH="ctuil-watch/${AS_OF}"
+            git config user.name "ctuil-watch-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git checkout -b "$BRANCH"
+            git add data/sources/ctuil/archive
+            git commit -m "CTUIL declaration ${AS_OF} (found by ctuil-watch)"
+            git push origin "$BRANCH"
+            printf '\nBranch: %s\n' "$BRANCH" >> out/issue.md
+          fi
+          jq -n --arg t "$TITLE" --rawfile b out/issue.md '{title:$t, body:$b}' > out/issue.json
           gh api "repos/${GITHUB_REPOSITORY}/issues" --input out/issue.json --jq .html_url

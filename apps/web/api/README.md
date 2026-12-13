@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Thin Vercel functions for `/v1/plants`, `/v1/sources` and `/mcp`; all logic is in `../server`.
+Thin Vercel functions for `/v1/plants`, `/v1/sources`, `/mcp` and `/api/client-error` (browser error reports, written to Vercel's runtime logs); all logic is in `../server`.
 
 ## Inputs
 
