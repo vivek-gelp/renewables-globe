@@ -39,11 +39,14 @@ jobs:
           python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive
           python -m services.jobs.watch_changes
           python -m services.jobs.build_grid
+          python -m services.jobs.build_site --state tn
           python scripts/make_clearsky_fixture.py apps/web/tests/fixtures/clearsky.json
           git diff --exit-code apps/web/tests/fixtures/clearsky.json
           python scripts/make_weather_fixture.py apps/web/tests/fixtures/weather.json
           git diff --exit-code apps/web/tests/fixtures/weather.json
           python scripts/make_readiness_fixture.py apps/web/tests/fixtures/readiness_cases.json
+          python scripts/make_site_fixture.py apps/web/tests/fixtures/site_cases.json
+          git diff --exit-code apps/web/tests/fixtures/site_cases.json
           git diff --exit-code apps/web/tests/fixtures/readiness_cases.json
       - working-directory: apps/web
         run: |

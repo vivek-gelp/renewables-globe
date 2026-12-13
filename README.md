@@ -9,8 +9,8 @@ Start with `docs/spec.md` (what version 1 is), then `CLAUDE.md` (folder rules, h
 | `data/sources/` | one adapter per outside source (GEM, GPPD, CTUIL, OSM, ECMWF): fetch, parse, validate, samples, tests |
 | `data/registry/` | the source register (which websites publish what, per country) |
 | `data/schema/` | database tables and migrations (Supabase, not live yet) |
-| `layers/` | one folder per map layer: plants, grid, India substations, weather |
-| `features/` | product features with an on/off switch: live output estimate, grid readiness, watch (changes, feed, alerts) |
+| `layers/` | one folder per map layer: plants, grid, India substations, weather, site cells (1 km, Tamil Nadu) |
+| `features/` | product features with an on/off switch: live output estimate, grid readiness, watch (changes, feed, alerts), site score |
 | `apps/web/` | the site: `src/` (globe page), `api/` + `server/` (API and MCP), `scripts/` (build, smoke, local API) |
 | `services/jobs/` | live jobs, one folder each, run on every deploy or on a schedule |
 | `services/research/` | one-off spikes and studies, run in GitHub Actions |

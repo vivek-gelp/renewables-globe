@@ -4,6 +4,7 @@ import countries from './data/countries_ne_ind.json';
 import { currentHour, estimateClearsky } from './clearsky.js';
 import { renderReadiness } from './readiness.js';
 import { deepLinkQuery } from './watch.js';
+import { setupSite } from './siteLayer.js';
 import { markVisit, startAnalytics } from './analytics.js';
 import { startErrorTracking } from './errors.js';
 
@@ -190,6 +191,7 @@ async function load() {
   map.on('mouseenter', 'plants', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'plants', () => { map.getCanvas().style.cursor = ''; });
   loadGrid().catch(() => {});
+  setupSite(map, document.getElementById('site'), DATA, (html) => addSource('site', html)).catch(() => {});
   map.once('idle', () => { window.__globeReady = true; });
 
   // keep it live: recompute when the hour turns

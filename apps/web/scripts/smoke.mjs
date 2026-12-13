@@ -56,6 +56,24 @@ if (hasReadiness) {
   if (!kept) { console.error(`watched "${first}" was not kept after reload`); process.exit(1); }
   console.log(`watch ok: "${first}" kept after reload; changes list ${changes ? 'shown' : 'not served'}`);
 }
+// site screening (v1.1): the layer draws and a weight change re-scores
+const siteServed = await page.evaluate(() => fetch('/data/site_tn.json').then((r) => r.json()).then((j) => Array.isArray(j.columns)).catch(() => false));
+const hasSite = siteServed && await page.waitForFunction(() => !document.getElementById('site').hidden, null, { timeout: 30000 }).then(() => true).catch(() => false);
+if (siteServed && !hasSite) { console.error('site_tn.json is served but the site panel never showed'); process.exit(1); }
+if (hasSite) {
+  await page.click('#site-toggle');
+  await page.waitForFunction(() => window.__siteReady === true, null, { timeout: 60000 });
+  const before = await page.textContent('#site-stats');
+  await page.evaluate(() => { const i = document.querySelector('[data-w="grid"]'); i.value = '10'; i.dispatchEvent(new Event('change')); });
+  await page.waitForTimeout(1500);
+  const after = await page.textContent('#site-stats');
+  const layer = await page.evaluate(() => !!window.__map.getLayer('site'));
+  await page.screenshot({ path: (process.argv[2] || 'smoke.png').replace('.png', '-site.png') });
+  if (!layer) { console.error('site layer not on the map'); process.exit(1); }
+  const credits = await page.textContent('#sources');
+  if (!/Copernicus/.test(credits) || !/WorldCover/.test(credits)) { console.error('site sources missing from the sources list'); process.exit(1); }
+  console.log(`site ok: ${before.trim().slice(0, 40)} -> ${after.trim().slice(0, 40)}`);
+}
 await browser.close();
 if (errors.length) { console.error('Console errors:', errors); process.exit(1); }
 console.log('smoke ok');

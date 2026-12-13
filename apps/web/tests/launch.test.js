@@ -8,7 +8,7 @@ import { Readable } from 'node:stream';
 
 test('analytics runs only on the deployed site and counts a virtual page once', () => {
   assert.equal(analyticsHost('renewables-globe.vercel.app'), true);
-  for (const h of ['localhost', '127.0.0.1', '[::1]', 'globe.localhost', '']) assert.equal(analyticsHost(h), false);
+  for (const h of ['localhost', '127.0.0.1', '[::1]', 'globe.localhost', '', 'renewables-globe-git-v11-vivek-gelps-projects.vercel.app']) assert.equal(analyticsHost(h), false);
   assert.equal(markVisit('/india-test'), true);
   assert.equal(markVisit('/india-test'), false);
 });
@@ -31,9 +31,10 @@ test('server trims a report and refuses anything else', () => {
   assert.equal(errorRecord('x'), null);
 });
 
-function call(handler, method, body) {
+function call(handler, method, body, headers = { 'content-type': 'application/json', host: 'renewables-globe.vercel.app' }) {
   const req = Readable.from(body === undefined ? [] : [Buffer.from(body)]);
   req.method = method;
+  req.headers = headers;
   return new Promise((resolve) => {
     const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { resolve({ status: this.statusCode, body: b }); } };
     handler(req, res);
@@ -47,6 +48,11 @@ test('client-error endpoint logs valid reports, answers 204, and rejects big or 
   assert.equal((await call(h, 'POST', 'not json')).status, 204);
   assert.equal((await call(h, 'POST', 'x'.repeat(MAX_REPORT + 1))).status, 413);
   assert.equal((await call(h, 'GET')).status, 405);
-  assert.equal(logged.length, 1);
+  const ok = JSON.stringify({ message: 'x', path: '/' });
+  assert.equal((await call(h, 'POST', ok, { 'content-type': 'text/plain', host: 'a.test' })).status, 415);
+  assert.equal((await call(h, 'POST', ok, { 'content-type': 'application/json', host: 'a.test', origin: 'https://evil.test' })).status, 403);
+  assert.equal((await call(h, 'POST', ok, { 'content-type': 'application/json', host: 'x', origin: 'not a url' })).status, 403);
+  assert.equal((await call(h, 'POST', JSON.stringify({ message: 'same', path: '/' }), { 'content-type': 'application/json; charset=utf-8', host: 'a.test', origin: 'https://a.test' })).status, 204);
+  assert.equal(logged.length, 2);
   assert.equal(logged[0].message, 'boom');
 });

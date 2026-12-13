@@ -54,5 +54,8 @@ def test_ctuil_links_need_400_kv_unless_aliased(tmp_path):
     subs = json.loads((tmp_path / "grid_substations.geojson").read_text())["features"]
     linked = [f["properties"] for f in subs if f["properties"].get("ctuil_name")]
     assert linked and all(p["max_kv"] >= 400 or p["match_method"] == "osm-alias-table" for p in linked)
-    assert "Pugalur" not in {p["ctuil_name"].split()[0] for p in linked}
+    # Pugalur: never the 230 kV TANTRANSCO station of the same name (w338030194); only the aliased 400 kV HVDC station
+    pug = [p for p in linked if p["ctuil_name"].split()[0] == "Pugalur"]
+    assert [p["osm_id"] for p in pug] in ([], ["w657435006"])
+    assert all(p["max_kv"] >= 400 and p["match_method"] == "osm-alias-table" for p in pug)
     assert doc["ctuil_match"]["below_400kv_not_linked"]
