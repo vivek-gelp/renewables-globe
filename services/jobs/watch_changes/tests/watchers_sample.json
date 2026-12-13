@@ -1,0 +1,4 @@
+[
+  {"email": "solar-developer@example.test", "watch": ["Bhadla-II", "Fatehgarh-III (Sec-I)", "KPS-1 (400 kV Bus Section-I)"]},
+  {"email": "quiet-watcher@example.test", "watch": ["No Such Substation"]}
+]

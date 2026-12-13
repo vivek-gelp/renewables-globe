@@ -28,6 +28,8 @@ python -m services.jobs.build_globe            # fetches pinned GPPD if missing
 python scripts/make_clearsky_fixture.py        # Python reference for the browser estimate
 python scripts/make_readiness_fixture.py       # Python reference for the browser readiness rule
 python -m services.jobs.build_globe --api-out apps/web/api-data && python -m services.jobs.scan_sources export --out apps/web/api-data
+python -m services.jobs.watch_changes --test-alerts services/jobs/watch_changes/tests/watchers_sample.json --outbox out/alerts  # changes.json, feed.xml, test .eml
+python -m services.jobs.check_ctuil --report out/ctuil-watch.json   # new CTUIL declarations (needs ctuil.in; runs daily in Actions)
 cd apps/web && npm ci && npm run build && npm test && npm run dev
 API_DATA_DIR=api-data node scripts/api-server.mjs 8787   # /v1/plants, /v1/sources, /mcp locally
 ```

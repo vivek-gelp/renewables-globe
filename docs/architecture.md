@@ -12,6 +12,8 @@ Coming in milestone branches:
 ```
 milestone-1-ctuil:   data/sources/ctuil -> layers/substations_india -> features/grid_readiness -> cards on the globe
 milestone-2-weather: data/sources/ecmwf_open -> layers/weather -> features/live_output (nwp) ; data/sources/osm_power -> layers/grid
+milestone-5-watch:   ctuil.in -> services/jobs/check_ctuil (daily, Actions) -> ctuil-watch/<date> branch + issue -> reviewed PR
+                     readiness.json -> features/watch -> services/jobs/watch_changes -> changes.json, feed.xml -> watch list in the browser
 ```
 
 Tier order (checked by `scripts/check_imports.py`): shared <- data/sources <- layers <- features <- services. Apps read served files only.

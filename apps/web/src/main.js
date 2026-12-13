@@ -3,6 +3,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import countries from './data/countries_ne_ind.json';
 import { currentHour, estimateClearsky } from './clearsky.js';
 import { renderReadiness } from './readiness.js';
+import { deepLinkQuery } from './watch.js';
 import { kvColor, substationHtml } from './grid.js';
 import { estimateRow, weatherFor } from './weather.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
@@ -225,11 +226,14 @@ function renderPanel(meta, plants, validAt, { totals, method, run }) {
 }
 
 // India readiness (optional file: present once the CTUIL job has run)
-readinessReady.then((doc) => {
+const changesReady = fetch(`${DATA}/changes.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+Promise.all([readinessReady, changesReady]).then(([doc, changes]) => {
   if (!doc) return;
   const el = document.getElementById('readiness');
   el.hidden = false;
-  renderReadiness(el, doc);
+  const q = deepLinkQuery(window.location.search, doc);
+  renderReadiness(el, doc, q, changes);
+  if (q) el.scrollIntoView({ block: 'start' });
 }).catch(() => {});
 
 map.on('load', load);
