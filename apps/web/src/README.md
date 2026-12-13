@@ -18,7 +18,7 @@ The page in `index.html`; Vite bundles it into `dist/`.
 
 ## Depends on
 
-maplibre-gl; `main.js` wires the modules: `clearsky.js` and `weather.js` (estimate, parity with Python), `readiness.js` (cards, MW check, history chart), `grid.js` (grid layer popups), `format.js`.
+maplibre-gl; `main.js` wires the modules: `clearsky.js` and `weather.js` (estimate, parity with Python), `readiness.js` (cards, MW check, history chart), `grid.js` (grid layer popups), `watch.js` (watch list in localStorage, "what changed" list from `/data/changes.json`, `?ss=` deep links), `format.js`.
 
 ## How it fails
 

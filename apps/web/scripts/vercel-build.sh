@@ -13,6 +13,8 @@ WEATHER="${GLOBE_WEATHER:-auto}"  # set GLOBE_WEATHER=off in Vercel to skip
 python3 -m services.jobs.build_globe --out apps/web/public/data --weather "$WEATHER" --api-out apps/web/api-data
 # India readiness from the archived CTUIL Annex-C PDFs (a scheduled CTUIL job replaces this in milestone 4)
 python3 -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples --out apps/web/public/data
+# what changed in the latest declaration (changes.json, feed.xml) for the watch list and feed readers
+python3 -m services.jobs.watch_changes --readiness apps/web/public/data/readiness.json --out apps/web/public/data
 # India grid from the committed OSM extract; readiness.json above supplies the CTUIL names to link
 python3 -m services.jobs.build_grid --osm data/sources/osm_power/cleaned --readiness apps/web/public/data/readiness.json --out apps/web/public/data
 python3 -m services.jobs.scan_sources export --out apps/web/public/data  # sources/v1 from data/registry

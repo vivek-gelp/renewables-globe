@@ -1,6 +1,7 @@
 // India connection readiness panel (milestone 1): national margin trend and a searchable substation list.
 // Cards come from services/jobs/build_readiness; every figure links to its CTUIL PDF.
 import { escapeHtml, mw } from './format.js';
+import { loadWatched, renderChanges, toggleWatched, watchButton } from './watch.js';
 
 const STATUS_LABEL = { green: 'Room', amber: 'Tight', red: 'Full', grey: 'Not yet set' };
 
@@ -101,18 +102,21 @@ export function rankCards(doc, req = request, query = '', today = new Date()) {
     .sort((a, b) => ORDER[a.c.status] - ORDER[b.c.status] || (b.c.margin_mw ?? -1) - (a.c.margin_mw ?? -1));
 }
 
-export function renderReadiness(el, doc, query = '') {
+export function renderReadiness(el, doc, query = '', changes = null) {
   const req = request;
+  const watched = loadWatched();
   const hour = req.hour;
   const decls = doc.declarations;
   const trend = decls.map((d) => `<li><a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">${escapeHtml(d.as_of)}</a>`
     + `<span>${d.total.margin_solar_mw != null ? `${mw(d.total.margin_solar_mw)} solar · ${mw(d.total.margin_nonsolar_mw)} non-solar` : `${mw(d.total.margin_mw)} (one margin, before solar/non-solar split)`}</span></li>`).join('');
   const ranked = rankCards(doc, req, query);
   const fits = ranked.filter((r) => r.c.status === 'green').length;
-  const list = ranked.slice(0, 80).map(({ s, c }) => {
+  // watched substations first, so they are always in the list
+  const shown = [...ranked.filter((r) => watched.includes(r.s.name)), ...ranked.filter((r) => !watched.includes(r.s.name))];
+  const list = shown.slice(0, 80).map(({ s, c }) => {
     const trendTxt = c.trend_mw_per_month != null && c.trend_mw_per_month < 0
       ? ` · falling ${mw(-c.trend_mw_per_month)}/month${c.months_to_full != null ? `, full in ~${c.months_to_full} months at that rate` : ''}` : '';
-    return `<li class="card">${statusChip(c.status)} <b>${escapeHtml(s.display_name)}</b> <small>${escapeHtml(s.state || '')}</small>
+    return `<li class="card">${statusChip(c.status)} <b>${escapeHtml(s.display_name)}</b> <small>${escapeHtml(s.state || '')}</small> ${watchButton(s.name, watched)}
       <div class="sub">${c.margin_mw != null ? `${mw(c.margin_mw)} ${hour === 'solar' ? 'solar-hour' : 'non-solar-hour'} margin` : 'Margin not yet determined'}${c.bays_free != null ? ` · ${c.bays_free} free bays` : ''}${trendTxt}</div>
       <div class="sub">${c.reasons.map(escapeHtml).join('; ')} · <a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL ${escapeHtml(c.as_of)}, p.${c.source_page}</a></div>
       ${sparkline(historyFor(s, hour))}${historyNote(s)}</li>`;
@@ -121,6 +125,7 @@ export function renderReadiness(el, doc, query = '') {
     <h2>India: ISTS connection margin</h2>
     <p class="note">All-India margin since Dec 2023 (hollow points: monthly figures before CTUIL split solar and non-solar hours in Aug 2026):</p>
     ${sparkline(nationalHistory(doc, hour), 300, 56)}
+    ${renderChanges(changes, watched)}
     <p class="note">Latest declarations:</p>
     <ol class="decls">${trend}</ol>
     <div class="ask"><label>Plant size <input id="ss-mw" type="number" min="1" max="5000" step="1" value="${escapeHtml(req.mw)}" /> MW</label></div>
@@ -130,12 +135,16 @@ export function renderReadiness(el, doc, query = '') {
     <ul class="cards">${list}</ul>`;
   el.querySelectorAll('[data-hour]').forEach((b) => b.addEventListener('click', () => {
     req.hour = b.dataset.hour;
-    renderReadiness(el, doc, el.querySelector('#ss-q').value);
+    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+  }));
+  el.querySelectorAll('[data-watch]').forEach((b) => b.addEventListener('click', () => {
+    toggleWatched(b.dataset.watch);
+    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
   }));
   const keepFocus = (id, fn) => (e) => {
     const pos = e.target.selectionStart;
     fn(e);
-    renderReadiness(el, doc, el.querySelector('#ss-q').value);
+    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
     const input = el.querySelector(id);
     input.focus();
     if (pos != null && input.type === 'search') input.setSelectionRange(pos, pos);

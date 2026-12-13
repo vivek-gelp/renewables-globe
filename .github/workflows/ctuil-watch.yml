@@ -1,0 +1,71 @@
+# Daily check for a new CTUIL Annex-C declaration (milestone 5). Runs here because Claude's cloud sessions
+# cannot reach ctuil.in. A new PDF that passes its own totals check is committed, with its fetch manifest,
+# to a ctuil-watch/<date> branch, and an issue lists what changed; GitHub emails the repo's watchers about
+# the issue. The file reaches the live site only through a reviewed PR from that branch, never directly.
+name: ctuil-watch
+permissions:
+  contents: write  # push the ctuil-watch/<date> branch
+  issues: write    # open the "new declaration" issue
+on:
+  schedule:
+    - cron: "15 4 * * *"  # 09:45 IST daily
+  workflow_dispatch:
+  push:
+    branches: ['spike/ctuil-watch**']  # test run without a merge (spike branches never deploy)
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Look for new declarations
+        run: python -m services.jobs.check_ctuil --add --raw out/ctuil-new --report out/ctuil-watch.json
+      - name: What changed (for the issue)
+        run: |
+          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/samples --out out/site
+          python -m services.jobs.watch_changes --readiness out/site/readiness.json --out out/site
+          python - <<'PY'
+          import json, os, re
+          rep = json.load(open("out/ctuil-watch.json"))
+          ch = json.load(open("out/site/changes.json"))
+          ok = [r for r in rep["new_ok"] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("as_of") or "")]
+          lines = [f"Daily CTUIL check: {rep['listed']} Annex-C files listed, {rep['known']} already archived."]
+          for r in ok:
+              lines.append(f"- New declaration dated {r['as_of']}: {r['rows']} rows, totals check passed. Source: {r['url']}")
+          for r in rep["new_failed"]:
+              lines.append(f"- New file that did NOT pass its totals check (not added): {r['url']}")
+          if ok:
+              lines += ["", f"Changes against {ch['previous']} ({len(ch['events'])} in all, largest first):"]
+              for e in ch["events"][:25]:
+                  b = "-" if e["before_mw"] is None else f"{e['before_mw']:,.0f}"
+                  a = "-" if e["after_mw"] is None else f"{e['after_mw']:,.0f}"
+                  lines.append(f"- {e['display_name']} ({e['hour']}): {e['kind']} {b} -> {a} MW")
+          lines += ["", "To publish: open a PR from this run's ctuil-watch branch; it goes through the usual review."]
+          open("out/issue.md", "w").write("\n".join(lines) + "\n")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"as_of={ok[-1]['as_of'] if ok else ''}\nfailed={len(rep['new_failed'])}\n")
+          PY
+          cat out/issue.md >> "$GITHUB_STEP_SUMMARY"
+        id: summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ctuil-watch, path: out/ }
+      - name: Branch and issue for a new declaration
+        if: steps.summary.outputs.as_of != '' || steps.summary.outputs.failed != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AS_OF: ${{ steps.summary.outputs.as_of }}
+        run: |
+          TAG="${AS_OF:-unparsed-$(date -u +%F)}"
+          BRANCH="ctuil-watch/${TAG}"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then echo "already reported: $BRANCH"; exit 0; fi
+          git config user.name "ctuil-watch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/sources/ctuil/samples
+          git commit -m "CTUIL declaration ${TAG} (found by ctuil-watch)" || true
+          git push origin "$BRANCH"
+          jq -n --arg t "New CTUIL declaration: ${TAG}" --rawfile b out/issue.md '{title:$t, body:($b + "\nBranch: '"$BRANCH"'\n")}' > out/issue.json
+          gh api "repos/${GITHUB_REPOSITORY}/issues" --input out/issue.json --jq .html_url

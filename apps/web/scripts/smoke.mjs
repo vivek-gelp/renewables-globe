@@ -43,6 +43,18 @@ if (hasReadiness) {
   const charts = await page.evaluate(() => document.querySelectorAll('#readiness svg.spark').length);
   if (!charts) { console.error('no history charts in the readiness panel'); process.exit(1); }
   console.log(`readiness ok: ${small} substations fit 1 MW, ${big} fit 2000 MW, ${charts} history charts`);
+  // watch (milestone 5): the changes list shows, and a watched card survives a reload
+  const changes = await page.evaluate(() => !!document.querySelector('#readiness .changes'));
+  // a dev server answers unknown paths with index.html, so "served" means it parses as the changes document
+  const served = await page.evaluate(() => fetch('/data/changes.json').then((r) => r.json()).then((j) => Array.isArray(j.events)).catch(() => false));
+  if (served && !changes) { console.error('changes.json is served but the changes list is missing'); process.exit(1); }
+  const first = await page.getAttribute('#readiness [data-watch]', 'data-watch');
+  await page.click('#readiness [data-watch]');
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForFunction(() => !document.getElementById('readiness').hidden, null, { timeout: 30000 });
+  const kept = await page.evaluate((n) => [...document.querySelectorAll('#readiness [data-watch]')].some((b) => b.dataset.watch === n && b.getAttribute('aria-pressed') === 'true'), first);
+  if (!kept) { console.error(`watched "${first}" was not kept after reload`); process.exit(1); }
+  console.log(`watch ok: "${first}" kept after reload; changes list ${changes ? 'shown' : 'not served'}`);
 }
 await browser.close();
 if (errors.length) { console.error('Console errors:', errors); process.exit(1); }
