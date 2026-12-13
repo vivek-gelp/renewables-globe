@@ -4,6 +4,23 @@ import countries from './data/countries_ne_ind.json';
 import { currentHour, estimateClearsky } from './clearsky.js';
 import { renderReadiness } from './readiness.js';
 import { deepLinkQuery } from './watch.js';
+import { markVisit, startAnalytics } from './analytics.js';
+import { startErrorTracking } from './errors.js';
+
+startErrorTracking();
+startAnalytics();
+
+// Sources and licences: the base list from meta.json plus one line per optional layer (grid, CTUIL),
+// whichever loads first, so a late base render never drops a layer's line.
+const sourceLines = { base: '', extra: new Map() };
+function renderSources() {
+  const el = document.getElementById('sources');
+  if (el) el.innerHTML = sourceLines.base + [...sourceLines.extra.values()].join('');
+}
+function addSource(key, html) {
+  sourceLines.extra.set(key, html);
+  renderSources();
+}
 import { kvColor, substationHtml } from './grid.js';
 import { estimateRow, weatherFor } from './weather.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
@@ -99,6 +116,7 @@ async function loadGrid() {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 9, ['case', ['has', 'ctuil_name'], 6, 4]] } });
   const doc = await readinessReady;
   map.on('click', 'grid-subs', (e) => {
+    if (e.features[0].properties.ctuil_name) markVisit('/india');  // a click from the globe into a readiness card
     new maplibregl.Popup({ closeButton: false, maxWidth: '320px' })
       .setLngLat(e.features[0].geometry.coordinates)
       .setHTML(substationHtml(e.features[0].properties, doc))
@@ -107,9 +125,8 @@ async function loadGrid() {
   map.on('mouseenter', 'grid-subs', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'grid-subs', () => { map.getCanvas().style.cursor = ''; });
   window.__gridReady = true;
-  const srcList = document.getElementById('sources');
-  if (srcList && gmeta) {
-    srcList.insertAdjacentHTML('beforeend', `<li><a href="${escapeHtml(gmeta.source.url)}" target="_blank" rel="noopener">${escapeHtml(gmeta.source.name)}</a>: ${escapeHtml(gmeta.source.licence)} (India grid layer)</li>`);
+  if (gmeta) {
+    addSource('grid', `<li><a href="${escapeHtml(gmeta.source.url)}" target="_blank" rel="noopener">${escapeHtml(gmeta.source.name)}</a>: ${escapeHtml(gmeta.source.licence)} (India grid layer)</li>`);
   }
   const note = document.getElementById('grid-note');
   if (note && gmeta) {
@@ -213,9 +230,11 @@ function renderPanel(meta, plants, validAt, { totals, method, run }) {
     ? ' The weather forecast on file does not cover this hour, so the clear-sky estimate is shown instead.' : '';
   const runNote = run ? ` Forecast run: ${new Date(run).toUTCString().replace(' GMT', ' UTC')}.` : '';
   document.getElementById('method').textContent = methodLabel(method) + runNote + stale;
-  document.getElementById('sources').innerHTML = meta.sources
+  sourceLines.base = meta.sources
     .map((s) => `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.name)}</a>: ${escapeHtml(s.licence)}</li>`).join('')
-    + (meta.hidden_countries?.length ? `<li>Not shown: ${meta.hidden_countries.map(escapeHtml).join(', ')} (national rules on publishing grid and plant locations)</li>` : '');
+    + (meta.hidden_countries?.length ? `<li>Not shown: ${meta.hidden_countries.map(escapeHtml).join(', ')} (national rules on publishing grid and plant locations)</li>` : '')
+    + '<li>Visits are counted with Vercel Web Analytics (no cookies). Your watch list stays in this browser.</li>';
+  renderSources();
   const report = document.getElementById('report-line');
   if (REPORT_EMAIL) {
     document.getElementById('report').href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('Wrong data on the renewables globe')}`;
@@ -231,6 +250,9 @@ Promise.all([readinessReady, changesReady]).then(([doc, changes]) => {
   if (!doc) return;
   const el = document.getElementById('readiness');
   el.hidden = false;
+  if (doc.source) {
+    addSource('ctuil', `<li><a href="${escapeHtml(doc.source.url)}" target="_blank" rel="noopener">${escapeHtml(doc.source.name)}</a>: ${escapeHtml(doc.source.licence)}. ${escapeHtml(doc.source.attribution || '')} (India readiness)</li>`);
+  }
   const q = deepLinkQuery(window.location.search, doc);
   renderReadiness(el, doc, q, changes);
   if (q) el.scrollIntoView({ block: 'start' });

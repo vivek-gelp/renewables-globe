@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from data.sources.ctuil import classify, date_in_name, list_pdfs, parse_pdf, parse_tables
+from data.sources.ctuil import classify, ctuil_url, date_in_name, list_pdfs, parse_pdf, parse_tables
 
 SAMPLES = Path(__file__).parents[1] / "samples"
 # as_of, substation rows, India-wide solar-hour and non-solar-hour margin printed in the Total row
@@ -97,3 +97,18 @@ def test_archive_page_links_are_listed_and_classified():
     docs = list_pdfs(html, "https://ctuil.in/renewable-energy-ol")
     assert [d["kind"] for d in docs] == list(names.values())
     assert date_in_name("Status of allocation of bays 30042023.pdf") == "2023-04-30"
+
+
+def test_only_ctuil_http_links_are_listed():
+    html = "".join(f'<a href="{h}">x</a>' for h in [
+        "/uploads/assets/1Annex-C_margins_16112026.pdf",                 # relative: joined to ctuil.in
+        "https://www.ctuil.in/uploads/assets/2Annex-C_margins.pdf",
+        "javascript:alert(1)//Annex-C.pdf",
+        "https://evil.example/Annex-C_margins.pdf",
+        "file:///etc/Annex-C.pdf",
+        "https://ctuil.in.evil.example/Annex-C.pdf",
+    ])
+    urls = [d["url"] for d in list_pdfs(html)]
+    assert urls == ["https://ctuil.in/uploads/assets/1Annex-C_margins_16112026.pdf",
+                    "https://www.ctuil.in/uploads/assets/2Annex-C_margins.pdf"]
+    assert ctuil_url("http://ctuil.in/x.pdf") and not ctuil_url("ftp://ctuil.in/x.pdf")

@@ -40,10 +40,21 @@ LINK_WORDS = ("margin", "annex", "coordinat", "summary", "re ss", "allocation of
 PDF_LINK = re.compile(r'href="([^"]+?\.pdf)"', re.IGNORECASE)
 
 
-def list_pdfs(index_html: str, base: str = INDEX_URL) -> list[dict]:
+CTUIL_HOSTS = ("ctuil.in", "www.ctuil.in")
+
+
+def ctuil_url(url: str) -> bool:
+    """Only http(s) links on CTUIL's own host: these URLs end up in hrefs on the site and in the feed."""
+    u = urllib.parse.urlsplit(url)
+    return u.scheme in ("https", "http") and (u.hostname or "").lower() in CTUIL_HOSTS
+
+
+def list_pdfs(index_html: str, base: str = INDEX_URL, allowed=ctuil_url) -> list[dict]:
     out, seen = [], set()
     for href in PDF_LINK.findall(index_html):
         url = urllib.parse.urljoin(base, href.replace(" ", "%20"))
+        if not allowed(url):
+            continue
         name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
         if not any(k in name.lower() for k in LINK_WORDS):
             continue

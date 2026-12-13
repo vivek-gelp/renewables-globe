@@ -1,14 +1,14 @@
 """Job: look for new CTUIL Annex-C declarations on https://ctuil.in/renewable-energy.
 
 Lists the page's Annex-C PDFs, compares them with the archived declarations in
-data/sources/ctuil/samples, downloads any new one untouched, and runs the parser with its totals check.
+data/sources/ctuil/archive, downloads any new one untouched, and runs the parser with its totals check.
 With --add, a new PDF that passes is copied (with its fetch manifest) into the samples folder, so the
 next site build includes it and services/jobs/watch_changes reports what changed.
 
 Runs daily in GitHub Actions (.github/workflows/ctuil-watch.yml), which commits a passing file to a
 ctuil-watch/<date> branch and opens an issue; the file reaches the live site only through a reviewed PR.
 
-    python -m services.jobs.check_ctuil --samples data/sources/ctuil/samples --raw out/ctuil-new --report out/ctuil-watch.json [--add]
+    python -m services.jobs.check_ctuil --archive data/sources/ctuil/archive --raw out/ctuil-new --report out/ctuil-watch.json [--add]
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import shutil
 import urllib.request
 from pathlib import Path
 
-from data.sources.ctuil import INDEX_URL, UA, archive, list_pdfs, parse_pdf
+from data.sources.ctuil import INDEX_URL, UA, archive, ctuil_url, list_pdfs, parse_pdf
 
 
 def known_urls(samples: Path) -> set[str]:
@@ -34,9 +34,11 @@ def known_urls(samples: Path) -> set[str]:
     return out
 
 
-def check(index_html: str, samples: str | Path, raw_dir: str | Path, add: bool = False, base: str = INDEX_URL) -> dict:
+def check(index_html: str, samples: str | Path, raw_dir: str | Path, add: bool = False, base: str = INDEX_URL,
+          allowed=ctuil_url) -> dict:
+    """samples: the archive folder of served declarations (data/sources/ctuil/archive)."""
     samples = Path(samples)
-    listed = [d for d in list_pdfs(index_html, base) if d["kind"] == "annex-c"]
+    listed = [d for d in list_pdfs(index_html, base, allowed) if d["kind"] == "annex-c"]
     if not listed:
         raise RuntimeError("no Annex-C links on the CTUIL page: the page layout may have changed")
     known = known_urls(samples)
@@ -67,7 +69,7 @@ def check(index_html: str, samples: str | Path, raw_dir: str | Path, add: bool =
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--samples", default="data/sources/ctuil/samples")
+    ap.add_argument("--archive", dest="samples", default="data/sources/ctuil/archive")
     ap.add_argument("--raw", default="out/ctuil-new")
     ap.add_argument("--report", default="out/ctuil-watch.json")
     ap.add_argument("--html", help="a saved copy of the CTUIL page (tests); default fetches it")

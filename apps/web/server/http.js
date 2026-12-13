@@ -3,6 +3,7 @@
 import { BadRequest, findPlants, getPlant, plantResponse } from './plants.js';
 import { findSources } from './sources.js';
 import { handleRpc } from './mcp.js';
+import { errorRecord, MAX_REPORT } from './clientError.js';
 
 const MAX_BODY = 64 * 1024;
 const CACHE = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400';
@@ -120,5 +121,21 @@ export function mcpHandler(deps) {
       console.error(e);
       send(res, 500, { jsonrpc: '2.0', id: msg?.id ?? null, error: { code: -32603, message: 'internal error' } });
     }
+  };
+}
+
+/** POST /api/client-error: one log line per browser error report, always 204 (nothing to tell the page). */
+export function clientErrorHandler(log = (rec) => console.error('[client-error]', JSON.stringify(rec))) {
+  return async (req, res) => {
+    if (req.method !== 'POST') return send(res, 405, { error: 'POST an error report' }, { Allow: 'POST' });
+    try {
+      const body = await readBody(req);
+      if (body.length > MAX_REPORT) return send(res, 413, { error: 'report too large' });
+      const rec = errorRecord(JSON.parse(body));
+      if (rec) log(rec);
+    } catch {
+      /* malformed report: ignore */
+    }
+    send(res, 204);
   };
 }

@@ -32,7 +32,7 @@ def _setup(tmp_path):
 
 def test_new_declaration_is_found_checked_and_added(tmp_path):
     samples, html = _setup(tmp_path)
-    rep = check_ctuil.check(html, samples, tmp_path / "raw", add=True)
+    rep = check_ctuil.check(html, samples, tmp_path / "raw", add=True, allowed=lambda u: True)
     assert rep["listed"] == 3 and rep["known"] == 2
     assert len(rep["new_ok"]) == 1 and not rep["new_failed"]
     new = rep["new_ok"][0]
@@ -40,7 +40,7 @@ def test_new_declaration_is_found_checked_and_added(tmp_path):
     added = Path(new["added"])
     assert added.exists() and json.loads(added.with_suffix(".json").read_text())["sha256"] == new["sha256"]
     # a second run finds nothing new
-    again = check_ctuil.check(html, samples, tmp_path / "raw", add=True)
+    again = check_ctuil.check(html, samples, tmp_path / "raw", add=True, allowed=lambda u: True)
     assert again["new"] == []
 
 

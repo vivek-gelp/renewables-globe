@@ -6,7 +6,7 @@ Finds new CTUIL Annex-C declarations so the readiness cards and the watch alerts
 
 ## Inputs
 
-The CTUIL page https://ctuil.in/renewable-energy (or a saved copy with `--html`) and the archived declarations in `data/sources/ctuil/samples` (their fetch manifests' URLs).
+The CTUIL page https://ctuil.in/renewable-energy (or a saved copy with `--html`) and the archived declarations in `data/sources/ctuil/archive` (their fetch manifests' URLs).
 
 ## Outputs
 
@@ -22,7 +22,7 @@ data/sources/ctuil.
 
 ## How it fails
 
-No Annex-C link on the page stops the job ("layout may have changed"). A new PDF that fails its own totals check, has no date, or cannot be parsed is reported in `new_failed` and never added. ctuil.in is slow: the workflow allows 25 minutes. Cloud sessions cannot reach ctuil.in; run it in Actions.
+No Annex-C link on the page stops the job ("layout may have changed"). A new PDF that fails its own totals check, has no date, or cannot be parsed is reported in `new_failed` and never added; the workflow opens one issue per failing file (title keyed on its hash) and no branch. Only http(s) links on ctuil.in are followed. ctuil.in is slow: the workflow allows 25 minutes. Cloud sessions cannot reach ctuil.in; run it in Actions.
 
 ## Data freshness
 
