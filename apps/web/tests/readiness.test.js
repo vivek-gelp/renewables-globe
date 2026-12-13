@@ -58,3 +58,13 @@ test('cards rank by status for the MW asked, then by margin', () => {
     [['Big', 'green'], ['Small', 'red'], ['Zero', 'red']]);
   assert.deepEqual(rankCards(doc, { mw: 50, hour: 'solar' }, 'sma', today).map((r) => r.c.status), ['green']);
 });
+
+import { historyNote } from '../src/readiness.js';
+
+test('a bus-section card says in visible text that hollow points are the whole station', () => {
+  const pts = [{ as_of: '2024-01-31', margin_mw: 10 }];
+  assert.match(historyNote({ display_name: 'Solapur PS (400 kV Bus Section-I)', monthly_history: pts }), /whole station/);
+  assert.match(historyNote({ display_name: 'Fatehgarh-III (Sec-II)', monthly_history: pts }), /planned phases/);
+  assert.equal(historyNote({ display_name: 'Solapur PG', monthly_history: pts }), '');
+  assert.equal(historyNote({ display_name: 'KPS-1 (400 kV Bus Section-I)', monthly_history: [] }), '');
+});

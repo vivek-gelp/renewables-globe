@@ -22,7 +22,7 @@ numpy, pandas.
 
 ## How it fails
 
-A monthly name that `history_key` cannot match leaves that card without the older history (82 of 105 matched on 12 Dec 2026; the rest are new stations or the "Others" rows). No declaration in 180 days gives grey, never green. Fewer than 3 points or under 2 months gives no trend. A slope under 0.5 MW/month counts as flat (0), so float noise on an unchanged margin never reads as falling. The app says how many declarations a "full in N months" rests on.
+A monthly name that `history_key` cannot match leaves that card without the older history (80 of 105 matched on 13 Dec 2026; the rest are new stations, "Others" rows, or unsure matches such as Parli, left empty on purpose). An existing substation (PG, S/s, SS), a pooling station and a "(New)" station of one town get different keys, so their figures are never summed. No declaration in 180 days gives grey, never green. Fewer than 3 points or under 2 months gives no trend. A slope under 0.5 MW/month counts as flat (0), so float noise on an unchanged margin never reads as falling. The app says how many declarations a "full in N months" rests on.
 
 ## Data freshness
 

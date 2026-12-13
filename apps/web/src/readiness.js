@@ -71,6 +71,14 @@ export function sparkline(history, w = 220, h = 44) {
 
 /** One substation's margin over time for an hour type: the monthly whole-station figures (Dec 2023 to
  * Aug 2025, one margin for any hour) followed by the Annex-C declarations for that hour. */
+const BUS_SECTION = /\b(bus section|sec)[\s-]*[ivx\d]+\b/i;
+
+/** Visible note under a chart whose hollow points are the whole station, not this bus section. */
+export function historyNote(s) {
+  if (!(s.monthly_history || []).length || !BUS_SECTION.test(s.display_name || '')) return '';
+  return '<div class="sub">Hollow points are the whole station, all bus sections and planned phases together, from CTUIL\'s monthly files.</div>';
+}
+
 export function historyFor(s, hour) {
   const before = (s.monthly_history || []).map((p) => ({ ...p, kind: 'monthly, whole station, any hour' }));
   return [...before, ...(s[hour].history || [])];
@@ -107,7 +115,7 @@ export function renderReadiness(el, doc, query = '') {
     return `<li class="card">${statusChip(c.status)} <b>${escapeHtml(s.display_name)}</b> <small>${escapeHtml(s.state || '')}</small>
       <div class="sub">${c.margin_mw != null ? `${mw(c.margin_mw)} ${hour === 'solar' ? 'solar-hour' : 'non-solar-hour'} margin` : 'Margin not yet determined'}${c.bays_free != null ? ` · ${c.bays_free} free bays` : ''}${trendTxt}</div>
       <div class="sub">${c.reasons.map(escapeHtml).join('; ')} · <a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL ${escapeHtml(c.as_of)}, p.${c.source_page}</a></div>
-      ${sparkline(historyFor(s, hour))}</li>`;
+      ${sparkline(historyFor(s, hour))}${historyNote(s)}</li>`;
   }).join('');
   el.innerHTML = `
     <h2>India: ISTS connection margin</h2>

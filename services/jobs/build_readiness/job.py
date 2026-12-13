@@ -51,6 +51,27 @@ def load_history(pdf_dir: str | Path) -> tuple[pd.DataFrame, list[dict]]:
     return pd.DataFrame(rows), sorted(decls, key=lambda d: d["as_of"])
 
 
+def _monthly_station_keys(hist: pd.DataFrame, before: dict) -> dict[str, str]:
+    """Annex-C card key -> monthly station key, only where the match is sure.
+
+    Exact station keys match. An existing substation ("Jamnagar S/s", key "jamnagar ss") may also take
+    a monthly row that names the town alone ("Jamnagar"), but only when no other card is a different
+    station of that town (a pooling station "Jamnagar PS") and the monthly files have no "jamnagar ss"
+    row. Anything else is left without history rather than merged with another station."""
+    last = hist.sort_values("as_of").groupby("key").tail(1)
+    keys = {r["key"]: history_key(r["display_name"]) for _, r in last.iterrows()}
+    card_stations = set(keys.values())
+    out = {}
+    for card_key, k in keys.items():
+        if k in before:
+            out[card_key] = k
+        elif k.endswith(" ss"):
+            town = k[: -len(" ss")]
+            if town in before and town not in card_stations:
+                out[card_key] = town
+    return out
+
+
 def build(pdf_dir: str, out: str, today: dt.date | None = None, monthly_path: str | None = None) -> dict:
     hist, decls = load_history(pdf_dir)
     mpath = monthly_path or monthly.CLEANED
@@ -60,6 +81,7 @@ def build(pdf_dir: str, out: str, today: dt.date | None = None, monthly_path: st
     cards = []
     # the same substation is sometimes printed with a footnote mark ("Barmer-II*"); bus sections stay apart
     hist["key"] = hist["name"].map(lambda n: re.sub(r"\s+", " ", n.replace("*", "")).strip().lower())
+    station_of = _monthly_station_keys(hist, before)
     for _, h in hist.groupby("key", sort=True):
         name = h.sort_values("as_of").iloc[-1]["name"]
         last = h.sort_values("as_of").iloc[-1]
@@ -74,8 +96,9 @@ def build(pdf_dir: str, out: str, today: dt.date | None = None, monthly_path: st
             "solar": card(h, DEFAULT_MW, "solar", today),
             "nonsolar": card(h, DEFAULT_MW, "nonsolar", today),
             # monthly CTUIL files before the solar / non-solar split (whole station, one margin for any hour)
+            "monthly_station": station_of.get(last["key"]),
             "monthly_history": [{k: p[k] for k in ("as_of", "margin_mw", "url", "page")}
-                                for p in before.get(history_key(last["display_name"]), [])],
+                                for p in before.get(station_of.get(last["key"]), [])],
         })
     out_dir = Path(out)
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -31,3 +31,10 @@ def test_parts_of_a_month_are_summed_and_complex_rows_skipped():
     pts = monthly_points(rows)
     assert list(pts) == ["kallam"]
     assert pts["kallam"][0]["margin_mw"] == 150.0
+
+
+def test_existing_substations_and_new_stations_keep_their_own_key():
+    assert history_key("Solapur S/s") == history_key("Solapur PG") != history_key("Solapur PS (1.5GW)")
+    assert history_key("Parli (New)") != history_key("Parli PG SS")
+    assert history_key("Radhanesda PS") != history_key("Raghanesda (GIS)")
+    assert history_key("Raghanesda (GIS)") == history_key("Raghanesda PS")
