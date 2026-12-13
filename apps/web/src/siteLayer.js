@@ -6,8 +6,6 @@ import { request } from './readiness.js';
 import { markVisit } from './analytics.js';
 import { DEFAULT_WEIGHTS, FACTOR_LABEL, FACTORS, cellAt, decode, indexAt, paint, reportHtml, scoreAll, topShare } from './site.js';
 
-const STATE = 'tn';
-
 function toDataUrl(site, px) {
   const cv = document.createElement('canvas');
   cv.width = site.meta.nx;
@@ -24,25 +22,41 @@ export function siteSourceLines(meta) {
     .join('');
 }
 
+async function getJson(url) {
+  return fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+}
+
 export async function setupSite(map, el, data, onSources = () => {}) {
-  const meta = await fetch(`${data}/site_${STATE}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // states with files (site_states.json, written by build_site); older builds had Tamil Nadu only
+  const list = (await getJson(`${data}/site_states.json`)) || [{ code: 'tn', name: 'Tamil Nadu' }];
+  const metas = {};
+  const cells = {};
+  let state = list[0]?.code;
+  let meta = state && await getJson(`${data}/site_${state}.json`);
   if (!meta || !Array.isArray(meta.columns)) return;
+  metas[state] = meta;
   el.hidden = false;
   onSources(siteSourceLines(meta));
   const weights = { ...DEFAULT_WEIGHTS };
   let site = null;
   let shown = false;
-  const v = meta.validation || {};
-  const [x0, y0, x1, y1] = [meta.bbox[0], meta.bbox[1], meta.bbox[0] + meta.nx * meta.step, meta.bbox[1] + meta.ny * meta.step];
+  const box = () => [meta.bbox[0], meta.bbox[1], meta.bbox[0] + meta.nx * meta.step, meta.bbox[1] + meta.ny * meta.step];
 
   function render(stats = '') {
+    const v = meta.validation || {};
+    const left = v.left_out_inexact ?? (v.plants_in_state != null && v.plants != null ? v.plants_in_state - v.plants : null);
+    const picker = list.length > 1
+      ? `<label class="toggle">State <select id="site-state">${list.map((s) => `<option value="${escapeHtml(s.code)}"${s.code === state ? ' selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></label>`
+      : '';
     el.innerHTML = `<h2>Site screening: ${escapeHtml(meta.state)} (preview)</h2>
+      ${picker}
       <p class="note">About 1 km cells scored on slope, low-lying ground, open land and distance to the grid, for a ${escapeHtml(request.mw)} MW plant (plant size is set in the India panel). Screening only, not a site assessment.</p>
       <button id="site-toggle" class="seg-btn">${shown ? 'Hide' : 'Show'} on the map</button>
       ${shown ? `<div class="weights">${FACTORS.map((k) => `<label>${escapeHtml(FACTOR_LABEL[k])} <input type="range" min="0" max="10" step="1" data-w="${k}" value="${weights[k]}" /> <b>${weights[k]}</b></label>`).join('')}</div>` : ''}
       <p class="note" id="site-stats">${stats}</p>
-      <p class="note">Check against reality: of ${escapeHtml(v.plants ?? '?')} operating solar plants in ${escapeHtml(meta.state)} with exact locations (GEM), the median sits at the ${escapeHtml(v.median_percentile ?? '?')}th percentile of cell scores and ${Math.round((v.share_in_top_30pct || 0) * 100)}% are in the top 30%. Not scored yet: ${escapeHtml((meta.not_scored || []).join('; '))}.</p>`;
+      <p class="note">Check against reality: of ${escapeHtml(v.plants ?? '?')} operating solar plants in ${escapeHtml(meta.state)} with exact locations (GEM${left ? `; ${escapeHtml(left)} of ${escapeHtml(v.plants_in_state)} left out for inexact locations` : ''}), the median sits at the ${escapeHtml(v.median_percentile ?? '?')}th percentile of cell scores and ${Math.round((v.share_in_top_30pct || 0) * 100)}% are in the top 30%. Not scored yet: ${escapeHtml((meta.not_scored || []).join('; '))}.</p>`;
     el.querySelector('#site-toggle').addEventListener('click', toggle);
+    el.querySelector('#site-state')?.addEventListener('change', (e) => switchState(e.target.value));
     el.querySelectorAll('[data-w]').forEach((inp) => inp.addEventListener('change', () => {
       weights[inp.dataset.w] = Number(inp.value);
       redraw();
@@ -50,27 +64,47 @@ export async function setupSite(map, el, data, onSources = () => {}) {
   }
 
   function redraw() {
+    const [x0, y0, x1, y1] = box();
     const scores = scoreAll(site, weights, request.mw);
     const url = toDataUrl(site, paint(site, scores));
+    const coordinates = [[x0, y1], [x1, y1], [x1, y0], [x0, y0]];
     const src = map.getSource('site');
-    if (src) src.updateImage({ url, coordinates: [[x0, y1], [x1, y1], [x1, y0], [x0, y0]] });
+    if (src) src.updateImage({ url, coordinates });
     else {
-      map.addSource('site', { type: 'image', url, coordinates: [[x0, y1], [x1, y1], [x1, y0], [x0, y0]] });
+      map.addSource('site', { type: 'image', url, coordinates });
       map.addLayer({ id: 'site', type: 'raster', source: 'site', paint: { 'raster-resampling': 'nearest', 'raster-opacity': 0.85 } });
     }
     render(`${Math.round(topShare(scores) * 100)}% of ${meta.n.toLocaleString()} cells score 70 or more with these weights. Click a cell for its report.`);
     window.__siteReady = true;
+    window.__siteState = state;
+  }
+
+  async function loadCells() {
+    if (!cells[state]) cells[state] = decode(meta, await fetch(`${data}/site_${state}.bin`).then((r) => r.arrayBuffer()));
+    site = cells[state];
+  }
+
+  async function switchState(code) {
+    const m = metas[code] || await getJson(`${data}/site_${code}.json`);
+    if (!m || !Array.isArray(m.columns)) return;
+    metas[code] = m;
+    state = code;
+    meta = m;
+    window.__siteReady = false;
+    if (!shown) { site = null; render(); return; }
+    await loadCells();
+    redraw();
+    const [x0, y0, x1, y1] = box();
+    map.fitBounds([[x0, y0], [x1, y1]], { padding: 30, duration: 0 });
   }
 
   async function toggle() {
     shown = !shown;
     if (shown) {
       markVisit('/india/site');
-      if (!site) {
-        const buf = await fetch(`${data}/site_${STATE}.bin`).then((r) => r.arrayBuffer());
-        site = decode(meta, buf);
-      }
+      await loadCells();
       redraw();
+      const [x0, y0, x1, y1] = box();
       map.fitBounds([[x0, y0], [x1, y1]], { padding: 30, duration: 0 });
     } else {
       if (map.getLayer('site')) map.setLayoutProperty('site', 'visibility', 'none');

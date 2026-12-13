@@ -10,7 +10,7 @@ The release XLSX ("Global Integrated Power September 2026 V2.xlsx", sha256 in `a
 
 ## Outputs
 
-`cleaned/gipt_2026-09_renewables_operating.csv.gz` (committed, about 1.8 MB, 83k plants) and `cleaned/gipt_2026-09_manifest.json` (raw hash, counts, rows dropped). `load()` returns the plants columns of `data/schema/001_base.sql`.
+`cleaned/gipt_2026-09_renewables_operating.csv.gz` (committed, about 1.8 MB, 83k plants) and `cleaned/gipt_2026-09_manifest.json` (raw hash, counts, rows dropped). `load()` returns the plants columns of `data/schema/001_base.sql`. `load_locations()` returns name, state_code, technology, lon, lat, capacity_ac_mw and location_accuracy, for checks that must use exact positions only (site screening).
 
 ## How to run and test
 

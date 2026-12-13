@@ -113,6 +113,17 @@ def check_counts(counts: dict) -> None:
             raise ValueError(f"only {got} {tech} plants, expected >= {floor}; not writing the cleaned file")
 
 
+def load_locations(path: str | Path = CLEANED) -> pd.DataFrame:
+    """Cleaned extract -> name, state_code, technology, lon, lat, capacity_ac_mw, location_accuracy (for checks that
+    need to know which plant positions are exact; load() drops location_accuracy)."""
+    c = pd.read_csv(path, dtype={"source_ref": str})
+    cols = ["name", "state_code", "technology", "lon", "lat", "capacity_ac_mw", "location_accuracy"]
+    missing = [k for k in cols if k not in c.columns]
+    if missing:
+        raise ValueError(f"GEM cleaned extract lacks {missing}")
+    return c[cols].copy()
+
+
 def load(path: str | Path = CLEANED) -> pd.DataFrame:
     """Cleaned extract -> DataFrame with PLANT_COLUMNS (layers/plants validates it)."""
     c = pd.read_csv(path, dtype={"source_ref": str})

@@ -63,3 +63,11 @@ def test_committed_extract_loads_and_validates():
     import json
     m = json.loads(MANIFEST.read_text())
     assert m["counts"]["plants_out"] == len(plants) and m["counts"]["dropped_noncommercial_units"] > 0
+
+
+def test_load_locations_keeps_location_accuracy():
+    from data.sources import gem
+    d = gem.load_locations()
+    assert {"lon", "lat", "state_code", "location_accuracy"} <= set(d.columns)
+    tn = d[(d["state_code"] == "IN-TN") & d["technology"].str.contains("solar", case=False)]
+    assert set(tn["location_accuracy"]) <= {"exact", "approximate"} and (tn["location_accuracy"] == "exact").sum() >= 50

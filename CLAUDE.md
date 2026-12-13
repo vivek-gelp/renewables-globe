@@ -28,7 +28,7 @@ python -m services.jobs.build_globe            # fetches pinned GPPD if missing
 python scripts/make_clearsky_fixture.py        # Python reference for the browser estimate
 python scripts/make_readiness_fixture.py       # Python reference for the browser readiness rule
 python scripts/make_site_fixture.py            # Python reference for the browser site score
-python -m services.jobs.build_site --state tn  # site_tn.json + .bin (after build_grid and build_readiness)
+python -m services.jobs.build_site            # site_<state>.json + .bin per state with cells, site_states.json (after build_grid, build_readiness)
 python -m services.jobs.build_globe --api-out apps/web/api-data && python -m services.jobs.scan_sources export --out apps/web/api-data
 python -m services.jobs.watch_changes --test-alerts services/jobs/watch_changes/tests/watchers_sample.json --outbox out/alerts  # changes.json, feed.xml, test .eml
 python -m services.jobs.check_ctuil --report out/ctuil-watch.json   # new CTUIL declarations (needs ctuil.in; runs daily in Actions)

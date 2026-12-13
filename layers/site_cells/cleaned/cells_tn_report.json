@@ -1,7 +1,14 @@
 {
+  "state": "Tamil Nadu",
+  "bbox": [
+    76.2,
+    8.0,
+    80.4,
+    13.6
+  ],
   "cells": 155128,
-  "seconds": 187,
-  "built_at": "2026-12-13T00:57:29+00:00",
+  "seconds": 150,
+  "built_at": "2026-12-13T01:34:12+00:00",
   "dem_missing_cells": 0,
   "worldcover_missing_cells": 0,
   "elev_m": {
@@ -25,12 +32,12 @@
     "95": 31.59
   },
   "dist_ctuil_km": {
-    "5": 45.68,
-    "50": 158.28,
-    "95": 248.57
+    "5": 41.62,
+    "50": 157.88,
+    "95": 247.91
   },
   "hv_substations": 3065,
-  "ctuil_linked": 29,
+  "ctuil_linked": 30,
   "lc_mean": {
     "tree": 0.317,
     "shrub_grass": 0.234,
@@ -42,8 +49,7 @@
   },
   "generated_by": {
     "job": "services/jobs/site_cells",
-    "actions_run": 49048117562,
-    "branch": "spike/site-tn-1",
-    "note": "rerun with the site-cells job to refresh"
+    "actions_run": 49051500848,
+    "branch": "spike/site-tn-2"
   }
 }
