@@ -6,9 +6,11 @@ import { inject, pageview } from '@vercel/analytics';
 let started = false;
 const seen = new Set();
 
-/** Only on the deployed site: local and CI servers have no /_vercel/insights script. */
-export function analyticsHost(hostname) {
-  return !!hostname && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(hostname) && !hostname.endsWith('.localhost');
+// Production host only: previews, local and CI servers are not counted (previews would inflate visits).
+export const PRODUCTION_HOST = import.meta.env?.VITE_ANALYTICS_HOST || 'renewables-globe.vercel.app';
+
+export function analyticsHost(hostname, production = PRODUCTION_HOST) {
+  return !!hostname && hostname.toLowerCase() === production;
 }
 
 export function startAnalytics(hostname = globalThis.location?.hostname) {

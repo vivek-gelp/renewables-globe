@@ -128,6 +128,15 @@ export function mcpHandler(deps) {
 export function clientErrorHandler(log = (rec) => console.error('[client-error]', JSON.stringify(rec))) {
   return async (req, res) => {
     if (req.method !== 'POST') return send(res, 405, { error: 'POST an error report' }, { Allow: 'POST' });
+    const h = req.headers || {};
+    if (!/^application\/json\b/i.test(h['content-type'] || '')) return send(res, 415, { error: 'send JSON' });
+    // Same-origin only: a browser on another site sends its own Origin; no Origin (curl, beacons on old browsers) is allowed.
+    const host = String(h['x-forwarded-host'] || h.host || '').split(',')[0].trim().toLowerCase();
+    if (h.origin && host) {
+      let from = '';
+      try { from = new URL(h.origin).host.toLowerCase(); } catch { /* bad Origin */ }
+      if (from !== host) return send(res, 403, { error: 'reports only from this site' });
+    }
     try {
       const body = await readBody(req);
       if (body.length > MAX_REPORT) return send(res, 413, { error: 'report too large' });

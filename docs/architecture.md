@@ -14,6 +14,9 @@ milestone-1-ctuil:   data/sources/ctuil -> layers/substations_india -> features/
 milestone-2-weather: data/sources/ecmwf_open -> layers/weather -> features/live_output (nwp) ; data/sources/osm_power -> layers/grid
 milestone-5-watch:   ctuil.in -> services/jobs/check_ctuil (daily, Actions) -> ctuil-watch/<date> branch + issue -> reviewed PR
                      readiness.json -> features/watch -> services/jobs/watch_changes -> changes.json, feed.xml -> watch list in the browser
+v1.1-site-tn:        Copernicus DEM + ESA WorldCover + OSM -> services/jobs/site_cells (Actions, on demand) -> layers/site_cells (cleaned, committed)
+                     -> services/jobs/build_site (+ grid_substations.geojson, readiness.json: nearest CTUIL and margin, every deploy)
+                     -> site_tn.json + site_tn.bin -> browser scores every cell with the user's weights (src/site.js = features/site_score)
 ```
 
 Tier order (checked by `scripts/check_imports.py`): shared <- data/sources <- layers <- features <- services. Apps read served files only.

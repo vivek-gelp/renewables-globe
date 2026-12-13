@@ -85,7 +85,7 @@ jobs:
         run: |
           python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive --out out/site
           python -m services.jobs.build_grid --readiness out/site/readiness.json --out out/site
-      - run: python -m services.research.site_tn_spike --grid out/site/grid_substations.geojson --readiness out/site/readiness.json --out spike_site_tn
+      - run: python -m services.jobs.site_cells --grid out/site/grid_substations.geojson --readiness out/site/readiness.json --out spike_site_tn
       - name: Commit results to a spike-results branch
         if: always() && github.event_name == 'push'
         run: |

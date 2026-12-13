@@ -9,6 +9,8 @@ Live jobs that turn sources into served data, one folder per job. Each is re-run
 | `build_globe/` | plants and weather files for the globe, plants/v1 records for the API |
 | `build_grid/` | India grid layer from OSM |
 | `build_readiness/` | CTUIL readiness cards |
+| `site_cells/` | site-screening cells for one state from DEM, land cover and OSM (Actions, on demand) |
+| `build_site/` | served site-screening grid (site_<state>.json + .bin), nearest CTUIL per cell, check against real plants |
 | `watch_changes/` | what changed in the latest declaration: changes.json, feed.xml, test alert emails |
 | `check_ctuil/` | daily look for new CTUIL declarations (Actions) |
 | `scan_sources/` | source register checks and sources/v1 export |

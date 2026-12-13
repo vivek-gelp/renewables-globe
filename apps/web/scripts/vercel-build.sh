@@ -17,6 +17,8 @@ python3 -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive --out
 python3 -m services.jobs.watch_changes --readiness apps/web/public/data/readiness.json --out apps/web/public/data
 # India grid from the committed OSM extract; readiness.json above supplies the CTUIL names to link
 python3 -m services.jobs.build_grid --osm data/sources/osm_power/cleaned --readiness apps/web/public/data/readiness.json --out apps/web/public/data
+# site screening cells (v1.1, Tamil Nadu): static rasters + live CTUIL links and margins
+python3 -m services.jobs.build_site --state tn --out apps/web/public/data
 python3 -m services.jobs.scan_sources export --out apps/web/public/data  # sources/v1 from data/registry
 # the API (apps/web/api, routes in vercel.json) serves the same register file
 cp apps/web/public/data/sources.json apps/web/api-data/sources.json

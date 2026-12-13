@@ -1,4 +1,4 @@
-"""Spike (v1.1 site selection, Tamil Nadu): build a 1 km screening grid from open rasters, in Actions.
+"""Job (v1.1 site selection, Tamil Nadu first): build the 1 km screening cells from open rasters, in Actions.
 
 For every ~1 km cell (1/120 degree, aligned to the Copernicus DEM tiles) inside Tamil Nadu:
   elevation mean, slope mean and 90th percentile (Copernicus DEM GLO-30),
@@ -6,9 +6,10 @@ For every ~1 km cell (1/120 degree, aligned to the Copernicus DEM tiles) inside 
   land-cover shares (ESA WorldCover 2021 v200: tree, grass/shrub, cropland, built-up, bare, water, wetland),
   distance to the nearest OSM substation at 220 kV and above, and to the nearest CTUIL-linked one with its
   latest solar-hour margin (our own grid and readiness files).
-Writes cells.csv.gz, report.json and sources.json (every URL, licence and fetch time). Nothing is served.
+Writes cells.csv.gz, report.json and sources.json (every URL, licence and fetch time); a reviewed PR copies
+them into layers/site_cells/cleaned, and services/jobs/build_site serves them.
 
-    python -m services.research.site_tn_spike --grid out/site/grid_substations.geojson \
+    python -m services.jobs.site_cells --grid out/site/grid_substations.geojson \
         --readiness out/site/readiness.json --out spike_site_tn
 """
 from __future__ import annotations
