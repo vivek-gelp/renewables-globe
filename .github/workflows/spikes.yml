@@ -10,7 +10,7 @@ on:
     branches: ['spike/**']
 jobs:
   ctuil:
-    if: ${{ !startsWith(github.ref_name, 'spike/grid') }}
+    if: ${{ !startsWith(github.ref_name, 'spike/grid') && !startsWith(github.ref_name, 'spike/site') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -31,7 +31,7 @@ jobs:
           git push -f origin "$B"
 
   weather:
-    if: ${{ !startsWith(github.ref_name, 'spike/grid') }}
+    if: ${{ !startsWith(github.ref_name, 'spike/grid') && !startsWith(github.ref_name, 'spike/site') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -70,4 +70,29 @@ jobs:
           git checkout -b "$B"
           git add -f spike_grid data/raw/osm || true
           git commit -m "Grid spike results from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"
+
+  site_tn:
+    if: ${{ startsWith(github.ref_name, 'spike/site-tn') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e . rasterio shapely scipy
+      - name: Our grid and readiness files
+        run: |
+          python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive --out out/site
+          python -m services.jobs.build_grid --readiness out/site/readiness.json --out out/site
+      - run: python -m services.research.site_tn_spike --grid out/site/grid_substations.geojson --readiness out/site/readiness.json --out spike_site_tn
+      - name: Commit results to a spike-results branch
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}-site"
+          git checkout -b "$B"
+          git add -f spike_site_tn
+          git commit -m "Site spike results from ${GITHUB_SHA::7}" || exit 0
           git push -f origin "$B"
