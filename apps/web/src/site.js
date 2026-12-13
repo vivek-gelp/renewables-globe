@@ -52,16 +52,21 @@ export function decode(meta, buf) {
   const cols = {};
   for (const c of meta.columns) {
     const T = c.dtype === 'u2' ? Uint16Array : Uint8Array;
-    cols[c.name] = { a: new T(buf, c.offset, meta.n), scale: c.scale };
+    cols[c.name] = { a: new T(buf, c.offset, meta.n), scale: c.scale, dtype: c.dtype };
   }
   const index = new Int32Array(meta.nx * meta.ny).fill(-1);
   for (let i = 0; i < meta.n; i += 1) index[cols.iy.a[i] * meta.nx + cols.ix.a[i]] = i;
   return { meta, cols, index };
 }
 
+const MAX = { u1: 255, u2: 65535 };
+
 export function cellAt(site, i) {
-  const c = {};
-  for (const [name, { a, scale }] of Object.entries(site.cols)) c[name] = a[i] / scale;
+  const c = { capped: {} };
+  for (const [name, { a, scale, dtype }] of Object.entries(site.cols)) {
+    c[name] = a[i] / scale;
+    if (a[i] === MAX[dtype]) c.capped[name] = true;   // stored at the column's ceiling: true value is higher
+  }
   const ct = site.meta.ctuil[c.ctuil] || {};
   c.ctuil_name = ct.name;
   c.ctuil_solar_margin_mw = ct.solar_margin_mw ?? null;
@@ -113,6 +118,10 @@ export function topShare(scores, threshold = 70) {
 }
 
 const pct = (v) => `${Math.round(v * 100)}%`;
+/** A value stored at its column's ceiling is shown as "over X" (X rounded down), never as if exact. */
+export function shown(c, name, text) {
+  return c.capped?.[name] ? `over ${text(Math.floor(c[name]))}` : text(c[name]);
+}
 export function reportHtml(site, c, weights, plantMw) {
   const r = siteScore(c, weights, plantMw);
   const m = site.meta;
@@ -123,8 +132,8 @@ export function reportHtml(site, c, weights, plantMw) {
     ${r.excluded.length ? `<div class="sub">${r.excluded.map(escapeHtml).join('; ')}</div>` : ''}
     <div class="sub">Cell ${c.lat.toFixed(3)}, ${c.lon.toFixed(3)} (about 1 km), ${escapeHtml(m.state)}, for a ${escapeHtml(plantMw)} MW plant.</div>
     ${rows}
-    <div class="sub">Slope ${c.slope_mean_deg.toFixed(1)}° mean, ${c.slope_p90_deg.toFixed(0)}° in the steepest tenth; ${c.rel_elev_5km_m.toFixed(1)} m above the lowest ground within 5 km; elevation ${Math.round(c.elev_m)} m.</div>
+    <div class="sub">Slope ${shown(c, 'slope_mean_deg', (v) => `${v.toFixed(1)}°`)} mean, ${shown(c, 'slope_p90_deg', (v) => `${v.toFixed(0)}°`)} in the steepest tenth; ${shown(c, 'rel_elev_5km_m', (v) => `${v.toFixed(1)} m`)} above the lowest ground within 5 km; elevation ${Math.round(c.elev_m)} m.</div>
     <div class="sub">Land: ${escapeHtml(land)}.</div>
-    <div class="sub">${c.dist_sub220_km.toFixed(1)} km to the nearest 220 kV+ substation (OpenStreetMap); ${Math.round(c.dist_ctuil_km)} km to ${escapeHtml(c.ctuil_name || 'an ISTS substation')} (${escapeHtml(margin)}, CTUIL).</div>
+    <div class="sub">${shown(c, 'dist_sub220_km', (v) => `${v.toFixed(1)} km`)} to the nearest 220 kV+ substation (OpenStreetMap); ${shown(c, 'dist_ctuil_km', (v) => `${Math.round(v)} km`)} to ${escapeHtml(c.ctuil_name || 'an ISTS substation')} (${escapeHtml(margin)}, CTUIL).</div>
     <div class="sub">Not scored: ${escapeHtml(m.not_scored.join('; '))}. Sources: Copernicus DEM GLO-30, ESA WorldCover 2021 (CC BY 4.0), OpenStreetMap (ODbL), CTUIL. Screening only: check land, title and flooding on the ground.</div></div>`;
 }

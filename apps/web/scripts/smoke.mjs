@@ -70,6 +70,14 @@ if (hasSite) {
   const layer = await page.evaluate(() => !!window.__map.getLayer('site'));
   await page.screenshot({ path: (process.argv[2] || 'smoke.png').replace('.png', '-site.png') });
   if (!layer) { console.error('site layer not on the map'); process.exit(1); }
+  // a second state, when built: switch and check the layer re-scores for it
+  const states = await page.evaluate(() => fetch('/data/site_states.json').then((r) => r.json()).catch(() => []));
+  if (Array.isArray(states) && states.length > 1) {
+    const code = states[1].code;
+    await page.selectOption('#site-state', code);
+    await page.waitForFunction((c) => window.__siteReady === true && window.__siteState === c, code, { timeout: 60000 });
+    console.log(`site state ok: ${code} -> ${(await page.textContent('#site-stats')).trim().slice(0, 40)}`);
+  }
   const credits = await page.textContent('#sources');
   if (!/Copernicus/.test(credits) || !/WorldCover/.test(credits)) { console.error('site sources missing from the sources list'); process.exit(1); }
   console.log(`site ok: ${before.trim().slice(0, 40)} -> ${after.trim().slice(0, 40)}`);

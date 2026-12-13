@@ -17,7 +17,15 @@ STEP = 1 / 120
 LAND = ["lc_tree", "lc_shrub_grass", "lc_crop", "lc_built", "lc_bare", "lc_water", "lc_wetland"]
 NUM = ["lon", "lat", "elev_m", "slope_mean_deg", "slope_p90_deg", "rel_elev_5km_m", *LAND, "dist_sub220_km",
        "ctuil_solar_margin_mw", "dist_ctuil_km"]
-STATES = {"tn": {"name": "Tamil Nadu", "bbox": (76.2, 8.0, 80.4, 13.6), "min_cells": 120_000}}
+# Vivek's order (10 Dec 2026): Tamil Nadu, Andhra Pradesh, Gujarat, Rajasthan. bbox = the job's grid origin.
+STATES = {
+    "tn": {"name": "Tamil Nadu", "iso": "IN-TN", "bbox": (76.2, 8.0, 80.4, 13.6), "min_cells": 120_000},
+    "ap": {"name": "Andhra Pradesh", "iso": "IN-AP", "bbox": (76.6, 12.5, 84.9, 20.0), "min_cells": 170_000},
+}
+
+
+def has_cells(state: str) -> bool:
+    return (HERE / f"cells_{state}.csv.gz").exists()
 
 
 class CellsInvalid(ValueError):

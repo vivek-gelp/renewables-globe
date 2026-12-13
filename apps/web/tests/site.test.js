@@ -20,10 +20,10 @@ function tinySite() {
   const meta = { state: 'Test', n: 3, nx: 2, ny: 2, bbox: [78, 10, 78 + 2 / 120, 10 + 2 / 120], step: 1 / 120,
     ctuil: [{ name: 'Karur PS', solar_margin_mw: 323.9 }], not_scored: ['solar resource'], columns: [] };
   const spec = [['ix', 'u2', 1, [0, 1, 0]], ['iy', 'u2', 1, [0, 0, 1]], ['elev_m', 'u2', 1, [120, 130, 140]],
-    ['slope_mean_deg', 'u1', 10, [10, 50, 90]], ['slope_p90_deg', 'u1', 4, [12, 40, 100]], ['rel_elev_5km_m', 'u1', 4, [40, 2, 40]],
+    ['slope_mean_deg', 'u1', 10, [10, 50, 90]], ['slope_p90_deg', 'u1', 4, [12, 40, 100]], ['rel_elev_5km_m', 'u1', 4, [40, 2, 255]],
     ['lc_tree', 'u1', 200, [0, 0, 0]], ['lc_shrub_grass', 'u1', 200, [200, 100, 0]], ['lc_crop', 'u1', 200, [0, 100, 0]],
     ['lc_built', 'u1', 200, [0, 0, 0]], ['lc_bare', 'u1', 200, [0, 0, 0]], ['lc_water', 'u1', 200, [0, 0, 200]],
-    ['lc_wetland', 'u1', 200, [0, 0, 0]], ['dist_sub220_km', 'u1', 2, [6, 40, 6]], ['dist_ctuil_km', 'u1', 1, [10, 100, 10]], ['ctuil', 'u1', 1, [0, 0, 0]]];
+    ['lc_wetland', 'u1', 200, [0, 0, 0]], ['dist_sub220_km', 'u1', 2, [6, 40, 6]], ['dist_ctuil_km', 'u1', 1, [10, 100, 255]], ['ctuil', 'u1', 1, [0, 0, 0]]];
   let off = 0;
   const parts = [];
   for (const [name, dtype, scale, vals] of spec) {
@@ -59,4 +59,14 @@ test('decoding, cell lookup, painting and the report', () => {
   assert.match(html, /excluded/);
   assert.match(html, /mostly water or wetland/);
   assert.match(reportHtml(site, c, DEFAULT_WEIGHTS, 50), /Karur PS \(324 MW solar-hour margin, CTUIL\)/);
+});
+
+test('values stored at the column ceiling read "over X", others exact', () => {
+  const site = tinySite();
+  const c = cellAt(site, 2);
+  assert.deepEqual(c.capped, { rel_elev_5km_m: true, dist_ctuil_km: true });
+  const html = reportHtml(site, c, DEFAULT_WEIGHTS, 50);
+  assert.match(html, /over 63\.0 m above the lowest ground/);
+  assert.match(html, /over 255 km to Karur PS/);
+  assert.doesNotMatch(reportHtml(site, cellAt(site, 0), DEFAULT_WEIGHTS, 50), /\bover \d/);
 });

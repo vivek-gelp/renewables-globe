@@ -1,0 +1,55 @@
+{
+  "state": "Andhra Pradesh",
+  "bbox": [
+    76.6,
+    12.5,
+    84.9,
+    20.0
+  ],
+  "cells": 198202,
+  "seconds": 431,
+  "built_at": "2026-12-13T01:29:50+00:00",
+  "dem_missing_cells": 0,
+  "worldcover_missing_cells": 0,
+  "elev_m": {
+    "5": 4.32,
+    "50": 184.3,
+    "95": 726.78
+  },
+  "slope_mean_deg": {
+    "5": 0.47,
+    "50": 1.8,
+    "95": 20.05
+  },
+  "rel_elev_5km_m": {
+    "5": 1.77,
+    "50": 26.23,
+    "95": 292.71
+  },
+  "dist_sub220_km": {
+    "5": 3.87,
+    "50": 17.05,
+    "95": 46.23
+  },
+  "dist_ctuil_km": {
+    "5": 29.43,
+    "50": 150.77,
+    "95": 425.79
+  },
+  "hv_substations": 3065,
+  "ctuil_linked": 30,
+  "lc_mean": {
+    "tree": 0.27,
+    "shrub_grass": 0.212,
+    "crop": 0.456,
+    "built": 0.02,
+    "bare": 0.011,
+    "water": 0.026,
+    "wetland": 0.006
+  },
+  "generated_by": {
+    "job": "services/jobs/site_cells",
+    "actions_run": 49050683531,
+    "branch": "spike/site-ap-1"
+  }
+}

@@ -1,6 +1,6 @@
-"""Job (v1.1 site selection, Tamil Nadu first): build the 1 km screening cells from open rasters, in Actions.
+"""Job (v1.1 site selection, one state at a time): build the 1 km screening cells from open rasters, in Actions.
 
-For every ~1 km cell (1/120 degree, aligned to the Copernicus DEM tiles) inside Tamil Nadu:
+For every ~1 km cell (1/120 degree, aligned to the Copernicus DEM tiles) inside the state (--state tn | ap):
   elevation mean, slope mean and 90th percentile (Copernicus DEM GLO-30),
   relative elevation = cell mean minus the lowest cell mean within ~5 km (a first waterlogging proxy),
   land-cover shares (ESA WorldCover 2021 v200: tree, grass/shrub, cropland, built-up, bare, water, wetland),
@@ -27,7 +27,10 @@ import numpy as np
 
 UA = {"User-Agent": "re-products-site-spike/0.1"}
 STEP = 1 / 120                      # ~0.93 km at the equator
-BBOX = (76.2, 8.0, 80.4, 13.6)      # lon_min, lat_min, lon_max, lat_max (Tamil Nadu with margin)
+# lon_min, lat_min, lon_max, lat_max with margin; the same boxes are in layers/site_cells STATES
+STATES = {"tn": ("Tamil Nadu", (76.2, 8.0, 80.4, 13.6)), "ap": ("Andhra Pradesh", (76.6, 12.5, 84.9, 20.0))}
+BBOX = STATES["tn"][1]
+TILES: dict[str, list] = {"dem": [], "worldcover": []}   # every raster tile read, with when (raw-data rule)
 GEOB = "https://www.geoboundaries.org/api/current/gbOpen/IND/ADM1/"
 DEM = ("https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{lat:02d}_00_E{lon:03d}_00_DEM/"
        "Copernicus_DSM_COG_10_N{lat:02d}_00_E{lon:03d}_00_DEM.tif")
@@ -47,16 +50,20 @@ def get_json(url: str, timeout: int = 60):
         return json.loads(r.read())
 
 
-def tn_polygon():
+def now() -> str:
+    return dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+
+def state_polygon(state_name: str):
     from shapely.geometry import shape
     meta = get_json(GEOB)
     gj = get_json(meta["simplifiedGeometryGeoJSON"], timeout=180)
     for f in gj["features"]:
         name = (f["properties"].get("shapeName") or "").lower().replace(" ", "")
-        if name == "tamilnadu":
+        if name == state_name.lower().replace(" ", ""):
             SOURCES["geoboundaries"]["fetched"] = meta["simplifiedGeometryGeoJSON"]
             return shape(f["geometry"])
-    raise RuntimeError("Tamil Nadu not found in geoBoundaries IND ADM1")
+    raise RuntimeError(f"{state_name} not found in geoBoundaries IND ADM1")
 
 
 def cell_grid(poly):
@@ -83,7 +90,9 @@ def dem_stats(lon, lat):
                 z = src.read(1).astype("float32")           # 3600 x 3600 at these latitudes
         except Exception as e:  # sea-only tiles do not exist
             print("dem missing", url, repr(e)[:120])
+            TILES["dem"].append({"url": url, "read_at": now(), "missing": True})
             continue
+        TILES["dem"].append({"url": url, "read_at": now(), "shape": list(z.shape)})
         n = z.shape[0]
         px = 1 / n                                          # degrees per pixel
         dy = px * 111_320.0
@@ -132,7 +141,9 @@ def worldcover_shares(lon, lat):
                 a = src.read(1, window=from_bounds(tx, ty, tx + 1, ty + 1, src.transform))
         except Exception as e:
             print("worldcover missing", url, repr(e)[:120])
+            TILES["worldcover"].append({"url": url, "window": [tx, ty, tx + 1, ty + 1], "read_at": now(), "missing": True})
             continue
+        TILES["worldcover"].append({"url": url, "window": [tx, ty, tx + 1, ty + 1], "read_at": now()})
         b = a.shape[0] // 120                               # 100 px per cell
         blocks = a[: b * 120, : b * 120].reshape(120, b, 120, b)
         sel = np.where((np.floor(lat) == ty) & (np.floor(lon) == tx))[0]
@@ -148,7 +159,7 @@ def worldcover_shares(lon, lat):
 def nearest(lon, lat, pts):
     """Distance (km) and index of the nearest point, on a local equirectangular projection."""
     from scipy.spatial import cKDTree
-    k = math.cos(math.radians(11))
+    k = math.cos(math.radians(float(np.mean(lat))))
     tree = cKDTree(np.c_[pts[:, 0] * k, pts[:, 1]])
     d, i = tree.query(np.c_[lon * k, lat])
     return d * 111.32, i
@@ -163,12 +174,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grid", required=True, help="grid_substations.geojson from services/jobs/build_grid")
     ap.add_argument("--readiness", required=True)
-    ap.add_argument("--out", default="spike_site_tn")
+    ap.add_argument("--state", default="tn", choices=sorted(STATES))
+    ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    global BBOX
+    state_name, BBOX = STATES[a.state]
+    a.out = a.out or f"spike_site_{a.state}"
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    poly = tn_polygon()
+    poly = state_polygon(state_name)
     lon, lat = cell_grid(poly)
     print("cells", lon.size)
     elev, smean, sp90 = dem_stats(lon, lat)
@@ -198,12 +213,12 @@ def main():
     def q(v):
         v = v[np.isfinite(v)]
         return {p: round(float(np.percentile(v, p)), 2) for p in (5, 50, 95)} if v.size else None
-    rep = {"cells": int(lon.size), "seconds": round(time.time() - t0), "built_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+    rep = {"state": state_name, "bbox": list(BBOX), "cells": int(lon.size), "seconds": round(time.time() - t0), "built_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
            "dem_missing_cells": int(np.isnan(elev).sum()), "worldcover_missing_cells": int(np.isnan(wc["crop"]).sum()),
            "elev_m": q(elev), "slope_mean_deg": q(smean), "rel_elev_5km_m": q(rel), "dist_sub220_km": q(d_sub), "dist_ctuil_km": q(d_ct),
            "hv_substations": int(len(hv)), "ctuil_linked": int(len(lp)), "lc_mean": {k: round(float(np.nanmean(v)), 3) for k, v in wc.items()}}
     (out / "report.json").write_text(json.dumps(rep, indent=2))
-    (out / "sources.json").write_text(json.dumps(SOURCES, indent=2))
+    (out / "sources.json").write_text(json.dumps({**SOURCES, "tiles": TILES}, indent=2))
     print(json.dumps(rep, indent=2))
 
 

@@ -18,6 +18,7 @@ import numpy as np
 from data.sources import gem
 from features.site_score import DEFAULT_WEIGHTS, LAND_VALUE, LIMITS, plant_percentiles, site_score
 from layers.site_cells import LAND, STATES, STEP, load, provenance
+from layers.site_cells import has_cells as layer_has
 
 # (column, dtype, scale): stored = round(value * scale), clamped to the dtype; value = stored / scale
 COLUMNS = [
@@ -77,16 +78,23 @@ def build(state: str = "tn", out: str = "apps/web/public/data", grid: str = "app
     # scores on the full-precision cells (validation and the summary)
     recs = df.to_dict("records")
     scores = np.array([site_score(r)["score"] for r in recs])
-    import pandas as pd
-    plants = pd.read_csv(gem.CLEANED)  # the cleaned extract keeps location_accuracy; load() drops it
-    p = plants[(plants["state_code"] == "IN-TN") & plants["technology"].str.contains("solar", case=False)]
+    plants = gem.load_locations()
+    p = plants[(plants["state_code"] == meta["iso"]) & plants["technology"].str.contains("solar", case=False)]
     exact = p[p["location_accuracy"] == "exact"]
     idx = {(a, b): i for i, (a, b) in enumerate(zip(df["ix"], df["iy"], strict=True))}
     pix = np.round((exact["lon"] - x0) / STEP - 0.5).astype(int)
     piy = np.round((exact["lat"] - y0) / STEP - 0.5).astype(int)
     hits = [idx.get((a, b)) for a, b in zip(pix, piy, strict=True)]
     hit_scores = np.array([scores[i] for i in hits if i is not None])
+    hit_idx = [i for i in hits if i is not None]
+    # sensitivity: is the check carried by distance to the grid (plants have their own substations in OSM)?
+    sens = {}
+    for label, off in (("without_grid", ("grid",)), ("without_grid_or_ctuil", ("grid", "ctuil"))):
+        w = {**DEFAULT_WEIGHTS, **{k: 0 for k in off}}
+        s2 = np.array([site_score(r, w)["score"] for r in recs])
+        sens[label] = plant_percentiles(s2, s2[hit_idx])["median_percentile"]
     validation = {**plant_percentiles(scores, hit_scores), "plants_in_state": int(len(p)), "exact_locations": int(len(exact)),
+                  "left_out_inexact": int(len(p) - len(exact)), "median_percentile_sensitivity": sens,
                   "source": "GEM GIPT Sept 2026, operating solar, exact locations",
                   "reading": "a median percentile well above 50 means cells where developers built score high"}
 
@@ -106,21 +114,31 @@ def build(state: str = "tn", out: str = "apps/web/public/data", grid: str = "app
            "ctuil": [{"name": n, "solar_margin_mw": margin_of.get(n)} for n in names],
            "weights": DEFAULT_WEIGHTS, "land_value": LAND_VALUE, "limits": LIMITS,
            "summary": {"median_score": round(float(np.median(scores)), 1), "share_excluded": round(float((scores == 0).mean()), 3)},
-           "validation": validation, "sources": prov["sources"], "cells_built": prov["report"].get("built_at"),
+           "validation": validation, "sources": {k: v for k, v in prov["sources"].items() if k != "tiles"}, "cells_built": prov["report"].get("built_at"),
            "not_scored": ["solar resource (Global Solar Atlas licence to confirm)", "protected areas", "land ownership"]}
     (out_dir / f"site_{state}.json").write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False))
+    write_index(out_dir)
     return {"cells": doc["n"], "bytes": offset, "ctuil": len(names), "median_score": doc["summary"]["median_score"],
             "validation": validation}
 
 
+def write_index(out_dir: Path) -> list[dict]:
+    """site_states.json: the states whose files are present, in Vivek's order (the browser's state picker)."""
+    have = [{"code": k, "name": v["name"]} for k, v in STATES.items() if (out_dir / f"site_{k}.json").exists()]
+    (out_dir / "site_states.json").write_text(json.dumps(have, separators=(",", ":")))
+    return have
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--state", default="tn")
+    ap.add_argument("--state", default="all", help="a state code, or all states that have cells")
     ap.add_argument("--out", default="apps/web/public/data")
     ap.add_argument("--grid", default="apps/web/public/data/grid_substations.geojson")
     ap.add_argument("--readiness", default="apps/web/public/data/readiness.json")
     a = ap.parse_args()
-    print(json.dumps(build(a.state, a.out, a.grid, a.readiness), indent=2))
+    states = [k for k in STATES if layer_has(k)] if a.state == "all" else [a.state]
+    for s in states:
+        print(s, json.dumps(build(s, a.out, a.grid, a.readiness), indent=2))
 
 
 if __name__ == "__main__":

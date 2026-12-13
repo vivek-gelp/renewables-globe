@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Builds the static site-screening cells for one state (Tamil Nadu first): about 1 km cells (1/120 degree) with slope, a low-lying-ground proxy, land cover shares and distances to the grid. Started as the v1.1 feasibility spike (13 Dec 2026) and kept as the job that refreshes `layers/site_cells/cleaned/`.
+Builds the static site-screening cells for one state (`--state tn` or `ap`; boxes in `STATES`, same as layers/site_cells): about 1 km cells (1/120 degree) with slope, a low-lying-ground proxy, land cover shares and distances to the grid. Started as the v1.1 feasibility spike (13 Dec 2026) and kept as the job that refreshes `layers/site_cells/cleaned/`.
 
 ## Inputs
 
@@ -10,11 +10,11 @@ geoBoundaries IND ADM1 (state outline, used to clip), Copernicus DEM GLO-30 tile
 
 ## Outputs
 
-`cells.csv.gz` (one row per cell), `report.json` (counts, percentiles, missing tiles, timing), `sources.json` (URLs and licences), committed by the spikes workflow to `spike-results/<branch>-site`. A person copies them into `layers/site_cells/cleaned/` as `cells_<state>.csv.gz`, `cells_<state>_report.json` (with `generated_by` naming the Actions run) and `cells_<state>_sources.json`, in a reviewed PR.
+`cells.csv.gz` (one row per cell), `report.json` (counts, percentiles, missing tiles, timing), `sources.json` (URLs, licences and every DEM and WorldCover tile read, with read time), committed by the spikes workflow to `spike-results/<branch>-site`. A person copies them into `layers/site_cells/cleaned/` as `cells_<state>.csv.gz`, `cells_<state>_report.json` (with `generated_by` naming the Actions run) and `cells_<state>_sources.json`, in a reviewed PR.
 
 ## How to run and test
 
-Push a `spike/site-tn*` branch (spikes workflow, job `site_tn`, about 3 minutes for 155,128 cells). Locally it needs network access to the hosts above, which Claude's cloud sessions do not have. The output is checked by `layers/site_cells` (`python -m pytest layers/site_cells`) when it is copied in.
+Push a `spike/site-<state>-<n>` branch, e.g. `spike/site-ap-1` (spikes workflow, job `site_cells`; about 3 minutes for Tamil Nadu, 7 for Andhra Pradesh). Locally it needs network access to the hosts above, which Claude's cloud sessions do not have. The output is checked by `layers/site_cells` (`python -m pytest layers/site_cells`) when it is copied in.
 
 ## Depends on
 
