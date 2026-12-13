@@ -46,12 +46,12 @@ export async function setupSite(map, el, data, onSources = () => {}) {
     const v = meta.validation || {};
     const left = v.left_out_inexact ?? (v.plants_in_state != null && v.plants != null ? v.plants_in_state - v.plants : null);
     const picker = list.length > 1
-      ? `<label class="toggle">State <select id="site-state">${list.map((s) => `<option value="${escapeHtml(s.code)}"${s.code === state ? ' selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></label>`
+      ? `<div class="ask"><label for="site-state">State</label><select id="site-state">${list.map((s) => `<option value="${escapeHtml(s.code)}"${s.code === state ? ' selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></div>`
       : '';
     el.innerHTML = `<h2>Site screening: ${escapeHtml(meta.state)} (preview)</h2>
       ${picker}
-      <p class="note">About 1 km cells scored on slope, low-lying ground, open land and distance to the grid, for a ${escapeHtml(request.mw)} MW plant (plant size is set in the India panel). Screening only, not a site assessment.</p>
-      <button id="site-toggle" class="seg-btn">${shown ? 'Hide' : 'Show'} on the map</button>
+      <p class="note">About 1 km cells scored on slope, low-lying ground, open land and distance to the grid, for a ${escapeHtml(request.mw)} MW plant (plant size is set in the India grid view). Screening only, not a site assessment.</p>
+      <button id="site-toggle" class="btn primary" aria-pressed="${shown}">${shown ? 'Hide' : 'Show'} on the map</button>
       ${shown ? `<div class="weights">${FACTORS.map((k) => `<label>${escapeHtml(FACTOR_LABEL[k])} <input type="range" min="0" max="10" step="1" data-w="${k}" value="${weights[k]}" /> <b>${weights[k]}</b></label>`).join('')}</div>` : ''}
       <p class="note" id="site-stats">${stats}</p>
       <p class="note">Check against reality: of ${escapeHtml(v.plants ?? '?')} operating solar plants in ${escapeHtml(meta.state)} with exact locations (GEM${left ? `; ${escapeHtml(left)} of ${escapeHtml(v.plants_in_state)} left out for inexact locations` : ''}), the median sits at the ${escapeHtml(v.median_percentile ?? '?')}th percentile of cell scores and ${Math.round((v.share_in_top_30pct || 0) * 100)}% are in the top 30%. Not scored yet: ${escapeHtml((meta.not_scored || []).join('; '))}.</p>`;

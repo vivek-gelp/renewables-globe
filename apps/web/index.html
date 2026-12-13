@@ -4,29 +4,47 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Live renewables globe</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23ffb703%22/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#d2dae1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23151b20%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%223%22 fill=%22%23c25e0c%22/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <div id="map"></div>
-  <aside id="panel">
-    <h1>Live renewables globe</h1>
-    <p class="sub" id="when">Loading…</p>
-    <div id="stats"></div>
-    <div class="legend" id="legend"></div>
-    <label class="toggle"><input type="checkbox" id="only-live" /> Only solar and wind</label>
-    <h2>Estimated output now, top countries</h2>
-    <ol id="top"></ol>
-    <p class="note" id="method"></p>
-    <p class="note" id="grid-note" hidden></p>
-    <details>
-      <summary>Sources and licences</summary>
-      <ul id="sources"></ul>
-      <p class="note">Privacy: no cookies. Visits are counted by Vercel Web Analytics (no personal data). If the page breaks, the error message, script name, line and page path are sent to our logs; nothing else.</p>
-    </details>
-    <section id="readiness" hidden></section>
-    <section id="site" hidden></section>
-    <p class="note" id="report-line">Wrong plant or number? <a id="report" href="#">Report it</a>.</p>
+  <a class="skip" href="#views">Skip to the panel</a>
+  <div id="map" role="region" aria-label="Globe of renewable plants"></div>
+  <aside id="panel" data-sheet="peek" aria-label="Renewables globe panel">
+    <div class="head">
+      <button class="handle" id="sheet-handle" aria-expanded="false" aria-controls="views" aria-label="Show more of the panel"></button>
+      <h1>Live renewables globe</h1>
+      <p class="sub" id="when">Loading…</p>
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" id="tab-globe" data-view="globe" aria-controls="view-globe" aria-selected="true">Globe</button>
+        <button role="tab" id="tab-india" data-view="india" aria-controls="view-india" aria-selected="false" tabindex="-1" hidden>India grid</button>
+        <button role="tab" id="tab-site" data-view="site" aria-controls="view-site" aria-selected="false" tabindex="-1" hidden>Site screening</button>
+      </div>
+    </div>
+    <div class="views" id="views" tabindex="-1">
+      <section id="view-globe" role="tabpanel" aria-labelledby="tab-globe">
+        <div id="stats"></div>
+        <div class="legend" id="legend"></div>
+        <label class="toggle"><input type="checkbox" id="only-live" /> Only solar and wind</label>
+        <h2>Estimated output now, top countries</h2>
+        <ol class="top" id="top"></ol>
+        <p class="note" id="method"></p>
+        <p class="note" id="grid-note" hidden></p>
+        <details>
+          <summary>Sources and licences</summary>
+          <ul id="sources"></ul>
+          <p class="note">Privacy: no cookies. Visits are counted by Vercel Web Analytics (no personal data). If the page breaks, the error message, script name, line and page path are sent to our logs; nothing else.</p>
+        </details>
+        <p class="note" id="report-line">Wrong plant or number? <a id="report" href="#">Report it</a>.</p>
+      </section>
+      <section id="view-india" role="tabpanel" aria-labelledby="tab-india" hidden>
+        <div id="readiness" hidden></div>
+      </section>
+      <section id="view-site" role="tabpanel" aria-labelledby="tab-site" hidden>
+        <div id="site" hidden></div>
+      </section>
+    </div>
   </aside>
   <script type="module" src="/src/main.js"></script>
 </body>

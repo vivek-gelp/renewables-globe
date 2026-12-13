@@ -32,6 +32,9 @@ if (gridServed) {
 // India readiness (milestone 4): the MW input re-judges every substation
 const hasReadiness = await page.evaluate(() => !document.getElementById('readiness').hidden);
 if (hasReadiness) {
+  // views are tabs (src/views.js): the India tab appears once readiness.json loads
+  await page.click('#tab-india');
+  await page.waitForFunction(() => window.__view === 'india', null, { timeout: 10000 });
   const count = async () => page.evaluate(() => Number(document.querySelector('#ss-count b').textContent));
   await page.fill('#ss-mw', '1');
   await page.dispatchEvent('#ss-mw', 'change');
@@ -52,6 +55,9 @@ if (hasReadiness) {
   await page.click('#readiness [data-watch]');
   await page.reload({ waitUntil: 'load' });
   await page.waitForFunction(() => !document.getElementById('readiness').hidden, null, { timeout: 30000 });
+  // the URL keeps #india, so the reload reopens the India view
+  const view = await page.evaluate(() => window.__view);
+  if (view !== 'india') { console.error(`reload with #india opened "${view}"`); process.exit(1); }
   const kept = await page.evaluate((n) => [...document.querySelectorAll('#readiness [data-watch]')].some((b) => b.dataset.watch === n && b.getAttribute('aria-pressed') === 'true'), first);
   if (!kept) { console.error(`watched "${first}" was not kept after reload`); process.exit(1); }
   console.log(`watch ok: "${first}" kept after reload; changes list ${changes ? 'shown' : 'not served'}`);
@@ -61,6 +67,7 @@ const siteServed = await page.evaluate(() => fetch('/data/site_tn.json').then((r
 const hasSite = siteServed && await page.waitForFunction(() => !document.getElementById('site').hidden, null, { timeout: 30000 }).then(() => true).catch(() => false);
 if (siteServed && !hasSite) { console.error('site_tn.json is served but the site panel never showed'); process.exit(1); }
 if (hasSite) {
+  await page.click('#tab-site');
   await page.click('#site-toggle');
   await page.waitForFunction(() => window.__siteReady === true, null, { timeout: 60000 });
   const before = await page.textContent('#site-stats');
