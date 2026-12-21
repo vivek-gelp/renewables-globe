@@ -1,0 +1,9 @@
+url,title,countries,region,year,licence,tags,list_id,section
+https://www.overwatts.com/,OverWatts,*,,,,map,awesome-grid-mapping,Global Data Catalogs
+https://aloeenergy.org/research/sapp-grid,"Aloe Energy - SAPP grid atlas: transmission lines, substations, power plants, project pipeline and draft master plan 2025-2045",,,2026,,map;capacitydata,awesome-grid-mapping,Cross-Border Projects and Resources
+https://aloeenergy.org/research/eapp-grid,"Aloe Energy - EAPP grid atlas: Eastern Africa Power Pool core grid, power plants and transmission pipeline",,,2026,,map;capacitydata,awesome-grid-mapping,Cross-Border Projects and Resources
+https://aloeenergy.org/research/grid-edge,"Aloe Energy - Near the grid, not on it: people without night-time light by distance to the grid, 39 African countries",,,2026,,map,awesome-grid-mapping,Cross-Border Projects and Resources
+https://aloeenergy.org/research/mdg-grid,"Aloe Energy - Madagascar grid atlas: JIRAMA grids, power plants and transmission projects",MDG,,2026,,map;capacitydata,awesome-grid-mapping,National-level Projects and Resources
+https://condorgrid.com/explorar,"CondorGrid - interactive map of power plants, substations and transmission lines with their owners, 28 countries of Latin America and the Caribbean",,,2026,,map,awesome-grid-mapping,Cross-border Projects and Resources
+https://condorgrid.com/datos-abiertos,"CondorGrid open data - power plants, substations, transmission lines and pipelines of Brazil, Chile, Argentina, Peru, Colombia and Bolivia, with a link to each ",,,2026,cc-by-4.0,dataset,awesome-grid-mapping,Cross-border Projects and Resources
+https://kraftnat.ax/driftcentralen/,Kraftnät Åland,ALA,,,,,emaps-data-sources,Real-time electricity data sources

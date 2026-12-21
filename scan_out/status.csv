@@ -1,0 +1,160 @@
+id,url,checked_at,http,final_url,fingerprint,previous_fingerprint,changed,error
+wri-gppd,https://github.com/wri/global-power-plant-database,2026-12-21T09:18:01+00:00,200,https://github.com/wri/global-power-plant-database,2d76100a0d16b97a,2d76100a0d16b97a,False,
+gem-gipt,https://globalenergymonitor.org/projects/global-integrated-power-tracker/,2026-12-21T09:18:01+00:00,200,https://globalenergymonitor.org/projects/global-integrated-power-tracker,4a8232ffcaf2b424,4a8232ffcaf2b424,False,
+gem-solar,https://globalenergymonitor.org/projects/global-solar-power-tracker/,2026-12-21T09:18:01+00:00,200,https://globalenergymonitor.org/projects/global-solar-power-tracker,c4ebc4476e38c16f,e623aac0220bf58f,True,
+gem-wind,https://globalenergymonitor.org/projects/global-wind-power-tracker/,2026-12-21T09:18:01+00:00,200,https://globalenergymonitor.org/projects/global-wind-power-tracker,a176e3960372bbdc,3c148a58ceb04fde,True,
+tz-sam,https://www.transitionzero.org/products/solar-asset-mapper,2026-12-21T09:18:01+00:00,429,https://www.transitionzero.org/products/solar-asset-mapper,,,False,HTTP 429
+grw,https://www.globalrenewableswatch.org/,2026-12-21T09:18:01+00:00,403,https://www.globalrenewableswatch.org/,,,False,HTTP 403
+osm-power,https://wiki.openstreetmap.org/wiki/Power_networks,2026-12-21T09:18:01+00:00,200,https://wiki.openstreetmap.org/wiki/Power_networks,700c272b3144f2b3,700c272b3144f2b3,False,
+openinframap,https://openinframap.org/,2026-12-21T09:18:01+00:00,200,https://openinframap.org/,b8a7529b604736ac,b8a7529b604736ac,False,
+gridfinder,https://gridfinder.org/,2026-12-21T09:18:01+00:00,200,https://gridfinder.org/,5b494b0e4416ffaa,02bae3e0bb7b7021,True,
+energydata-info,https://energydata.info/,2026-12-21T09:18:01+00:00,200,https://energydata.info/,fdbf5efdfeda5a52,fdbf5efdfeda5a52,False,
+irena-stat,https://www.irena.org/Data,2026-12-21T09:18:01+00:00,403,https://www.irena.org/Data,,,False,HTTP 403
+ember,https://ember-energy.org/data/api/,2026-12-21T09:18:01+00:00,403,https://ember-energy.org/data/api/,,,False,HTTP 403
+owid-energy,https://github.com/owid/energy-data,2026-12-21T09:18:01+00:00,200,https://github.com/owid/energy-data,c2f7dfa54c6f57c6,6a8b51832797ff50,True,
+electricitymaps,https://www.electricitymaps.com/,2026-12-21T09:18:01+00:00,200,https://www.electricitymaps.com/,e8f520dd66736b72,3c707489f1ce4446,True,
+global-solar-atlas,https://globalsolaratlas.info/,2026-12-21T09:18:01+00:00,200,https://globalsolaratlas.info/,09cc57626b84db3e,09cc57626b84db3e,False,
+global-wind-atlas,https://globalwindatlas.info/,2026-12-21T09:18:01+00:00,200,https://globalwindatlas.info/,dbd9bb5c6d34073d,dbd9bb5c6d34073d,False,
+oep,https://openenergyplatform.org/,2026-12-21T09:18:01+00:00,200,https://openenergyplatform.org/,c86df85a416a921f,c86df85a416a921f,False,
+ecmwf-open,https://www.ecmwf.int/en/forecasts/datasets/open-data,2026-12-21T09:18:01+00:00,200,https://www.ecmwf.int/en/forecasts/datasets/open-data,2897ba3fbc3f04b5,2897ba3fbc3f04b5,False,
+noaa-gfs,https://nomads.ncep.noaa.gov/,2026-12-21T09:18:01+00:00,200,https://nomads.ncep.noaa.gov/,8518361d2e9565c3,8518361d2e9565c3,False,
+dwd-icon,https://opendata.dwd.de/weather/nwp/,2026-12-21T09:18:01+00:00,200,https://opendata.dwd.de/weather/nwp/,fd30c653807756f9,fd30c653807756f9,False,
+era5,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels,2026-12-21T09:18:01+00:00,200,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview,716bd90a26114460,716bd90a26114460,False,
+cams-radiation,https://ads.atmosphere.copernicus.eu/datasets/cams-solar-radiation-timeseries,2026-12-21T09:18:01+00:00,200,https://ads.atmosphere.copernicus.eu/datasets/cams-solar-radiation-timeseries?tab=overview,8f113d5e12d09f25,8f113d5e12d09f25,False,
+nasa-power,https://power.larc.nasa.gov/,2026-12-21T09:18:01+00:00,200,https://power.larc.nasa.gov/,5ceaa3d00ed98f45,5ceaa3d00ed98f45,False,
+nrel-nsrdb,https://nsrdb.nrel.gov/,2026-12-21T09:18:01+00:00,0,https://nsrdb.nrel.gov/,,,False,URLError: <urlopen error [Errno -5] No address associated with hostname>
+open-meteo,https://open-meteo.com/,2026-12-21T09:18:01+00:00,200,https://open-meteo.com/,616e1ad5ec8f9ed1,616e1ad5ec8f9ed1,False,
+entsoe-tp,https://transparency.entsoe.eu/,2026-12-21T09:18:01+00:00,200,https://transparency.entsoe.eu/,726df1bcfffd7da1,726df1bcfffd7da1,False,
+entsoe-gridmap,https://www.entsoe.eu/data/map/,2026-12-21T09:18:01+00:00,200,https://www.entsoe.eu/data/map/,d367e1d584b953c7,d367e1d584b953c7,False,
+opsd,https://open-power-system-data.org/,2026-12-21T09:18:01+00:00,200,https://open-power-system-data.org/,7a81b20a3414f3a5,7a81b20a3414f3a5,False,
+jrc-ppdb,https://github.com/energy-modelling-toolkit/hydro-power-database,2026-12-21T09:18:01+00:00,200,https://github.com/energy-modelling-toolkit/hydro-power-database,2a00a3373fc3fa5d,2a00a3373fc3fa5d,False,
+olade-sielac,https://sielac.olade.org/,2026-12-21T09:18:01+00:00,200,https://sielac.olacde.org/,442bd121e8e99efc,e8b3c36388bc84e8,True,
+africa-energy-portal,https://africa-energy-portal.org/,2026-12-21T09:18:01+00:00,403,https://africa-energy-portal.org/,,,False,HTTP 403
+nordpool,https://data.nordpoolgroup.com/,2026-12-21T09:18:01+00:00,200,https://data.nordpoolgroup.com/,d51bc330f4398cdb,d51bc330f4398cdb,False,
+ind-cea,https://cea.nic.in/,2026-12-21T09:18:01+00:00,200,https://cea.nic.in/,4c937bfc29419a88,b498340ec21b526f,True,
+ind-npp,https://npp.gov.in/,2026-12-21T09:18:01+00:00,200,https://npp.gov.in/landing-home,c402892bc6c94ff5,f20b44e52fc4b797,True,
+ind-grid-india,https://grid-india.in/,2026-12-21T09:18:01+00:00,0,https://grid-india.in/,,,False,URLError: <urlopen error [Errno 104] Connection reset by peer>
+ind-ctuil,https://ctuil.in/renewable-energy-ol,2026-12-21T09:18:01+00:00,200,https://ctuil.in/renewable-energy-ol,8d3269a99e1015fc,53a6dcc86d342436,True,
+ind-mnre,https://mnre.gov.in/physical-progress/,2026-12-21T09:18:01+00:00,200,https://mnre.gov.in/physical-progress,e3b0c44298fc1c14,e3b0c44298fc1c14,False,
+ind-vidyut-pravah,https://vidyutpravah.in/,2026-12-21T09:18:01+00:00,0,https://vidyutpravah.in/,,,False,URLError: <urlopen error [Errno 104] Connection reset by peer>
+ind-merit,https://meritindia.in/,2026-12-21T09:18:01+00:00,0,https://meritindia.in/,,,False,URLError: <urlopen error [Errno 104] Connection reset by peer>
+ind-iex,https://www.iexindia.com/market-data/day-ahead-market/market-snapshot,2026-12-21T09:18:01+00:00,200,https://www.iexindia.com/market-data/day-ahead-market/market-snapshot,d45fedb65c1858eb,d45fedb65c1858eb,False,
+ind-seci,https://www.seci.co.in/,2026-12-21T09:18:01+00:00,200,https://www.seci.co.in/,26730e0cf1c12d8f,,False,
+ind-cerc,https://cercind.gov.in/,2026-12-21T09:18:01+00:00,0,https://cercind.gov.in/,,,False,URLError: <urlopen error [Errno 104] Connection reset by peer>
+ind-rpc-er,https://erpc.gov.in/,2026-12-21T09:18:01+00:00,200,https://www.erpc.gov.in/,545e6b67e9b2c43c,db3f83be5f642ae0,True,
+ind-rpc-nr,https://nrpc.gov.in/,2026-12-21T09:18:01+00:00,200,https://nrpc.gov.in/,7cd3397bc3a16bc3,7cd3397bc3a16bc3,False,
+ind-rpc-wr,https://www.wrpc.gov.in/,2026-12-21T09:18:01+00:00,0,https://www.wrpc.gov.in/,,a21c429bc0f86ffb,False,URLError: <urlopen error timed out>
+ind-rpc-sr,https://srpc.kar.nic.in/,2026-12-21T09:18:01+00:00,0,https://srpc.kar.nic.in/,,,False,URLError: <urlopen error timed out>
+ind-sldc-rj,https://sldc.rajasthan.gov.in/,2026-12-21T09:18:01+00:00,0,https://sldc.rajasthan.gov.in/,,,False,URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>
+ind-sldc-gj,https://www.sldcguj.com/,2026-12-21T09:18:01+00:00,403,https://www.sldcguj.com/,,,False,HTTP 403
+ind-sldc-ka,https://kptclsldc.in/,2026-12-21T09:18:01+00:00,200,https://kptclsldc.in/,bb3ae67a32173f40,,False,
+ind-niwe,https://niwe.res.in/,2026-12-21T09:18:01+00:00,200,https://niwe.res.in/,b567c26e10c4f0c7,44d387da116280a3,True,
+ind-imd,https://mausam.imd.gov.in/,2026-12-21T09:18:01+00:00,0,https://mausam.imd.gov.in/,,4bd6b9bf899a74c4,False,URLError: <urlopen error timed out>
+ind-data-gov,https://data.gov.in/,2026-12-21T09:18:01+00:00,403,https://data.gov.in/,,,False,HTTP 403
+ind-iced,https://iced.niti.gov.in/,2026-12-21T09:18:01+00:00,0,https://iced.niti.gov.in/,,7009e51c2a923992,False,URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>
+ind-bhuvan,https://bhuvan.nrsc.gov.in/,2026-12-21T09:18:01+00:00,200,https://bhuvan.nrsc.gov.in/ngmaps,91169ce6c61c948c,91169ce6c61c948c,False,
+usa-eia-api,https://www.eia.gov/opendata/,2026-12-21T09:18:01+00:00,200,https://www.eia.gov/opendata/,5fa240c069432291,65bf3771c20f7277,True,
+usa-eia-860,https://www.eia.gov/electricity/data/eia860m/,2026-12-21T09:18:01+00:00,200,https://www.eia.gov/electricity/data/eia860m/,d604a2bc0946aca3,8fb1eb827440dfaf,True,
+usa-uspvdb,https://energy.usgs.gov/uspvdb/,2026-12-21T09:18:01+00:00,200,https://energy.usgs.gov/uspvdb/,86e963da923bffc4,86e963da923bffc4,False,
+usa-uswtdb,https://energy.usgs.gov/uswtdb/,2026-12-21T09:18:01+00:00,200,https://energy.usgs.gov/uswtdb/,43744a43c794280e,43744a43c794280e,False,
+usa-hifld,https://maps.nccs.nasa.gov/mapping/rest/services/hifld_open/energy/FeatureServer,2026-12-21T09:18:01+00:00,0,https://maps.nccs.nasa.gov/mapping/rest/services/hifld_open/energy/FeatureServer,,,False,URLError: <urlopen error [Errno 101] Network is unreachable>
+usa-lbnl-queues,https://emp.lbl.gov/queues,2026-12-21T09:18:01+00:00,403,https://emp.lbl.gov/queues,,,False,HTTP 403
+usa-caiso,http://oasis.caiso.com/,2026-12-21T09:18:01+00:00,200,https://oasis.caiso.com/mrioasis/logon.do,f8447b4a8a3e7941,f8447b4a8a3e7941,False,
+usa-ercot,https://www.ercot.com/,2026-12-21T09:18:01+00:00,200,https://www.ercot.com/,f7617e6b96dabe97,f7617e6b96dabe97,False,
+usa-pjm,https://dataminer2.pjm.com/,2026-12-21T09:18:01+00:00,200,https://dataminer2.pjm.com/,462f4a2053de585b,462f4a2053de585b,False,
+usa-miso,https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/,2026-12-21T09:18:01+00:00,200,https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/,a36bc40c31e55487,a36bc40c31e55487,False,
+usa-nyiso,https://www.nyiso.com/energy-market-operational-data,2026-12-21T09:18:01+00:00,202,https://www.nyiso.com/energy-market-operational-data,,,False,
+usa-isone,https://www.iso-ne.com/isoexpress/,2026-12-21T09:18:01+00:00,200,https://www.iso-ne.com/isoexpress/,b4c067defc287737,87fbada5d9400744,True,
+usa-spp,https://portal.spp.org/,2026-12-21T09:18:01+00:00,200,https://portal.spp.org/,0204fdd99b3ec301,0204fdd99b3ec301,False,
+can-cer,https://www.cer-rec.gc.ca/en/data-analysis/,2026-12-21T09:18:01+00:00,200,https://www.cer-rec.gc.ca/en/data-analysis/,85800e055cc2b328,85800e055cc2b328,False,
+can-open-gov,https://open.canada.ca/,2026-12-21T09:18:01+00:00,200,https://open.canada.ca/en,61aca3242f609fb8,61aca3242f609fb8,False,
+can-ieso,https://reports-public.ieso.ca/public/,2026-12-21T09:18:01+00:00,200,https://reports-public.ieso.ca/public/,5cd26d280b6b813b,92047d06ffdedef9,True,
+can-aeso,https://www.aeso.ca/market/market-and-system-reporting/,2026-12-21T09:18:01+00:00,200,https://www.aeso.ca/market/market-and-system-reporting/,652c466add1767d8,120a234372af6cca,True,
+mex-cenace,https://www.cenace.gob.mx/,2026-12-21T09:18:01+00:00,200,https://www.cenace.gob.mx/,2b8bd158ee0ca6d7,2b8bd158ee0ca6d7,False,
+bra-aneel,https://dadosabertos.aneel.gov.br/,2026-12-21T09:18:01+00:00,200,https://dadosabertos.aneel.gov.br/,127081e07402f9a1,13b106a28879b098,True,
+bra-ons,https://dados.ons.org.br/,2026-12-21T09:18:01+00:00,200,https://dados.ons.org.br/,3f2b4e7cb25ac351,9aab9d0d56ba597f,True,
+bra-epe-webmap,https://gisepeprd2.epe.gov.br/WebMapEPE/,2026-12-21T09:18:01+00:00,503,https://gisepeprd2.epe.gov.br/WebMapEPE/,,c6b9ab413c21ef8f,False,HTTP 503
+chl-coordinador,https://www.coordinador.cl/,2026-12-21T09:18:01+00:00,200,https://www.coordinador.cl/,bf706660175f51db,b2595a0a02ab4885,True,
+chl-energia-abierta,http://energiaabierta.cl/,2026-12-21T09:18:01+00:00,200,https://energiaabierta.cl/,5a6b6b1a61753de5,5a6b6b1a61753de5,False,
+arg-cammesa,https://cammesaweb.cammesa.com/,2026-12-21T09:18:01+00:00,200,https://cammesaweb.cammesa.com/,c26148279fad0428,c26148279fad0428,False,
+col-xm,https://sinergox.xm.com.co/,2026-12-21T09:18:01+00:00,200,https://sinergox.xm.com.co/,0fecf96d27daefe9,0fecf96d27daefe9,False,
+per-coes,https://www.coes.org.pe/,2026-12-21T09:18:01+00:00,200,https://www.coes.org.pe/,e3b0c44298fc1c14,e3b0c44298fc1c14,False,
+gbr-neso,https://www.neso.energy/data-portal,2026-12-21T09:18:01+00:00,200,https://www.neso.energy/data-portal,b4cc94882b113e99,5471ce73bc51f179,True,
+gbr-elexon,https://bmrs.elexon.co.uk/,2026-12-21T09:18:01+00:00,200,https://bmrs.elexon.co.uk/,12f37e36ed7380e4,12f37e36ed7380e4,False,
+gbr-repd,https://www.gov.uk/government/publications/renewable-energy-planning-database-monthly-extract,2026-12-21T09:18:01+00:00,200,https://www.gov.uk/government/publications/renewable-energy-planning-database-quarterly-extract,a144eed82315c59a,a144eed82315c59a,False,
+gbr-rego,https://www.ofgem.gov.uk/environmental-programmes/renewable-electricity-register,2026-12-21T09:18:01+00:00,200,https://www.ofgem.gov.uk/environmental-programmes/renewable-electricity-register,0cffa102a41adbd3,0cffa102a41adbd3,False,
+deu-mastr,https://www.marktstammdatenregister.de/MaStR,2026-12-21T09:18:01+00:00,200,https://www.marktstammdatenregister.de/MaStR,ac3cc0de36d9e9b3,ac3cc0de36d9e9b3,False,
+deu-smard,https://www.smard.de/,2026-12-21T09:18:01+00:00,200,https://www.smard.de/,ab1081f3b3e5d247,ab1081f3b3e5d247,False,
+deu-energy-charts,https://www.energy-charts.info/,2026-12-21T09:18:01+00:00,200,https://www.energy-charts.info/,bbcb8783d51afa7c,bbcb8783d51afa7c,False,
+deu-netztransparenz,https://www.netztransparenz.de/,2026-12-21T09:18:01+00:00,200,https://www.netztransparenz.de/de-de/,1f31dabf3fd65428,1f31dabf3fd65428,False,
+fra-odre,https://odre.opendatasoft.com/,2026-12-21T09:18:01+00:00,200,https://odre.opendatasoft.com/explore/,3a8a15c19cc8d184,3a8a15c19cc8d184,False,
+fra-rte-portal,https://data.rte-france.com/,2026-12-21T09:18:01+00:00,200,https://data.rte-france.com/,a4dfd6759a1ee9c6,a4dfd6759a1ee9c6,False,
+fra-enedis,https://data.enedis.fr/,2026-12-21T09:18:01+00:00,200,https://data.enedis.fr/,e3b0c44298fc1c14,e3b0c44298fc1c14,False,
+esp-ree,https://www.ree.es/en/apidatos,2026-12-21T09:18:01+00:00,200,https://www.ree.es/en/datos/apidata,f8d4648b3d58f1a9,f8d4648b3d58f1a9,False,
+esp-esios,https://www.esios.ree.es/,2026-12-21T09:18:01+00:00,200,https://www.esios.ree.es/,2ef16928cdd0dd05,2ef16928cdd0dd05,False,
+ita-terna,https://www.terna.it/en/electric-system/transparency-report,2026-12-21T09:18:01+00:00,200,https://www.terna.it/en/electric-system/transparency-report,ad91b9da29866c6b,ad91b9da29866c6b,False,
+ita-gse-atla,https://www.gse.it/dati-e-scenari/atlaimpianti,2026-12-21T09:18:01+00:00,403,https://www.gse.it/dati-e-scenari/atlaimpianti,,,False,HTTP 403
+nld-ned,https://ned.nl/,2026-12-21T09:18:01+00:00,200,https://ned.nl/,93d9964b4db5d1ff,93d9964b4db5d1ff,False,
+nld-capaciteitskaart,https://capaciteitskaart.netbeheernederland.nl/,2026-12-21T09:18:01+00:00,200,https://capaciteitskaart.netbeheernederland.nl/totaal/afname,888b47bf8e05143d,888b47bf8e05143d,False,
+bel-elia,https://opendata.elia.be/,2026-12-21T09:18:01+00:00,200,https://opendata.elia.be/pages/home/,dd590d0c50483771,dd590d0c50483771,False,
+dnk-energinet,https://www.energidataservice.dk/,2026-12-21T09:18:01+00:00,200,https://www.energidataservice.dk/,bd50fb3b89dd52f1,bd50fb3b89dd52f1,False,
+nor-nve,https://www.nve.no/energi/energisystem/,2026-12-21T09:18:01+00:00,200,https://www.nve.no/energi/energisystem/,b284f1e619bc4c02,b284f1e619bc4c02,False,
+nor-statnett,https://www.statnett.no/en/for-stakeholders-in-the-power-industry/data-from-the-power-system/,2026-12-21T09:18:01+00:00,200,https://www.statnett.no/en/for-stakeholders-in-the-power-industry/data-from-the-power-system/,74b29c5b61acc997,f264971e70dd5e2f,True,
+swe-svk,https://www.svk.se/en/national-grid/operations-and-electricity-markets/,2026-12-21T09:18:01+00:00,200,https://www.svk.se/en/national-grid/operations-and-electricity-markets/,1788ff3b2a944cfd,1788ff3b2a944cfd,False,
+swe-vbk,https://vbk.lansstyrelsen.se/,2026-12-21T09:18:01+00:00,200,https://ext-webbgis.lansstyrelsen.se/vbk/,ba1d1e8b3eb05975,,False,
+fin-fingrid,https://data.fingrid.fi/,2026-12-21T09:18:01+00:00,200,https://data.fingrid.fi/,10e96dc4004aae77,10e96dc4004aae77,False,
+pol-pse,https://www.pse.pl/,2026-12-21T09:18:01+00:00,200,https://www.pse.pl/home,01b5a43e527f3934,4282ed51116c9de4,True,
+irl-eirgrid,https://www.smartgriddashboard.com/,2026-12-21T09:18:01+00:00,200,https://www.smartgriddashboard.com/all/,ca0b41eba3615103,7adb138a1e06c15d,True,
+prt-ren,https://datahub.ren.pt/,2026-12-21T09:18:01+00:00,200,https://datahub.ren.pt/,7287a8d929aa3e2d,95ad5599eb2605c2,True,
+che-bfe,https://opendata.swiss/,2026-12-21T09:18:01+00:00,200,https://opendata.swiss/de,8db08a51ea5c5445,8db08a51ea5c5445,False,
+aut-apg,https://markt.apg.at/,2026-12-21T09:18:01+00:00,200,https://markt.apg.at/,b32def0d28d3f9a5,b32def0d28d3f9a5,False,
+tur-epias,https://seffaflik.epias.com.tr/,2026-12-21T09:18:01+00:00,200,https://seffaflik.epias.com.tr/,14f87ec3f92e3304,14f87ec3f92e3304,False,
+aus-nemweb,https://nemweb.com.au/,2026-12-21T09:18:01+00:00,403,https://nemweb.com.au/,,,False,HTTP 403
+aus-aemo-geninfo,https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/nem-forecasting-and-planning/forecasting-and-planning-data/generation-information,2026-12-21T09:18:01+00:00,403,https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/nem-forecasting-and-planning/forecasting-and-planning-data/generation-information,,,False,HTTP 403
+aus-openelectricity,https://openelectricity.org.au/,2026-12-21T09:18:01+00:00,200,https://openelectricity.org.au/,58ad472b423fdf51,58ad472b423fdf51,False,
+aus-ga-infra,https://digital.atlas.gov.au/,2026-12-21T09:18:01+00:00,200,https://digital.atlas.gov.au/,dd6df0d6e484ea47,dd6df0d6e484ea47,False,
+aus-cer,https://cer.gov.au/markets/reports-and-data,2026-12-21T09:18:01+00:00,200,https://cer.gov.au/markets/reports-and-data,32557c16fa343001,32557c16fa343001,False,
+nzl-emi,https://www.emi.ea.govt.nz/,2026-12-21T09:18:01+00:00,200,https://www.emi.ea.govt.nz/,43af0079d12a1553,b07ed4e9fee75ce5,True,
+jpn-occto,https://www.occto.or.jp/en/,2026-12-21T09:18:01+00:00,200,https://www.occto.or.jp/en/,02b07268bfeefea7,02b07268bfeefea7,False,
+jpn-jepx,https://www.jepx.jp/en/,2026-12-21T09:18:01+00:00,200,https://www.jepx.jp/en/,28d3506429ef7dc1,28d3506429ef7dc1,False,
+jpn-fit,https://www.fit-portal.go.jp/,2026-12-21T09:18:01+00:00,200,https://www.fit-portal.go.jp/,d0df2b8a0736510b,c539da8f1bbf034d,True,
+chn-nea,https://www.nea.gov.cn/,2026-12-21T09:18:01+00:00,200,https://www.nea.gov.cn/,e8a0150b3b94b040,55a5b0dc57175435,True,
+chn-cec,https://www.cec.org.cn/,2026-12-21T09:18:01+00:00,0,https://www.cec.org.cn/,,,False,URLError: <urlopen error timed out>
+kor-epsis,https://epsis.kpx.or.kr/,2026-12-21T09:18:01+00:00,200,https://epsis.kpx.or.kr/epsisnew/,98b4462e8bb066d5,98b4462e8bb066d5,False,
+kor-data-go,https://www.data.go.kr/,2026-12-21T09:18:01+00:00,200,https://www.data.go.kr/,c7320cb62fac7463,,False,
+twn-taipower,https://www.taipower.com.tw/,2026-12-21T09:18:01+00:00,403,https://www.taipower.com.tw/,,,False,HTTP 403
+vnm-nsmo,https://www.nsmo.vn/,2026-12-21T09:18:01+00:00,0,https://www.nsmo.vn/,,,False,URLError: <urlopen error timed out>
+phl-doe,https://doe.gov.ph/,2026-12-21T09:18:01+00:00,200,https://doe.gov.ph/,618b888f2e0ce032,591bd1c018069589,True,
+phl-iemop,https://www.iemop.ph/,2026-12-21T09:18:01+00:00,200,https://www.iemop.ph/,e7169f67e0ef0297,82dde94fb05b6f15,True,
+idn-esdm,https://www.esdm.go.id/,2026-12-21T09:18:01+00:00,200,https://www.esdm.go.id/,d236a119ec2f289f,e2745626979a1c82,True,
+tha-egat,https://www.egat.co.th/,2026-12-21T09:18:01+00:00,200,https://www.egat.co.th/home/,901d18350b15a815,c0faeb2b7962e20e,True,
+mys-gso,https://www.gso.org.my/,2026-12-21T09:18:01+00:00,403,https://www.gso.org.my/,,,False,HTTP 403
+sgp-ema,https://www.ema.gov.sg/resources/statistics,2026-12-21T09:18:01+00:00,200,https://www.ema.gov.sg/resources/statistics,0adb5b54b1712d3e,8130c5c4ab5e6c46,True,
+pak-nepra,https://nepra.org.pk/,2026-12-21T09:18:01+00:00,200,https://nepra.org.pk/,dff29eab08f11d24,ecbf6d7728a80c42,True,
+bgd-bpdb,https://bpdb.gov.bd/,2026-12-21T09:18:01+00:00,0,https://bpdb.gov.bd/,,,False,URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>
+lka-ceb,https://www.ceb.lk/,2026-12-21T09:18:01+00:00,200,https://www.ceb.lk/,6ee7108f039edbcc,6ee7108f039edbcc,False,
+npl-nea,https://www.nea.org.np/,2026-12-21T09:18:01+00:00,200,https://nea.org.np/en,0a3ce3f1ad0f4909,d17187ba3c72c1ff,True,
+sau-sec,https://www.se.com.sa/,2026-12-21T09:18:01+00:00,200,https://www.se.com.sa/,c693c0479db9fe34,c693c0479db9fe34,False,
+sau-sppc,https://www.sppc.com.sa/,2026-12-21T09:18:01+00:00,200,https://sppc.com.sa/,14c2460efda7620d,c61fe382950199d3,True,
+are-dewa,https://www.dewa.gov.ae/,2026-12-21T09:18:01+00:00,403,https://www.dewa.gov.ae/,,,False,HTTP 403
+zaf-eskom,https://www.eskom.co.za/dataportal/,2026-12-21T09:18:01+00:00,200,https://www.eskom.co.za/dataportal/,5e4ff25c0dfcce3e,5e4ff25c0dfcce3e,False,
+zaf-ipp,https://www.ipp-projects.co.za/,2026-12-21T09:18:01+00:00,200,https://www.ipp-projects.co.za/,0e7d210629978a2c,0e7d210629978a2c,False,
+zaf-ntcsa,https://www.ntcsa.co.za/,2026-12-21T09:18:01+00:00,200,https://www.ntcsa.co.za/,d9e7dae7c2b20444,d9e7dae7c2b20444,False,
+egy-eehc,http://www.eehc.gov.eg/,2026-12-21T09:18:01+00:00,200,https://www.eehc.gov.eg/,ec267c22a38e1e12,ec267c22a38e1e12,False,
+mar-masen,https://www.masen.ma/,2026-12-21T09:18:01+00:00,200,https://www.masen.ma/,22fc40f3dc43bf1c,22fc40f3dc43bf1c,False,
+ken-epra,https://www.epra.go.ke/,2026-12-21T09:18:01+00:00,403,https://www.epra.go.ke/,,,False,HTTP 403
+nga-tcn,https://www.tcn.org.ng/,2026-12-21T09:18:01+00:00,200,https://www.tcn.org.ng/,69e742843dc8251d,,False,
+gha-energycom,https://www.energycom.gov.gh/,2026-12-21T09:18:01+00:00,200,https://www.energycom.gov.gh/,26e40055c7c1be66,f4ce129739a647a9,True,
+awesome-grid-mapping,https://github.com/open-energy-transition/Awesome-Electrical-Grid-Mapping,2026-12-21T09:18:01+00:00,200,https://github.com/open-energy-transition/Awesome-Electrical-Grid-Mapping,2d1d200cef6e753b,fa455b388338a14c,True,
+emaps-data-sources,https://github.com/electricitymaps/electricitymaps-contrib/blob/master/DATA_SOURCES.md,2026-12-21T09:18:01+00:00,200,https://github.com/electricitymaps/electricitymaps-contrib/blob/master/DATA_SOURCES.md,ac3d40ccf4981067,9ae6c56dd9bbe628,True,
+opengridworks,https://opengridworks.com/,2026-12-21T09:18:01+00:00,429,https://opengridworks.com/,,,False,HTTP 429
+geofabrik,https://download.geofabrik.de/,2026-12-21T09:18:01+00:00,200,https://download.geofabrik.de/,2d38216694af80d5,2d38216694af80d5,False,
+renewables-ninja,https://www.renewables.ninja/,2026-12-21T09:18:01+00:00,0,https://www.renewables.ninja/,,5d01188847ff5d64,False,TimeoutError: The read operation timed out
+pvgis,https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en,2026-12-21T09:18:01+00:00,200,https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en,4177de88a6fa0bfe,c1c2366d6c45744a,True,
+open-meteo-satellite,https://open-meteo.com/en/docs/satellite-radiation-api,2026-12-21T09:18:01+00:00,200,https://open-meteo.com/en/docs/satellite-radiation-api,089f335cc5527b15,089f335cc5527b15,False,
+weathernext,https://developers.google.com/weathernext/guides/access-forecast,2026-12-21T09:18:01+00:00,200,https://developers.google.com/weathernext/guides/access-forecast,d3c0ea79f483d9bd,6cb5d5f65835b8fd,True,
+himawari-aws,https://registry.opendata.aws/noaa-himawari/,2026-12-21T09:18:01+00:00,200,https://registry.opendata.aws/noaa-himawari/,8aa1ef63ce708f27,b1a3ac863adabb81,True,
+ind-imd-api,https://api.imd.gov.in/,2026-12-21T09:18:01+00:00,200,https://api.imd.gov.in/public/index.php,4bbbed0183983ec7,4bbbed0183983ec7,False,
+ind-mosdac,https://www.mosdac.gov.in/,2026-12-21T09:18:01+00:00,200,https://www.mosdac.gov.in/,cf59baa87ed6b3b0,cf59baa87ed6b3b0,False,
+ind-energy-atlas,https://www.energymap.in/,2026-12-21T09:18:01+00:00,200,https://www.energymap.in/,ef61227ec9bb620f,faad4ebc291b5d3a,True,
+ind-urbanemissions,https://urbanemissions.info/resources-power-plants-in-india/,2026-12-21T09:18:01+00:00,200,https://urbanemissions.info/blog-pieces/resources-power-plants-in-india/,7785022b85d3c9a6,7785022b85d3c9a6,False,

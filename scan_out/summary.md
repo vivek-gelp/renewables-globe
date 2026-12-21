@@ -1,0 +1,129 @@
+# Source scan 2026-12-21
+
+- Registered URLs checked: 159; answering: 127; not answering: 32 (blocks bots: 16; gone or moved: 1; timeouts, resets, TLS: 15)
+- Changed since last scan: 42
+- New candidates: 1042
+- New leads in curated lists: 8
+
+## Not answering
+
+- tz-sam: https://www.transitionzero.org/products/solar-asset-mapper (HTTP 429)
+- grw: https://www.globalrenewableswatch.org/ (HTTP 403)
+- irena-stat: https://www.irena.org/Data (HTTP 403)
+- ember: https://ember-energy.org/data/api/ (HTTP 403)
+- nrel-nsrdb: https://nsrdb.nrel.gov/ (URLError: <urlopen error [Errno -5] No address associated with hostname>)
+- africa-energy-portal: https://africa-energy-portal.org/ (HTTP 403)
+- ind-grid-india: https://grid-india.in/ (URLError: <urlopen error [Errno 104] Connection reset by peer>)
+- ind-vidyut-pravah: https://vidyutpravah.in/ (URLError: <urlopen error [Errno 104] Connection reset by peer>)
+- ind-merit: https://meritindia.in/ (URLError: <urlopen error [Errno 104] Connection reset by peer>)
+- ind-cerc: https://cercind.gov.in/ (URLError: <urlopen error [Errno 104] Connection reset by peer>)
+- ind-rpc-wr: https://www.wrpc.gov.in/ (URLError: <urlopen error timed out>)
+- ind-rpc-sr: https://srpc.kar.nic.in/ (URLError: <urlopen error timed out>)
+- ind-sldc-rj: https://sldc.rajasthan.gov.in/ (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>)
+- ind-sldc-gj: https://www.sldcguj.com/ (HTTP 403)
+- ind-imd: https://mausam.imd.gov.in/ (URLError: <urlopen error timed out>)
+- ind-data-gov: https://data.gov.in/ (HTTP 403)
+- ind-iced: https://iced.niti.gov.in/ (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>)
+- usa-hifld: https://maps.nccs.nasa.gov/mapping/rest/services/hifld_open/energy/FeatureServer (URLError: <urlopen error [Errno 101] Network is unreachable>)
+- usa-lbnl-queues: https://emp.lbl.gov/queues (HTTP 403)
+- bra-epe-webmap: https://gisepeprd2.epe.gov.br/WebMapEPE/ (HTTP 503)
+- ita-gse-atla: https://www.gse.it/dati-e-scenari/atlaimpianti (HTTP 403)
+- aus-nemweb: https://nemweb.com.au/ (HTTP 403)
+- aus-aemo-geninfo: https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/nem-forecasting-and-planning/forecasting-and-planning-data/generation-information (HTTP 403)
+- chn-cec: https://www.cec.org.cn/ (URLError: <urlopen error timed out>)
+- twn-taipower: https://www.taipower.com.tw/ (HTTP 403)
+- vnm-nsmo: https://www.nsmo.vn/ (URLError: <urlopen error timed out>)
+- mys-gso: https://www.gso.org.my/ (HTTP 403)
+- bgd-bpdb: https://bpdb.gov.bd/ (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>)
+- are-dewa: https://www.dewa.gov.ae/ (HTTP 403)
+- ken-epra: https://www.epra.go.ke/ (HTTP 403)
+- opengridworks: https://opengridworks.com/ (HTTP 429)
+- renewables-ninja: https://www.renewables.ninja/ (TimeoutError: The read operation timed out)
+
+## Changed
+
+- gem-solar: https://globalenergymonitor.org/projects/global-solar-power-tracker/
+- gem-wind: https://globalenergymonitor.org/projects/global-wind-power-tracker/
+- gridfinder: https://gridfinder.org/
+- owid-energy: https://github.com/owid/energy-data
+- electricitymaps: https://www.electricitymaps.com/
+- olade-sielac: https://sielac.olade.org/
+- ind-cea: https://cea.nic.in/
+- ind-npp: https://npp.gov.in/
+- ind-ctuil: https://ctuil.in/renewable-energy-ol
+- ind-rpc-er: https://erpc.gov.in/
+- ind-niwe: https://niwe.res.in/
+- usa-eia-api: https://www.eia.gov/opendata/
+- usa-eia-860: https://www.eia.gov/electricity/data/eia860m/
+- usa-isone: https://www.iso-ne.com/isoexpress/
+- can-ieso: https://reports-public.ieso.ca/public/
+- can-aeso: https://www.aeso.ca/market/market-and-system-reporting/
+- bra-aneel: https://dadosabertos.aneel.gov.br/
+- bra-ons: https://dados.ons.org.br/
+- chl-coordinador: https://www.coordinador.cl/
+- gbr-neso: https://www.neso.energy/data-portal
+- nor-statnett: https://www.statnett.no/en/for-stakeholders-in-the-power-industry/data-from-the-power-system/
+- pol-pse: https://www.pse.pl/
+- irl-eirgrid: https://www.smartgriddashboard.com/
+- prt-ren: https://datahub.ren.pt/
+- nzl-emi: https://www.emi.ea.govt.nz/
+- jpn-fit: https://www.fit-portal.go.jp/
+- chn-nea: https://www.nea.gov.cn/
+- phl-doe: https://doe.gov.ph/
+- phl-iemop: https://www.iemop.ph/
+- idn-esdm: https://www.esdm.go.id/
+- tha-egat: https://www.egat.co.th/
+- sgp-ema: https://www.ema.gov.sg/resources/statistics
+- pak-nepra: https://nepra.org.pk/
+- npl-nea: https://www.nea.org.np/
+- sau-sppc: https://www.sppc.com.sa/
+- gha-energycom: https://www.energycom.gov.gh/
+- awesome-grid-mapping: https://github.com/open-energy-transition/Awesome-Electrical-Grid-Mapping
+- emaps-data-sources: https://github.com/electricitymaps/electricitymaps-contrib/blob/master/DATA_SOURCES.md
+- pvgis: https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en
+- weathernext: https://developers.google.com/weathernext/guides/access-forecast
+- himawari-aws: https://registry.opendata.aws/noaa-himawari/
+- ind-energy-atlas: https://www.energymap.in/
+
+## Top candidates
+
+- [14] http://www.tanesco.co.tz/ (TZA, via ckan https://energydata.info): Tanzania - TANESCO Power Systems
+- [14] https://energydata.info/dataset/tanzania-tanesco-power-systems (TZA, via ckan https://energydata.info): Tanzania - TANESCO Power Systems
+- [13] http://documents.worldbank.org/curated/en/104181488537871278/pdf/113146-PUB-PUBLIC-PUBDATE-2-27-17.pdf (KAZ, via ckan https://energydata.info): Kazakhstan - Thermal Power Plants
+- [13] https://aloeenergy.org/research/sapp-grid (?, via list awesome-grid-mapping): [Cross-Border Projects and Resources] Aloe Energy - SAPP grid atlas: transmission lines, substations, power plants, proj
+- [13] https://datamillnorth.org/dataset/northern-powergrid-dfes-2020-2kx6d (GBR, via ckan https://ckan.publishing.service.gov.uk): Northern Powergrid DFES 2020
+- [13] https://open.canada.ca/data/dataset/aae6619f-f9f3-435d-bc32-42decd58b674 (CAN, via ckan https://open.canada.ca/data): North American Cooperation on Energy Information, Mapping Data
+- [12] https://condorgrid.com/explorar (?, via list awesome-grid-mapping): [Cross-border Projects and Resources] CondorGrid - interactive map of power plants, substations and transmission lines w
+- [12] https://datamillnorth.org/dataset/northern-powergrid-dfes-2019-2w633 (GBR, via ckan https://ckan.publishing.service.gov.uk): Northern Powergrid DFES 2019
+- [12] https://datamillnorth.org/dataset/northern-powergrid-dfes-2021-2w6py (GBR, via ckan https://ckan.publishing.service.gov.uk): Northern Powergrid DFES 2021
+- [12] https://datamillnorth.org/dataset/northern-powergrid-dfes-2022-20z1j (GBR, via ckan https://ckan.publishing.service.gov.uk): Northern Powergrid DFES 2022
+- [12] https://datamillnorth.org/dataset/northern-powergrid-dfes-2023-2j7lm (GBR, via ckan https://ckan.publishing.service.gov.uk): Northern Powergrid DFES 2023
+- [12] https://github.com/rafapolo/electra (?, via github api.github.com): Brazil's electricity, mapped: 6,792 power plants, the transmission grid, substations, rooftop solar by municipality and 
+- [12] https://pilot.eac.com.cy/distribution/res_systems/ (CYP, via list awesome-grid-mapping): [National-level Projects and Resources] EAC / TSOC - RES hosting capacity by transmission substation
+- [11] https://app.powerbi.com/view?r=eyJrIjoiMGY3ODI4NWQtMWZkMS00YjJjLTk1YTUtOWEyYTk0NDdhMWQ3IiwidCI6IjkzYWVkYmRjLWNjNjctNDY1Mi1hYTEyLWQyNTBhODc2YWU3OSIsImMiOjh9 (ZAF, via list awesome-grid-mapping): [National-level Projects and Resources] National Transmission Company - Generation Connection Capacity Assessment
+- [11] https://energydata.info/dataset/dominican-republic-electricity-transmission-network-2023 (?, via ckan https://energydata.info): Dominican Republic Electricity Transmission Network 2023
+- [11] https://energydata.info/dataset/liberia-electricity-transmission-network-2023 (?, via ckan https://energydata.info): Liberia electricity transmission network 2023
+- [11] https://github.com/saiabhilekha-reddy2404/ELECTRICITY-GRID-DATABASE (?, via github api.github.com): An SQL-based Electricity Grid Database designed to manage power plants, substations, transmission lines, and consumer in
+- [11] https://github.com/sainath-reddy0708/ELECTRICITY-GRID-DATABASE (?, via github api.github.com): An SQL-based Electricity Grid Database designed to manage power plants, substations, transmission lines, and consumer in
+- [11] https://inde.gob.gt/etcee/ (GTM, via list awesome-grid-mapping): [National-level projects and resources] INDE / ETCEE - transmission substation location register
+- [11] https://www.cebnet.org/transport/ (BEN;TGO, via list awesome-grid-mapping): [National-level Projects and Resources] CEB - transmission substation and transformer asset register
+- [11] https://www.solar.sheffield.ac.uk/pvlive/regional (GBR, via ckan https://api.neso.energy): GIS Boundaries for GB Grid Supply Points
+- [10] https://api.neso.energy/dataset/transmission-entry-capacity-tec-register (GBR, via ckan https://api.neso.energy): Transmission Entry Capacity (TEC) register
+- [10] https://data.gov.au/data/dataset/au-govt-ga-national-electricity-transmission-substations-2017-na (AUS, via list awesome-grid-mapping): [Oceania] Geoscience Australia - National Electricity Transmission Substations
+- [10] https://data.gov.au/data/dataset/electricity-marine-infrastructure3 (AUS, via ckan https://data.gov.au/data): Electricity Marine Infrastructure
+- [10] https://data.gov.au/data/dataset/nsw-1-087af0433aef4f5181f28a75779fdef8 (AUS, via ckan https://data.gov.au/data): Major Power Stations
+- [10] https://data.gov.au/data/dataset/nsw-1-86f960184b2e445e95162fad7a00d118 (AUS, via ckan https://data.gov.au/data): Building Complex Point - NSW Features of Interest Category - GDA2020 Service
+- [10] https://data.gov.au/data/dataset/nsw-1-a5f3bc7668be403aa88cdf6d1f7668b91 (AUS, via ckan https://data.gov.au/data): NSW Features of Interest Category - Building Complex Points
+- [10] https://geoportal.asig.gov.al/geonetwork/srv/eng/catalog.search#/metadata/7b5fa986-4345-4864-a5b2-cc1e9637e10c (ALB, via list awesome-grid-mapping): [National-level Projects and Resources] ASIG Geoportal – Electricity Transmission Lines and Substations
+- [10] https://lec.co.ls/transmission-distribution/ (LSO, via list awesome-grid-mapping): [National-level Projects and Resources] LEC - transmission and distribution, named substations and topology
+- [10] https://open.canada.ca/data/dataset/490db619-ab58-4a2a-a245-2376ce1840de (CAN, via ckan https://open.canada.ca/data): Renewable Energy Power Plants, 1 MW or more - North American Cooperation on Energy Information
+- [10] https://www.kaggle.com/datasets/behroozsohrabi/us-electric-power-transmission-substations?resource=download (USA, via list awesome-grid-mapping): [National-level projects and resources] US Electric Power Transmission Substations
+- [9] http://data-energy-gis.opendata.arcgis.com/ (UGA, via ckan https://energydata.info): Uganda - Electricity Transmission Network
+- [9] http://data.energy-gis.opendata.arcgis.com/datasets/89c519f53a254f1eb38104d18c433246_0 (UGA, via ckan https://energydata.info): Uganda - Transmission SubStations Operational
+- [9] http://data.energy-gis.opendata.arcgis.com/datasets/89c519f53a254f1eb38104d18c433246_1 (UGA, via ckan https://energydata.info): Uganda - Transmission SubStations Under Construction
+- [9] http://data.energy-gis.opendata.arcgis.com/datasets/89c519f53a254f1eb38104d18c433246_2 (UGA, via ckan https://energydata.info): Uganda - Transmission SubStations Planned
+- [9] http://documents.worldbank.org/curated/en/125911468115479745/Vietnam-Second-Transmission-and-Distribution-Project (VNM, via ckan https://energydata.info): Vietnam - Electricity Transmission Network
+- [9] http://documents.worldbank.org/curated/en/635091480129220617/pdf/Uzbek-PAD-11042016.pdf (UZB, via ckan https://energydata.info): Uzbekistan - Power Plant
+- [9] http://documents.worldbank.org/curated/en/730991468047754522/Peoples-Democratic-Republic-of-Lao-Rural-Electrification-Phase-1-APL-Project (LAO, via ckan https://energydata.info): Laos - Electricity Transmission Network
+- [9] http://projects.worldbank.org/P115767/nepal-india-electricity-transmission-trade-project?lang=en (NPL, via ckan https://energydata.info): Nepal - Electricity Transmission Network
+- [9] https://ckan.publishing.service.gov.uk/dataset/report-kingsnorth-e-on-uk-carbon-capture-storage-front-end-engineering-and-design-feed-chapters (GBR, via ckan https://ckan.publishing.service.gov.uk): Report: Kingsnorth E.ON UK Carbon Capture & Storage Front End Engineering and Design (FEED) - Chapters 01 - 03: Executiv
