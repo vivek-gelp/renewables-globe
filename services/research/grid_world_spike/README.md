@@ -6,7 +6,7 @@ Fetches the world's power lines, cables and substations at 220 kV and above from
 
 ## Inputs
 
-Overpass API (`data/sources/osm_power`, `REGIONS`), about 45 queries, two at a time.
+Overpass API (`data/sources/osm_power`, `REGIONS`), about 50 queries, two at a time.
 
 ## Outputs
 
@@ -14,7 +14,7 @@ Overpass API (`data/sources/osm_power`, `REGIONS`), about 45 queries, two at a t
 
 ## How to run and test
 
-Push a `spike/grid-world-<n>` branch (job `grid_world` in `.github/workflows/spikes.yml`); the result lands on `spike-results/grid-world-<n>`. Test: `python -m pytest services/research/grid_world_spike`.
+Push a `spike/grid-world-<n>` branch (job `grid_world` in `.github/workflows/spikes.yml`); the result lands on `spike-results/grid-world-<n>`. If a box failed, push `spike/grid-world-<n+1>-from-<n>` to fetch only what is missing. Test: `python -m pytest services/research/grid_world_spike`.
 
 ## Depends on
 
