@@ -56,6 +56,8 @@ jobs:
           mkdir -p checks data/raw/energy_charts
           cp /tmp/accuracy.csv checks/accuracy.csv
           cp /tmp/ec_raw/* data/raw/energy_charts/
-          git add -f checks data/raw/energy_charts
+          # data-only branch: tell Vercel not to build it (its Root Directory is apps/web), so no failed-preview mails
+          mkdir -p apps/web && printf '{"git":{"deploymentEnabled":false}}\n' > apps/web/vercel.json
+          git add -f checks data/raw/energy_charts apps/web/vercel.json
           git commit -qm "Accuracy check $(date -u +%F)"
           git push -f origin checks-new:checks/accuracy
