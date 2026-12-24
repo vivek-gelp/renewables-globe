@@ -101,7 +101,9 @@ jobs:
           B="spike-results/${GITHUB_REF_NAME#spike/}"
           git checkout --orphan "$B"
           git rm -rfq --cached .
-          git add -f spike_grid_world
+          # data-only branch: tell Vercel not to build it (its Root Directory is apps/web), so no failed-preview mails
+          mkdir -p apps/web && printf '{"git":{"deploymentEnabled":false}}\n' > apps/web/vercel.json
+          git add -f spike_grid_world apps/web/vercel.json
           git commit -m "World grid extract from ${GITHUB_SHA::7}" || exit 0
           git push -f origin "$B"
 
