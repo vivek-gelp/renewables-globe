@@ -73,18 +73,43 @@ def india_ids() -> tuple[set[str], set[str]]:
     return set(kept_l["osm_id"]) | set(kept_s["osm_id"]), set(hidden["osm_ids"])
 
 
+def not_drawn(iso3: str, lat, lon) -> np.ndarray:
+    """Points the world layer must not show for this country.
+
+    India: inside its outline, the same test the India layer uses, so between them the two layers draw everything
+    (Kudankulam, Trombay and other coastal stations fall just outside the coarse outline and come from here).
+    A hidden country: also the coast and ports that its coarse outline misses.
+    """
+    return inside_country(iso3, lat, lon) if iso3 == "IND" else country_codes(lat, lon) == iso3
+
+
+def _around(iso3: str, pad: float = 0.2) -> tuple[float, float, float, float]:
+    s, w, n, e = bounds(iso3)
+    return s - pad, w - pad, n + pad, e + pad
+
+
+def cut_hidden(lines, subs):
+    """Cut every hidden country's grid. Also run before an extract is stored (services/research/grid_world_spike)."""
+    report = {}
+    for iso3 in sorted(HIDDEN_COUNTRIES):
+        lines, cut = cut_inside(lines, lambda a, o, c=iso3: not_drawn(c, a, o), _around(iso3))
+        gone = not_drawn(iso3, subs["lat"], subs["lon"])
+        subs = subs[~gone]
+        report[iso3] = {**cut, "substations": int(gone.sum())}
+    return lines, subs, report
+
+
 def prepare(lines, subs):
-    """Everything outside India and outside the hidden countries. Returns (lines, substations, report)."""
+    """Everything the India layer does not draw, less the hidden countries. Returns (lines, substations, report)."""
     drawn, hidden = india_ids()
     n_l, n_s = len(lines), len(subs)
     lines = lines[~lines["osm_id"].isin(drawn | hidden)]
     subs = subs[~subs["osm_id"].isin(drawn | hidden)]
-    report = {"in_india_layer": n_l - len(lines) + n_s - len(subs), "hidden_with_india_layer": len(hidden), "cut": {}}
-    for iso3 in ["IND", *sorted(HIDDEN_COUNTRIES)]:
-        lines, cut = cut_inside(lines, lambda a, o, c=iso3: inside_country(c, a, o), bounds(iso3))
-        inside = inside_country(iso3, subs["lat"], subs["lon"])
-        subs = subs[~inside]
-        report["cut"][iso3] = {**cut, "substations": int(inside.sum())}
+    report = {"in_india_layer": n_l - len(lines) + n_s - len(subs), "hidden_with_india_layer": len(hidden)}
+    lines, cut = cut_inside(lines, lambda a, o: not_drawn("IND", a, o), bounds("IND"))
+    gone = not_drawn("IND", subs["lat"], subs["lon"])
+    lines, subs, hidden_cut = cut_hidden(lines, subs[~gone])
+    report["cut"] = {"IND": {**cut, "substations": int(gone.sum())}, **hidden_cut}
     return lines.reset_index(drop=True), subs.reset_index(drop=True), report
 
 
@@ -92,7 +117,7 @@ def check_borders(lines, subs) -> None:
     """Stop if anything is still drawn inside India or a hidden country."""
     pts = np.concatenate([densify(c, 0.05) for c in lines["coords"]] + [subs[["lon", "lat"]].to_numpy(dtype=float)])
     for iso3 in ["IND", *sorted(HIDDEN_COUNTRIES)]:
-        n = int(inside_country(iso3, pts[:, 1], pts[:, 0]).sum())
+        n = int(not_drawn(iso3, pts[:, 1], pts[:, 0]).sum())
         if n:
             raise RuntimeError(f"{n} points of the world grid are inside {iso3}; not publishing")
 
@@ -140,7 +165,8 @@ def build(osm: str, out: str, min_lines: int = osm_power.MIN_WORLD_LINES, min_su
            "as_of": str(lines["as_of"].iloc[0]), "fetched_at": meta["fetched_at"], "min_kv": osm_power.MIN_KV, "backbone_kv": BACKBONE_KV,
            "lines": int(lines["osm_id"].nunique()), "cables": int(lines.loc[lines["kind"] == "cable", "osm_id"].nunique()),
            "substations": len(subs), "route_km": round(float(km.to_numpy().sum())),
-           "countries_with_grid": sum(sum(v for k, v in r.items() if k != "substations") >= 1 for r in countries.values()),
+           "countries_with_grid": sum(sum(v for k, v in r.items() if k != "substations") >= 1 for c, r in countries.items()
+                                    if c != "IND" and c not in HIDDEN_COUNTRIES),
            "hidden_countries": sorted(HIDDEN_COUNTRIES), "report": report, "countries": countries,
            "tiles": {"file": dest.name, "bytes": dest.stat().st_size, "max_zoom": MAX_ZOOM, "sha256": digest},
            "extract": {"file": files[-1].name, "sha256": meta["sha256"], "osm_base": meta["osm_base"]}}

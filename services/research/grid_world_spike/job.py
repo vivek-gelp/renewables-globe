@@ -2,39 +2,28 @@
 
     python -m services.research.grid_world_spike --raw data/raw/osm_world --out spike_grid_world
 
-Rows wholly inside a hidden country (services/jobs/build_globe HIDDEN_COUNTRIES) are dropped before anything is
-stored, because the result goes to a branch of a public repository.
+Hidden countries (services/jobs/build_globe HIDDEN_COUNTRIES) are cut out before anything is stored, because the
+result goes to a branch of a public repository.
 """
 from __future__ import annotations
 
 import argparse
 import json
 
-import numpy as np
+import pandas as pd
 
 from data.sources import osm_power
-from services.jobs.build_globe import HIDDEN_COUNTRIES
-from services.jobs.india_boundary import inside_country
-from shared.py import decode_line
+from services.jobs.build_grid_world import cut_hidden
+from shared.py import decode_line, encode_line
 
 
 def drop_hidden(lines: dict, subs: dict) -> tuple[dict, dict, dict]:
-    """Drop packed rows with every point inside a hidden country. Lines that cross its border stay whole here."""
-    keep_l, keep_s = dict(lines), dict(subs)
-    ids = list(lines)
-    coords = [np.asarray(decode_line(lines[i][-1])) for i in ids]
-    owner = np.repeat(np.arange(len(ids)), [len(c) for c in coords])
-    pts = np.concatenate(coords) if coords else np.zeros((0, 2))
-    sub_ids = list(subs)
-    sub_pts = np.array([subs[i][-2:] for i in sub_ids], dtype=float).reshape(-1, 2)
-    for iso3 in sorted(HIDDEN_COUNTRIES):
-        outside = np.zeros(len(ids), dtype=bool)
-        np.logical_or.at(outside, owner, ~inside_country(iso3, pts[:, 1], pts[:, 0]))
-        for i in np.flatnonzero(~outside):
-            keep_l.pop(ids[i], None)
-        for i in np.flatnonzero(inside_country(iso3, sub_pts[:, 0], sub_pts[:, 1])):
-            keep_s.pop(sub_ids[i], None)
-    return keep_l, keep_s, {"countries": sorted(HIDDEN_COUNTRIES), "lines": len(lines) - len(keep_l), "substations": len(subs) - len(keep_s)}
+    """Cut hidden countries out of packed rows. A line that crosses the border keeps only its part outside."""
+    ln = pd.DataFrame({"row": list(lines.values()), "coords": [decode_line(r[-1]) for r in lines.values()]})
+    ss = pd.DataFrame([{"row": r, "lat": r[-2], "lon": r[-1]} for r in subs.values()], columns=["row", "lat", "lon"])
+    ln, ss, report = cut_hidden(ln, ss.astype({"lat": float, "lon": float}))
+    rows = [[*r[:-1], encode_line(c)] for r, c in zip(ln["row"], ln["coords"], strict=True)]
+    return osm_power.keyed(rows), osm_power.keyed(list(ss["row"])), report
 
 
 def main():

@@ -163,6 +163,7 @@ async function loadWorldGrid() {
   showGrid();
   onSubstationClick('grid-world-subs', (p) => substationHtml({ ...p, as_of: meta.as_of, world: true }, null));
   map.on('error', (e) => {
+    console.error(e.error);  // MapLibre only logs errors itself while nobody listens for them
     if (e.sourceId !== 'grid-world') return;
     const el = document.getElementById('grid-error');
     el.textContent = FAILED_NOTE;

@@ -122,7 +122,7 @@ def pack(doc: dict) -> tuple[dict[str, list], dict[str, list]]:
     return lines, subs
 
 
-def _read_packed(path: Path) -> tuple[dict, dict, dict]:
+def _read_packed(path: Path) -> tuple[list, list, dict]:
     """Packed extract -> (line rows, substation rows, meta), after checking its sha256."""
     meta = json.loads(path.with_name(path.name.replace(".jsonl.gz", ".meta.json")).read_text())
     body = gzip.decompress(path.read_bytes())
@@ -130,7 +130,18 @@ def _read_packed(path: Path) -> tuple[dict, dict, dict]:
         raise RuntimeError(f"{path.name}: sha256 does not match its meta file")
     rows = [json.loads(x) for x in body.decode().split("\n")]
     n = rows[0][1]
-    return {r[0]: r for r in rows[1:n + 1]}, {r[0]: r for r in rows[n + 2:]}, meta
+    return rows[1:n + 1], rows[n + 2:], meta
+
+
+def keyed(rows: list) -> dict:
+    """Rows by OSM id. A line cut into pieces has one row per piece: w1, w1#2, w1#3."""
+    out: dict = {}
+    for r in rows:
+        k, i = r[0], 2
+        while k in out:
+            k, i = f"{r[0]}#{i}", i + 1
+        out[k] = r
+    return out
 
 
 def fetch_world(raw_dir: str | Path, dest_dir: str | Path, workers: int = 2, drop=None, resume: str | Path | None = None) -> Path:
@@ -145,11 +156,11 @@ def fetch_world(raw_dir: str | Path, dest_dir: str | Path, workers: int = 2, dro
     dest_dir.mkdir(parents=True, exist_ok=True)
     lines, subs, regions = {}, {}, []
     if resume:
-        lines, subs, old = _read_packed(Path(resume))
-        regions = old["regions"]
+        line_rows, sub_rows, old = _read_packed(Path(resume))
+        lines, subs, regions = keyed(line_rows), keyed(sub_rows), old["regions"]
     todo = [n for n in REGIONS if n not in {r["region"] for r in regions}]
     failed = {n: "not fetched yet" for n in todo}
-    query, out = region_query(("s", "w", "n", "e")), None
+    query = region_query(("s", "w", "n", "e"))
     with cf.ThreadPoolExecutor(workers) as pool:
         jobs = {pool.submit(fetch_region, n, raw_dir): n for n in todo}
         for job in cf.as_completed(jobs):
@@ -168,11 +179,8 @@ def fetch_world(raw_dir: str | Path, dest_dir: str | Path, workers: int = 2, dro
             lines |= ln
             subs |= ss
             del failed[name]
-            if out:
-                out.unlink()
-                out.with_name(out.name.replace(".jsonl.gz", ".meta.json")).unlink()
-            out = write_packed(lines, subs, {"regions": regions, "failed": failed, "query": query}, dest_dir)
-    if not out:
+            write_packed(lines, subs, {"regions": regions, "failed": failed, "query": query}, dest_dir)
+    if not regions:
         raise RuntimeError(f"no box was fetched: {failed}")
     return write_packed(lines, subs, {"regions": regions, "failed": failed, "query": query}, dest_dir)
 
@@ -183,11 +191,18 @@ def write_packed(lines: dict, subs: dict, meta: dict, dest_dir: Path) -> Path:
                      for part in ([["lines", len(lines)]], [lines[k] for k in sorted(lines)],
                                   [["substations", len(subs)]], [subs[k] for k in sorted(subs)]) for r in part).encode()
     out = Path(dest_dir) / f"osm_power_world_{now:%Y%m%d}.jsonl.gz"
-    out.write_bytes(gzip.compress(body, 9, mtime=0))
     bases = [r["osm_base"] for r in meta.get("regions", [])]
     doc = {"fetched_at": now.isoformat(timespec="seconds"), "osm_base": min(bases) if bases else None, "sha256": hashlib.sha256(body).hexdigest(),
            "bytes": len(body), "lines": len(lines), "substations": len(subs), **meta}
-    out.with_name(out.name.replace(".jsonl.gz", ".meta.json")).write_text(json.dumps(doc, indent=1))
+    # written beside the old pair and moved into place, so a run killed here still leaves a readable extract
+    parts = {out: gzip.compress(body, 9, mtime=0), out.with_name(out.name.replace(".jsonl.gz", ".meta.json")): json.dumps(doc, indent=1).encode()}
+    for f, data in parts.items():
+        f.with_name(f.name + ".tmp").write_bytes(data)
+    for f in parts:
+        f.with_name(f.name + ".tmp").replace(f)
+    for old in Path(dest_dir).glob("osm_power_world_*"):  # a run that passes midnight writes under the new date
+        if old not in parts:
+            old.unlink()
     return out
 
 
@@ -202,13 +217,13 @@ def load_world(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         raise RuntimeError(f"{Path(path).name}: boxes not fetched: {sorted(meta['failed'])}")
     as_of = dt.date.fromisoformat(meta["osm_base"][:10])
     lines, subs = [], []
-    for osm_id, kind, volt, name, operator, circuits, freq, geom in line_rows.values():
+    for osm_id, kind, volt, name, operator, circuits, freq, geom in line_rows:
         kv = _kv(volt)
         if kv and max(kv) >= MIN_KV:
             lines.append({"line_id": stable_id("ln", SOURCE_ID, osm_id), "osm_id": osm_id, "kind": kind, "name": name,
                           "operator": operator, "voltage_kv": max(kv), "voltages_kv": kv, "circuits": circuits,
                           "is_dc": (freq or "").strip() == "0", "coords": decode_line(geom)})
-    for osm_id, volt, name, operator, lat, lon in sub_rows.values():
+    for osm_id, volt, name, operator, lat, lon in sub_rows:
         kv = _kv(volt)
         if kv and max(kv) >= MIN_KV:
             subs.append({"substation_id": substation_id(SOURCE_ID, osm_id), "osm_id": osm_id, "name": name, "operator": operator,

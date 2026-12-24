@@ -21,10 +21,11 @@ LINES = {r[0]: r for r in [
     row("w4", [[77.2, 28.6], [77.6, 28.2]]),                           # Delhi: India's own layer draws it
     row("w5", [[73.0, 31.0], [76.0, 31.0]], "500000"),                 # Pakistan into India: cut at the outline
     row("w6", [[27.5, 61.0], [31.0, 60.5]], "330000"),                 # Finland into Russia: cut at the outline
+    row("w7", [[131.9, 43.05], [131.95, 43.0]], "220000"),             # Vladivostok's coast, outside the coarse outline
     row("w247469155", [[73.64, 33.14], [73.2, 33.5]], "220000"),       # Mangla to Rawat, hidden by the India layer
 ]}
 SUBS = {r[0]: r for r in [["w11", "400000", "Frankfurt", None, 50.1, 8.6], ["w12", "400000", "Delhi", None, 28.6, 77.2],
-                          ["w13", "330000", "Moscow", None, 55.7, 37.6], ["w14", "220000", "Aksai Chin", None, 35.3, 79.4]]}
+                          ["w13", "330000", "Moscow", None, 55.7, 37.6], ["w14", "220000", "Aksai Chin", None, 35.3, 79.4], ["w15", "400000", "Kudankulam", None, 8.168, 77.712]]}
 
 
 @pytest.fixture
@@ -38,7 +39,7 @@ def test_india_russia_and_the_hidden_list_are_cut(extract):
     lines, subs, report = prepare(lines, subs)
     world_job.check_borders(lines, subs)
     assert set(lines["osm_id"]) == {"w1", "w2", "w3", "w5", "w6"}
-    assert subs["osm_id"].tolist() == ["w11"]  # not Delhi, Moscow or Aksai Chin
+    assert subs["osm_id"].tolist() == ["w11", "w15"]  # not Delhi, Moscow or Aksai Chin; Kudankulam is on neither layer without this one
     by_id = lines.set_index("osm_id")["coords"]
     assert by_id["w5"][0] == [73.0, 31.0] and by_id["w5"][-1][0] < 75.0
     assert by_id["w6"][0] == [27.5, 61.0] and by_id["w6"][-1][0] < 30.0

@@ -18,11 +18,11 @@ Push a `spike/grid-world-<n>` branch (job `grid_world` in `.github/workflows/spi
 
 ## Depends on
 
-data/sources/osm_power, services/jobs/build_globe (hidden countries), services/jobs/india_boundary.
+data/sources/osm_power, services/jobs/build_grid_world (`cut_hidden`).
 
 ## How it fails
 
-A box that fails five times is listed under `failed` in the meta file, and `load_world` refuses the extract. The extract is rewritten after every box; `--resume <extract>` fetches only the boxes a cut-off run lacks. Hidden countries (Russia) are dropped before the file is written, so nothing about them reaches the public branch. The raw answers (several hundred MB) are not kept; their sha256 and OSM time stamp are in the meta file.
+A box that fails five times is listed under `failed` in the meta file, and `load_world` refuses the extract. The extract is rewritten after every box; `--resume <extract>` fetches only the boxes a cut-off run lacks. Hidden countries (Russia) are cut out before the file is written, to the accuracy of the outline (~15 km at land borders). The raw answers (several hundred MB) are not kept; their sha256 and OSM time stamp are in the meta file.
 
 ## Data freshness
 

@@ -22,7 +22,7 @@ layers/grid, data/sources/osm_power, services/jobs/india_boundary, services/jobs
 
 ## How it fails
 
-Stops if a box is missing from the extract, if counts fall below the floors, or if any point is still inside India's outline or a hidden country (`check_borders`). India is drawn from `build_grid`, never from here: features the India layer hides (PoK, Aksai Chin) are left out by OSM id, and everything else is cut at India's outline. Russia is cut at its outline. The outlines are coarse (up to ~15 km), so a cut line can stop short of the border. Counts per country give a coastal point to the nearest country within ~15 km. No line is dropped to make a tile smaller.
+Stops if a box is missing from the extract, if counts fall below the floors, or if any point is still inside India's outline or a hidden country (`check_borders`). India inside its outline is drawn from `build_grid`, never from here: features the India layer hides (PoK, Aksai Chin) are left out by OSM id, and everything else is cut at India's outline. The outline is coarse (up to ~15 km), so about 60 coastal Indian stations (Kudankulam, Trombay, Hazira, New Navsari) fall outside it: the India layer has never shown them, they come from here, and their popup has no CTUIL link. Russia is cut at its outline and within ~15 km of its coast; a Russian feature within ~15 km of a land border can fall inside the neighbour's outline and still show. A cut line can stop short of the border. Counts per country give a coastal point to the nearest country within ~15 km. No line is dropped to make a tile smaller.
 
 ## Data freshness
 
