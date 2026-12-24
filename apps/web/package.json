@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "maplibre-gl": "^6.21.0"
+    "maplibre-gl": "^6.21.0",
+    "pmtiles": "^4.5.0"
   },
   "devDependencies": {
     "playwright": "1.57",

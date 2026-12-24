@@ -29,6 +29,32 @@ if (gridServed) {
   if (!drawn) { console.error('grid substations not drawn near Bhadla'); process.exit(1); }
   console.log(`grid ok: ${drawn} substations drawn near Bhadla`);
 }
+// World grid: tiles draw over Europe and the Gulf, nothing from them is drawn in PoK, and the switch hides every line
+const worldServed = await page.evaluate(() => fetch('/data/grid_world_meta.json').then((r) => r.json()).then((j) => !!j.tiles).catch(() => false));
+if (worldServed) {
+  await page.waitForFunction(() => window.__worldGridReady === true, null, { timeout: 60000 });
+  const drawnAt = async (center, zoom, layers) => {
+    await page.evaluate(([c, z]) => window.__map.jumpTo({ center: c, zoom: z }), [center, zoom]);
+    await page.waitForTimeout(1000);
+    await page.waitForFunction(() => window.__map.areTilesLoaded(), null, { timeout: 60000 });
+    await page.waitForTimeout(2000);
+    return page.evaluate((l) => window.__map.queryRenderedFeatures({ layers: l }).length, layers);
+  };
+  const lines = ['grid-world-lines', 'grid-world-cables'];
+  const europe = await drawnAt([10, 50], 5, lines);
+  await page.screenshot({ path: (process.argv[2] || 'smoke.png').replace('.png', '-europe.png') });
+  const gulf = await drawnAt([54.5, 24.5], 6, [...lines, 'grid-world-subs']);
+  await page.screenshot({ path: (process.argv[2] || 'smoke.png').replace('.png', '-gulf.png') });
+  const pok = await drawnAt([75.5, 35.3], 9, [...lines, 'grid-world-subs']);
+  if (!europe || !gulf) { console.error(`world grid not drawn (Europe ${europe}, Gulf ${gulf})`); process.exit(1); }
+  if (pok) { console.error(`${pok} world grid features drawn inside Jammu and Kashmir`); process.exit(1); }
+  await page.evaluate(() => document.getElementById('show-grid').click());
+  const hidden = await drawnAt([10, 50], 5, [...lines, 'grid-lines']);
+  if (hidden) { console.error('the power line switch left lines on the map'); process.exit(1); }
+  await page.evaluate(() => document.getElementById('show-grid').click());
+  if (!/OpenStreetMap/.test(await page.textContent('.maplibregl-ctrl-attrib'))) { console.error('OpenStreetMap credit missing from the map'); process.exit(1); }
+  console.log(`world grid ok: ${europe} features in Europe, ${gulf} in the Gulf, none in PoK`);
+}
 // India readiness (milestone 4): the MW input re-judges every substation
 const hasReadiness = await page.evaluate(() => !document.getElementById('readiness').hidden);
 if (hasReadiness) {

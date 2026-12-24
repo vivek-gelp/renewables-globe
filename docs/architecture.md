@@ -12,6 +12,8 @@ Coming in milestone branches:
 ```
 milestone-1-ctuil:   data/sources/ctuil -> layers/substations_india -> features/grid_readiness -> cards on the globe
 milestone-2-weather: data/sources/ecmwf_open -> layers/weather -> features/live_output (nwp) ; data/sources/osm_power -> layers/grid
+world-grid:          Overpass (about 50 boxes) -> services/research/grid_world_spike (Actions, by hand) -> packed extract on spike-results/*
+                     -> services/jobs/build_grid_world (tippecanoe, by hand) -> layers/grid/world_tiles (committed) -> --publish on every deploy -> browser reads byte ranges
 milestone-5-watch:   ctuil.in -> services/jobs/check_ctuil (daily, Actions) -> ctuil-watch/<date> branch + issue -> reviewed PR
                      readiness.json -> features/watch -> services/jobs/watch_changes -> changes.json, feed.xml -> watch list in the browser
 v1.1-site-tn:        Copernicus DEM + ESA WorldCover + OSM -> services/jobs/site_cells (Actions, on demand) -> layers/site_cells (cleaned, committed)

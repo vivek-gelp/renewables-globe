@@ -18,7 +18,13 @@
     <h2>Estimated output now, top countries</h2>
     <ol id="top"></ol>
     <p class="note" id="method"></p>
-    <p class="note" id="grid-note" hidden></p>
+    <section id="grid" hidden>
+      <h2>Power lines</h2>
+      <label class="toggle"><input type="checkbox" id="show-grid" checked /> Show power lines, 220 kV and above</label>
+      <div class="legend" id="grid-legend"></div>
+      <p class="note" id="grid-note"></p>
+      <p class="note" id="grid-error" role="status" hidden></p>
+    </section>
     <details>
       <summary>Sources and licences</summary>
       <ul id="sources"></ul>

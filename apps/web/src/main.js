@@ -23,6 +23,7 @@ function addSource(key, html) {
   renderSources();
 }
 import { kvColor, substationHtml } from './grid.js';
+import { FAILED_NOTE, WORLD_LAYERS, addWorldGrid, backboneFirst, gridNote, kvLegend, lineOpacity, lineWidth } from './gridWorld.js';
 import { estimateRow, weatherFor } from './weather.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
 
@@ -97,43 +98,80 @@ const dataReady = Promise.all([
   return [meta, plants, wxBytes];
 });
 
-// India grid (optional files: present once the grid job has run). Drawn under the plants.
+// Power lines (optional files: present once the grid jobs have run). Drawn under the plants. India comes from
+// its own GeoJSON files with the CTUIL links; the rest of the world from vector tiles (gridWorld.js).
 const readinessReady = fetch(`${DATA}/readiness.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-async function loadGrid() {
-  const [lines, subs, gmeta] = await Promise.all(['grid_lines.geojson', 'grid_substations.geojson', 'grid_meta.json']
-    .map((f) => fetch(`${DATA}/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+const gridMeta = { world: null, india: null };
+function renderGridNote() {
+  if (!gridMeta.world && !gridMeta.india) return;
+  document.getElementById('grid').hidden = false;
+  document.getElementById('grid-legend').innerHTML = kvLegend();
+  document.getElementById('grid-note').textContent = gridNote(gridMeta.world, gridMeta.india);
+  const src = (gridMeta.world || gridMeta.india).source;
+  addSource('grid', `<li><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.name)}</a>: ${escapeHtml(src.licence)} (power lines)</li>`);
+}
+
+const getJson = (f) => fetch(`${DATA}/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const underPlants = () => (map.getLayer('plants-glow') ? 'plants-glow' : undefined);
+const gridLayers = [];
+
+function onSubstationClick(layer, html) {
+  map.on('click', layer, (e) => {
+    const f = e.features[0];
+    new maplibregl.Popup({ closeButton: false, maxWidth: '320px' }).setLngLat(f.geometry.coordinates).setHTML(html(f.properties)).addTo(map);
+  });
+  map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; });
+}
+
+// The checkbox works before the files arrive: a layer added later starts in the state it shows
+function showGrid() {
+  const on = document.getElementById('show-grid').checked;
+  for (const id of gridLayers) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+}
+
+async function loadIndiaGrid() {
+  const [lines, subs, gmeta] = await Promise.all(['grid_lines.geojson', 'grid_substations.geojson', 'grid_meta.json'].map(getJson));
   if (!lines || !subs) return;
   window.__gridLoading = true;
   const attribution = gmeta ? gmeta.source.attribution : '(c) OpenStreetMap contributors (ODbL)';
   map.addSource('grid-lines', { type: 'geojson', data: lines, attribution });
   map.addSource('grid-subs', { type: 'geojson', data: subs });
-  const before = map.getLayer('plants-glow') ? 'plants-glow' : undefined;
-  map.addLayer({ id: 'grid-lines', type: 'line', source: 'grid-lines', minzoom: 3,
-    paint: { 'line-color': kvColor('voltage_kv'), 'line-opacity': 0.55,
-      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.4, 8, ['step', ['get', 'voltage_kv'], 1, 400, 1.6, 600, 2.4]] } }, before);
+  map.addLayer({ id: 'grid-lines', type: 'line', source: 'grid-lines', filter: backboneFirst,
+    paint: { 'line-color': kvColor('voltage_kv'), 'line-opacity': lineOpacity, 'line-width': lineWidth } }, underPlants());
   map.addLayer({ id: 'grid-subs', type: 'circle', source: 'grid-subs', minzoom: 4,
     paint: { 'circle-color': '#0b1220', 'circle-stroke-color': kvColor('max_kv'),
       'circle-stroke-width': ['case', ['has', 'ctuil_name'], 2.2, 1.2],
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 9, ['case', ['has', 'ctuil_name'], 6, 4]] } });
+  gridLayers.push('grid-lines', 'grid-subs');
+  showGrid();
   const doc = await readinessReady;
-  map.on('click', 'grid-subs', (e) => {
-    if (e.features[0].properties.ctuil_name) markVisit('/india');  // a click from the globe into a readiness card
-    new maplibregl.Popup({ closeButton: false, maxWidth: '320px' })
-      .setLngLat(e.features[0].geometry.coordinates)
-      .setHTML(substationHtml(e.features[0].properties, doc))
-      .addTo(map);
+  onSubstationClick('grid-subs', (p) => {
+    if (p.ctuil_name) markVisit('/india');  // a click from the globe into a readiness card
+    return substationHtml(p, doc);
   });
-  map.on('mouseenter', 'grid-subs', () => { map.getCanvas().style.cursor = 'pointer'; });
-  map.on('mouseleave', 'grid-subs', () => { map.getCanvas().style.cursor = ''; });
   window.__gridReady = true;
-  if (gmeta) {
-    addSource('grid', `<li><a href="${escapeHtml(gmeta.source.url)}" target="_blank" rel="noopener">${escapeHtml(gmeta.source.name)}</a>: ${escapeHtml(gmeta.source.licence)} (India grid layer)</li>`);
-  }
-  const note = document.getElementById('grid-note');
-  if (note && gmeta) {
-    note.hidden = false;
-    note.textContent = `India grid: ${gmeta.lines.toLocaleString()} lines and ${gmeta.substations.toLocaleString()} substations at ${gmeta.min_kv} kV and above from OpenStreetMap (as of ${gmeta.as_of}). Zoom in to see them; outlined substations open their CTUIL readiness card.`;
-  }
+  gridMeta.india = gmeta;
+  renderGridNote();
+}
+
+async function loadWorldGrid() {
+  const meta = await getJson('grid_world_meta.json');
+  if (!meta) return;
+  addWorldGrid(maplibregl, map, DATA, meta, underPlants());
+  gridLayers.push(...WORLD_LAYERS);
+  showGrid();
+  onSubstationClick('grid-world-subs', (p) => substationHtml({ ...p, as_of: meta.as_of, world: true }, null));
+  map.on('error', (e) => {
+    console.error(e.error);  // MapLibre only logs errors itself while nobody listens for them
+    if (e.sourceId !== 'grid-world') return;
+    const el = document.getElementById('grid-error');
+    el.textContent = FAILED_NOTE;
+    el.hidden = false;
+  });
+  window.__worldGridReady = true;
+  gridMeta.world = meta;
+  renderGridNote();
 }
 
 async function load() {
@@ -190,7 +228,9 @@ async function load() {
   });
   map.on('mouseenter', 'plants', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'plants', () => { map.getCanvas().style.cursor = ''; });
-  loadGrid().catch(() => {});
+  loadIndiaGrid().catch(() => {});
+  loadWorldGrid().catch(() => {});
+  document.getElementById('show-grid').addEventListener('change', showGrid);
   setupSite(map, document.getElementById('site'), DATA, (html) => addSource('site', html)).catch(() => {});
   map.once('idle', () => { window.__globeReady = true; });
 

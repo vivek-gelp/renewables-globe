@@ -10,33 +10,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from shared.py import simplify as _simplify
+
 SIMPLIFY_DEG = 0.001  # ~100 m; invisible at the zoom levels the globe uses for lines
 
 
 def simplify(coords: list[list[float]], tol: float = SIMPLIFY_DEG) -> list[list[float]]:
-    """Douglas-Peucker on [lon, lat] pairs; keeps both end points."""
-    if len(coords) < 3:
-        return coords
-    pts = np.asarray(coords, dtype=float)
-    keep = np.zeros(len(pts), dtype=bool)
-    keep[0] = keep[-1] = True
-    stack = [(0, len(pts) - 1)]
-    while stack:
-        i, j = stack.pop()
-        if j <= i + 1:
-            continue
-        a, b = pts[i], pts[j]
-        seg = pts[i + 1:j]
-        d = b - a
-        n = np.hypot(*d)
-        rel = seg - a
-        dist = np.abs(d[0] * rel[:, 1] - d[1] * rel[:, 0]) / n if n else np.hypot(rel[:, 0], rel[:, 1])
-        k = int(np.argmax(dist))
-        if dist[k] > tol:
-            m = i + 1 + k
-            keep[m] = True
-            stack += [(i, m), (m, j)]
-    return pts[keep].tolist()
+    """Douglas-Peucker on [lon, lat] pairs at the globe's tolerance; keeps both end points."""
+    return _simplify(coords, tol)
 
 
 def _props(row: dict, cols: list[str]) -> dict:

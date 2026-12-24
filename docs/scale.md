@@ -12,7 +12,7 @@ Designed for 100x the first load, built for the first load. Upgrade only when th
 | Jobs | Re-runnable; raw files kept by date and hash; manifests record what was fetched | A job runs over 10 min: move to a queue with workers |
 | Live estimates | Batch job writes `live_output`; app only reads | Users need fresher than hourly |
 | Weather | One ECMWF fetch per run, 4 params, 25 steps (~100 MB) | Need more variables or 15-min data: add GFS/regional models as adapters |
-| OSM grid | Overpass per country | A country query passes 5 min or 10+ countries: Geofabrik extracts + osmium |
+| OSM grid | India: one Overpass query, GeoJSON. World (24 Dec 2026): about 50 Overpass boxes, one 13 MB PMTiles file in git (284k lines, 29k substations) | A refresh more than a few times a year: move the tiles out of git. Below 220 kV, or Overpass refusing: Geofabrik extracts + osmium |
 | Cost | Free tiers (GitHub Actions, Vercel hobby, Supabase free). Budget: USD 50/month with alerts once paid tiers start | Spend over budget two months running |
 | Restricted countries | `HIDDEN_COUNTRIES` in services/jobs/build_globe drops plants from served files (RUS since Dec 2026 ban) | A country restricts publication, or a user flags one |
 | Reliability | Actions emails on failure; last good data stays served; record age shown | First paying customer: error tracking (Sentry), uptime check, daily DB backups, stated uptime |

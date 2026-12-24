@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The globe page: MapLibre globe, plant layer with the live estimate, India grid layer, India readiness panel, sources panel.
+The globe page: MapLibre globe, plant layer with the live estimate, power lines (India and world), India readiness panel, sources panel.
 
 ## Inputs
 
@@ -14,15 +14,17 @@ The page in `index.html`; Vite bundles it into `dist/`.
 
 ## How to run and test
 
-`npm test` (pure modules: format, clearsky, weather, readiness, grid); `npm run smoke` screenshots the built page and fails on console errors.
+`npm test` (pure modules: format, clearsky, weather, readiness, grid, gridWorld); `npm run smoke` screenshots the built page and fails on console errors.
 
 ## Depends on
 
-maplibre-gl; `main.js` wires the modules: `clearsky.js` and `weather.js` (estimate, parity with Python), `readiness.js` (cards, MW check, history chart), `grid.js` (grid layer popups), `watch.js` (watch list in localStorage, "what changed" list from `/data/changes.json`, `?ss=` deep links), `analytics.js` (Vercel Web Analytics on the deployed host only; first India interaction counted as a `/india` page view), `errors.js` (uncaught errors to `/api/client-error`, at most 5 per visit), `format.js`.
+maplibre-gl; `main.js` wires the modules: `clearsky.js` and `weather.js` (estimate, parity with Python), `readiness.js` (cards, MW check, history chart), `grid.js` (India grid layer, substation popups), `gridWorld.js` (power lines outside India: vector tiles in one PMTiles file, read by area with the `pmtiles` package; legend and note), `watch.js` (watch list in localStorage, "what changed" list from `/data/changes.json`, `?ss=` deep links), `analytics.js` (Vercel Web Analytics on the deployed host only; first India interaction counted as a `/india` page view), `errors.js` (uncaught errors to `/api/client-error`, at most 5 per visit), `format.js`.
 
 ## How it fails
 
 A blank globe with a console error: check `public/data` and the MapLibre worker URL. A parity test failure means the browser estimate or readiness rule drifted from the Python one.
+
+If "Some power lines outside India did not load" shows, the host did not answer a byte-range request for `grid_world_<date>_<hash>.pmtiles`, or the file is missing.
 
 ## Data freshness
 

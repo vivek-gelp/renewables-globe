@@ -16,6 +16,9 @@ h2 { font-size: 13px; margin: 16px 0 6px; color: var(--muted); font-weight: 600;
 .stat span { color: var(--muted); font-size: 11px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0; font-size: 12px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.legend i.line { width: 18px; height: 3px; border-radius: 0; vertical-align: 3px; }
+.legend i.line.dashed { background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 8px); }
+#grid-error { color: var(--fg); }
 ol { margin: 0; padding-left: 20px; font-variant-numeric: tabular-nums; }
 ol li span { float: right; color: var(--muted); }
 .toggle { display: block; font-size: 12px; margin: 6px 0; color: var(--muted); }
