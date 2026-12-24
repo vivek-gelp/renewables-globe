@@ -39,6 +39,7 @@ jobs:
           python -m services.jobs.build_readiness --pdfs data/sources/ctuil/archive
           python -m services.jobs.watch_changes
           python -m services.jobs.build_grid
+          python -m services.jobs.build_grid_world --publish --out apps/web/public/data
           python -m services.jobs.build_site
           python scripts/make_clearsky_fixture.py apps/web/tests/fixtures/clearsky.json
           git diff --exit-code apps/web/tests/fixtures/clearsky.json

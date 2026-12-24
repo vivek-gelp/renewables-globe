@@ -10,11 +10,11 @@ A packed world extract from `services/research/grid_world_spike` (branch `spike-
 
 ## Outputs
 
-`grid_world_<date>.pmtiles` (layers `lines`: `voltage_kv`, `cable`; `substations`: name, operator, voltages, OSM id; zoom 0 to 8) and `grid_world_meta.json` (date, counts, route km and substations per country, what was cut, sha256 of the tiles).
+In `layers/grid/world_tiles` (committed): `grid_world_<date>_<hash>.pmtiles` (layers `lines`: `voltage_kv`, `cable`; `substations`: name, operator, voltages, OSM id; zoom 0 to 8) and `grid_world_meta.json` (date, counts, route km and substations per country, what was cut, sha256 of the tiles).
 
 ## How to run and test
 
-`python -m services.jobs.build_grid_world --osm <folder with the extract> --out <folder>`; needs tippecanoe on the PATH (`pip install tippecanoe`). `python -m pytest services/jobs/build_grid_world` (the tile test is skipped without tippecanoe).
+`python -m services.jobs.build_grid_world --osm <folder with the extract>` builds the committed tiles (delete the old file in the same commit); `--publish --out apps/web/public/data` checks their sha256 and copies them, on every deploy. Building needs tippecanoe on the PATH (`pip install tippecanoe`). `python -m pytest services/jobs/build_grid_world` (the tile test is skipped without tippecanoe).
 
 ## Depends on
 

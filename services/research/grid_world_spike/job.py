@@ -41,8 +41,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="data/raw/osm_world")
     ap.add_argument("--out", default="spike_grid_world")
+    ap.add_argument("--resume", help="packed extract of a run that was cut off; only the boxes it lacks are fetched")
     a = ap.parse_args()
-    out = osm_power.fetch_world(a.raw, a.out, drop=drop_hidden)
+    out = osm_power.fetch_world(a.raw, a.out, drop=drop_hidden, resume=a.resume)
     meta = json.loads(out.with_name(out.name.replace(".jsonl.gz", ".meta.json")).read_text())
     print(f"{out.name}: {out.stat().st_size / 1e6:.1f} MB, {meta['lines']} lines, {meta['substations']} substations, failed: {meta['failed']}")
 

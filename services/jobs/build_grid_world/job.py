@@ -1,8 +1,10 @@
-"""Job: OSM world power network -> grid_world_<date>.pmtiles (vector tiles) + grid_world_meta.json.
+"""Job: OSM world power network -> grid_world_<date>_<hash>.pmtiles (vector tiles) + grid_world_meta.json.
 
-    python -m services.jobs.build_grid_world --osm out/grid_world --out out/grid_world_tiles
+    python -m services.jobs.build_grid_world --osm out/grid_world
 
-Run by hand after `services/research/grid_world_spike` has fetched an extract; needs tippecanoe on the PATH.
+    python -m services.jobs.build_grid_world --publish --out apps/web/public/data      # every deploy: copy the committed tiles
+
+The first form is run by hand after `services/research/grid_world_spike` has fetched an extract; needs tippecanoe on the PATH.
 India is drawn from its own files, so everything inside India's point-of-view outline is cut here, and the
 features `build_grid` hides (PoK, Aksai Chin) are never added back. Hidden countries (Russia) are cut too.
 """
@@ -35,6 +37,7 @@ from services.jobs.build_globe import HIDDEN_COUNTRIES
 from services.jobs.india_boundary import bounds, country_list, inside_country, inside_india
 
 MAX_ZOOM = 8  # ~40 m per tile unit; the map draws z8 tiles at every closer zoom
+TILES_DIR = Path(__file__).parents[3] / "layers/grid/world_tiles"  # committed, copied to the site on every deploy
 INDIA_EXTRACT = Path(__file__).parents[3] / "data/sources/osm_power/cleaned"
 
 
@@ -123,8 +126,11 @@ def build(osm: str, out: str, min_lines: int = osm_power.MIN_WORLD_LINES, min_su
     check_borders(lines, subs)
     out_dir = Path(out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    dest = out_dir / f"grid_world_{lines['as_of'].iloc[0]:%Y%m%d}.pmtiles"  # dated, so a browser may keep it for good
-    tiles(lines, subs, dest)
+    tmp = out_dir / "grid_world.pmtiles"
+    tiles(lines, subs, tmp)
+    digest = hashlib.sha256(tmp.read_bytes()).hexdigest()
+    # date and content in the name, so a browser may keep the file for good
+    dest = tmp.rename(out_dir / f"grid_world_{lines['as_of'].iloc[0]:%Y%m%d}_{digest[:8]}.pmtiles")
     km = length_by_country(lines, country_codes)
     n_subs = {}
     for c in country_codes(subs["lat"], subs["lon"]):
@@ -136,17 +142,38 @@ def build(osm: str, out: str, min_lines: int = osm_power.MIN_WORLD_LINES, min_su
            "substations": len(subs), "route_km": round(float(km.to_numpy().sum())),
            "countries_with_grid": sum(sum(v for k, v in r.items() if k != "substations") >= 1 for r in countries.values()),
            "hidden_countries": sorted(HIDDEN_COUNTRIES), "report": report, "countries": countries,
-           "tiles": {"file": dest.name, "bytes": dest.stat().st_size, "max_zoom": MAX_ZOOM, "sha256": hashlib.sha256(dest.read_bytes()).hexdigest()},
+           "tiles": {"file": dest.name, "bytes": dest.stat().st_size, "max_zoom": MAX_ZOOM, "sha256": digest},
            "extract": {"file": files[-1].name, "sha256": meta["sha256"], "osm_base": meta["osm_base"]}}
     (out_dir / "grid_world_meta.json").write_text(json.dumps(doc, indent=1))
     return doc
 
 
+def publish(out: str, tiles_dir: str | Path = TILES_DIR) -> dict:
+    """Copy the committed tiles and their meta file to the served folder, after checking the tiles' sha256."""
+    meta = json.loads((Path(tiles_dir) / "grid_world_meta.json").read_text())
+    src = Path(tiles_dir) / meta["tiles"]["file"]
+    if hashlib.sha256(src.read_bytes()).hexdigest() != meta["tiles"]["sha256"]:
+        raise RuntimeError(f"{src.name}: sha256 does not match grid_world_meta.json")
+    out_dir = Path(out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("grid_world_*.pmtiles"):
+        old.unlink()
+    shutil.copy(src, out_dir / src.name)
+    # the page needs the counts, not the audit trail
+    served = {k: v for k, v in meta.items() if k not in ("report", "countries", "extract")}
+    (out_dir / "grid_world_meta.json").write_text(json.dumps(served, separators=(",", ":")))
+    return served
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--osm", default="out/grid_world")
-    ap.add_argument("--out", default="out/grid_world_tiles")
+    ap.add_argument("--osm", default="out/grid_world", help="folder with the packed extract")
+    ap.add_argument("--out", default=str(TILES_DIR), help="where the tiles are written, or served from with --publish")
+    ap.add_argument("--publish", action="store_true", help="only copy the committed tiles to --out (every deploy)")
     a = ap.parse_args()
+    if a.publish:
+        print(json.dumps(publish(a.out)["tiles"]))
+        return
     doc = build(a.osm, a.out)
     print(json.dumps({k: v for k, v in doc.items() if k not in ("source", "countries")}, indent=1))
 

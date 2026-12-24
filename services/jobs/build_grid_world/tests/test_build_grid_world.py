@@ -69,3 +69,23 @@ def test_tiles_are_built_with_their_meta(extract, tmp_path):
     assert f.read_bytes()[:7] == b"PMTiles" and f.stat().st_size == doc["tiles"]["bytes"]
     assert doc["lines"] == 5 and doc["cables"] == 1 and doc["as_of"] == "2026-12-24"
     assert json.loads((tmp_path / "out/grid_world_meta.json").read_text())["countries"]["ARE"]["220-329"] > 50
+
+
+def test_publish_copies_only_tiles_that_match_their_hash(tmp_path):
+    import hashlib
+
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "grid_world_1.pmtiles").write_bytes(b"PMTiles-sample")
+    meta = {"lines": 1, "countries": {}, "report": {}, "extract": {},
+            "tiles": {"file": "grid_world_1.pmtiles", "sha256": hashlib.sha256(b"PMTiles-sample").hexdigest()}}
+    (src / "grid_world_meta.json").write_text(json.dumps(meta))
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "grid_world_0.pmtiles").write_bytes(b"old")
+    world_job.publish(str(out), src)
+    assert sorted(p.name for p in out.iterdir()) == ["grid_world_1.pmtiles", "grid_world_meta.json"]
+    assert set(json.loads((out / "grid_world_meta.json").read_text())) == {"lines", "tiles"}
+    (src / "grid_world_1.pmtiles").write_bytes(b"changed")
+    with pytest.raises(RuntimeError, match="sha256"):
+        world_job.publish(str(out), src)

@@ -24,7 +24,7 @@ maplibre-gl; `main.js` wires the modules: `clearsky.js` and `weather.js` (estima
 
 A blank globe with a console error: check `public/data` and the MapLibre worker URL. A parity test failure means the browser estimate or readiness rule drifted from the Python one.
 
-If "Some power lines outside India did not load" shows, the host did not answer a byte-range request for `grid_world_<date>.pmtiles`, or the file is missing.
+If "Some power lines outside India did not load" shows, the host did not answer a byte-range request for `grid_world_<date>_<hash>.pmtiles`, or the file is missing.
 
 ## Data freshness
 

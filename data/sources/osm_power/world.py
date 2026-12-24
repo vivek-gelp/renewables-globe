@@ -122,35 +122,59 @@ def pack(doc: dict) -> tuple[dict[str, list], dict[str, list]]:
     return lines, subs
 
 
-def fetch_world(raw_dir: str | Path, dest_dir: str | Path, workers: int = 2, drop=None) -> Path:
+def _read_packed(path: Path) -> tuple[dict, dict, dict]:
+    """Packed extract -> (line rows, substation rows, meta), after checking its sha256."""
+    meta = json.loads(path.with_name(path.name.replace(".jsonl.gz", ".meta.json")).read_text())
+    body = gzip.decompress(path.read_bytes())
+    if hashlib.sha256(body).hexdigest() != meta["sha256"]:
+        raise RuntimeError(f"{path.name}: sha256 does not match its meta file")
+    rows = [json.loads(x) for x in body.decode().split("\n")]
+    n = rows[0][1]
+    return {r[0]: r for r in rows[1:n + 1]}, {r[0]: r for r in rows[n + 2:]}, meta
+
+
+def fetch_world(raw_dir: str | Path, dest_dir: str | Path, workers: int = 2, drop=None, resume: str | Path | None = None) -> Path:
     """Fetch every box (two at a time, the public server's limit), merge, and write the packed extract with its meta file.
 
-    `drop(lines, substations)` removes rows that must not be stored (services/research/grid_world_spike passes the
-    hidden countries); it returns the two dicts and a count that goes into the meta file.
+    The extract is rewritten after every box, so a run that is cut off keeps what it has; `resume` takes such a file
+    and fetches only the boxes it lacks. `drop(lines, substations)` removes rows that must not be stored
+    (services/research/grid_world_spike passes the hidden countries); it returns the two dicts and its counts.
     """
     raw_dir, dest_dir = Path(raw_dir), Path(dest_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
     dest_dir.mkdir(parents=True, exist_ok=True)
-    regions, failed, lines, subs = [], {}, {}, {}
+    lines, subs, regions = {}, {}, []
+    if resume:
+        lines, subs, old = _read_packed(Path(resume))
+        regions = old["regions"]
+    todo = [n for n in REGIONS if n not in {r["region"] for r in regions}]
+    failed = {n: "not fetched yet" for n in todo}
+    query, out = region_query(("s", "w", "n", "e")), None
     with cf.ThreadPoolExecutor(workers) as pool:
-        jobs = {pool.submit(fetch_region, n, raw_dir): n for n in REGIONS}
+        jobs = {pool.submit(fetch_region, n, raw_dir): n for n in todo}
         for job in cf.as_completed(jobs):
             name = jobs[job]
             try:
                 rec = job.result()
-            except Exception as e:  # noqa: BLE001 - every other box is still kept; the caller stops on `failed`
+            except Exception as e:  # noqa: BLE001 - every other box is still kept; load_world refuses while `failed` is not empty
                 failed[name] = str(e)[:300]
                 continue
             ln, ss = pack(json.loads(gzip.decompress((raw_dir / f"{name}.json.gz").read_bytes())))
             rec |= {"lines": len(ln), "substations": len(ss)}
+            if drop:
+                ln, ss, rec["dropped_before_storing"] = drop(ln, ss)
             print(json.dumps(rec), flush=True)
             regions.append(rec)
             lines |= ln
             subs |= ss
-    meta = {"regions": regions, "failed": failed, "query": region_query(("s", "w", "n", "e"))}
-    if drop:
-        lines, subs, meta["dropped_before_storing"] = drop(lines, subs)
-    return write_packed(lines, subs, meta, dest_dir)
+            del failed[name]
+            if out:
+                out.unlink()
+                out.with_name(out.name.replace(".jsonl.gz", ".meta.json")).unlink()
+            out = write_packed(lines, subs, {"regions": regions, "failed": failed, "query": query}, dest_dir)
+    if not out:
+        raise RuntimeError(f"no box was fetched: {failed}")
+    return write_packed(lines, subs, {"regions": regions, "failed": failed, "query": query}, dest_dir)
 
 
 def write_packed(lines: dict, subs: dict, meta: dict, dest_dir: Path) -> Path:
@@ -173,24 +197,18 @@ def _kv(tag: str | None) -> list[int]:
 
 def load_world(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Packed extract -> (lines, substations, meta), same columns as `load` plus `kind` and `is_dc` on lines."""
-    path = Path(path)
-    meta = json.loads(path.with_name(path.name.replace(".jsonl.gz", ".meta.json")).read_text())
-    body = gzip.decompress(path.read_bytes())
-    if hashlib.sha256(body).hexdigest() != meta["sha256"]:
-        raise RuntimeError(f"{path.name}: sha256 does not match its meta file")
+    line_rows, sub_rows, meta = _read_packed(Path(path))
     if meta.get("failed"):
-        raise RuntimeError(f"{path.name}: boxes not fetched: {sorted(meta['failed'])}")
+        raise RuntimeError(f"{Path(path).name}: boxes not fetched: {sorted(meta['failed'])}")
     as_of = dt.date.fromisoformat(meta["osm_base"][:10])
-    rows = [json.loads(x) for x in body.decode().split("\n")]
-    n = rows[0][1]
     lines, subs = [], []
-    for osm_id, kind, volt, name, operator, circuits, freq, geom in rows[1:n + 1]:
+    for osm_id, kind, volt, name, operator, circuits, freq, geom in line_rows.values():
         kv = _kv(volt)
         if kv and max(kv) >= MIN_KV:
             lines.append({"line_id": stable_id("ln", SOURCE_ID, osm_id), "osm_id": osm_id, "kind": kind, "name": name,
                           "operator": operator, "voltage_kv": max(kv), "voltages_kv": kv, "circuits": circuits,
                           "is_dc": (freq or "").strip() == "0", "coords": decode_line(geom)})
-    for osm_id, volt, name, operator, lat, lon in rows[n + 2:]:
+    for osm_id, volt, name, operator, lat, lon in sub_rows.values():
         kv = _kv(volt)
         if kv and max(kv) >= MIN_KV:
             subs.append({"substation_id": substation_id(SOURCE_ID, osm_id), "osm_id": osm_id, "name": name, "operator": operator,

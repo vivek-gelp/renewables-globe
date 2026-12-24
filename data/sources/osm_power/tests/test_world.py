@@ -48,3 +48,31 @@ def test_extract_with_a_missing_box_is_refused(tmp_path):
     out = write_packed({}, {}, {"regions": [], "failed": {"gulf": "timeout"}}, tmp_path)
     with pytest.raises(RuntimeError, match="gulf"):
         load_world(out)
+
+
+def test_a_cut_off_run_keeps_its_boxes_and_resumes(tmp_path, monkeypatch):
+    from data.sources.osm_power import world
+
+    doc = json.loads(gzip.decompress(SAMPLE.read_bytes()))
+    half = {**doc, "elements": doc["elements"][:200]}
+    asked = []
+
+    def fake(docs, fail=()):
+        def fetch_region(name, raw_dir, tries=5):
+            asked.append(name)
+            if name in fail:
+                raise RuntimeError("timeout")
+            (raw_dir / f"{name}.json.gz").write_bytes(gzip.compress(json.dumps(docs[name]).encode()))
+            return {"region": name, "osm_base": "2026-12-24T15:00:00Z"}
+        return fetch_region
+
+    monkeypatch.setattr(world, "REGIONS", {"gulf": (12, 34, 34, 64), "rest": (0, 0, 1, 1)})
+    monkeypatch.setattr(world, "fetch_region", fake({"gulf": half, "rest": doc}, fail=("rest",)))
+    first = world.fetch_world(tmp_path / "raw", tmp_path / "a")
+    with pytest.raises(RuntimeError, match="rest"):
+        load_world(first)
+    asked.clear()
+    monkeypatch.setattr(world, "fetch_region", fake({"gulf": half, "rest": doc}))
+    second = world.fetch_world(tmp_path / "raw", tmp_path / "b", resume=first)
+    lines, subs, meta = load_world(second)
+    assert asked == ["rest"] and meta["failed"] == {} and len(lines) == 380 and len(subs) == 40

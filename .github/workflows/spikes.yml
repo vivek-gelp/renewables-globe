@@ -83,6 +83,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e .
       - run: python -m services.research.grid_world_spike --raw data/raw/osm_world --out spike_grid_world
+        timeout-minutes: 160  # shorter than the job, so the boxes fetched so far are still committed below
       - name: Commit results to a spike-results branch with no history, so a clone of main never needs it
         if: always() && github.event_name == 'push'
         run: |
