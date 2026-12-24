@@ -1,0 +1,848 @@
+{
+ "fetched_at": "2026-12-24T16:33:52+00:00",
+ "osm_base": "2026-12-24T15:17:06Z",
+ "sha256": "9fd584a53129ffbe4423c078549668ab02306061dd210bb25004a7bad07c4b88",
+ "bytes": 31716594,
+ "lines": 303079,
+ "substations": 31709,
+ "regions": [
+  {
+   "region": "europe-nordic-west",
+   "box": [
+    56,
+    -30,
+    90,
+    15
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 4593457,
+   "seconds": 3.5,
+   "sha256": "c6447e25fb02c91efa5a57d79e887149dad490ea9bbed34865db377fda792c71",
+   "osm_base": "2026-12-24T15:17:06Z",
+   "all_lines": 20084,
+   "lines_without_voltage": 3977,
+   "lines": 4092,
+   "substations": 339
+  },
+  {
+   "region": "europe-nordic-east",
+   "box": [
+    56,
+    15,
+    90,
+    32
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 4937254,
+   "seconds": 4.7,
+   "sha256": "53732c818608fe6a6172a33b12759fa7249eade174ef8a3e7a21d1136095069d",
+   "osm_base": "2026-12-24T15:17:06Z",
+   "all_lines": 21946,
+   "lines_without_voltage": 4198,
+   "lines": 2622,
+   "substations": 334
+  },
+  {
+   "region": "europe-north-sea",
+   "box": [
+    50,
+    2,
+    56,
+    10
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 8380182,
+   "seconds": 6.7,
+   "sha256": "90c6a307c35b715b90d2bccdcbd5676ae7f4b154f3321be135f5be0df8bccc50",
+   "osm_base": "2026-12-24T15:17:06Z",
+   "all_lines": 34009,
+   "lines_without_voltage": 695,
+   "lines": 9305,
+   "substations": 596
+  },
+  {
+   "region": "europe-germany-east",
+   "box": [
+    50,
+    10,
+    56,
+    15
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 3313167,
+   "seconds": 3.7,
+   "sha256": "d742425f5092e1f15e34dbaa45cca2cd04fde9551134206387d087b2cddf2f9f",
+   "osm_base": "2026-12-24T15:17:06Z",
+   "all_lines": 19723,
+   "lines_without_voltage": 526,
+   "lines": 2983,
+   "substations": 192
+  },
+  {
+   "region": "europe-poland-baltic",
+   "box": [
+    50,
+    15,
+    56,
+    32
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 5465551,
+   "seconds": 6.1,
+   "sha256": "4bea6ec5c3b733d4f3ae60c6924853355bba085e18c94b2064e0cdab85047dd2",
+   "osm_base": "2026-12-24T15:17:06Z",
+   "all_lines": 26279,
+   "lines_without_voltage": 1262,
+   "lines": 3229,
+   "substations": 239
+  },
+  {
+   "region": "europe-iberia",
+   "box": [
+    34,
+    -30,
+    45,
+    1
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 9859505,
+   "seconds": 3.1,
+   "sha256": "9c21bbcb40b54e1a8c79904761f052648b81316c0e4d5636f4db46b4e33b3fc3",
+   "osm_base": "2026-12-24T15:18:05Z",
+   "all_lines": 32413,
+   "lines_without_voltage": 4908,
+   "lines": 7660,
+   "substations": 1014
+  },
+  {
+   "region": "europe-france-north",
+   "box": [
+    45,
+    -30,
+    50,
+    5
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 10415626,
+   "seconds": 6.8,
+   "sha256": "a9c8184e593e522e656ca4a3a6209a07dd7017ca335e788b1324208695be34f2",
+   "osm_base": "2026-12-24T15:18:05Z",
+   "all_lines": 19708,
+   "lines_without_voltage": 191,
+   "lines": 11921,
+   "substations": 571
+  },
+  {
+   "region": "europe-france-med",
+   "box": [
+    34,
+    1,
+    45,
+    9
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 6014898,
+   "seconds": 3.7,
+   "sha256": "41f12ef656f9a711eed9f557315413b650fefc41bd88749218b8d62e2b97ef0c",
+   "osm_base": "2026-12-24T15:20:12Z",
+   "all_lines": 11671,
+   "lines_without_voltage": 1743,
+   "lines": 4919,
+   "substations": 433
+  },
+  {
+   "region": "europe-alps",
+   "box": [
+    45,
+    5,
+    50,
+    12
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 8384763,
+   "seconds": 8.2,
+   "sha256": "62d10769f510f7089fa0aa7f3f0729c67b5b2ec8871fc7e8b7dfce17f96603c1",
+   "osm_base": "2026-12-24T15:20:12Z",
+   "all_lines": 34384,
+   "lines_without_voltage": 3661,
+   "lines": 9753,
+   "substations": 670
+  },
+  {
+   "region": "europe-british-isles",
+   "box": [
+    50,
+    -30,
+    56,
+    2
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 7668221,
+   "seconds": 2.5,
+   "sha256": "3c477a59553885c5e559fb278ef5dee84da1a7687a184cf85d47c85472080ca6",
+   "osm_base": "2026-12-24T15:20:12Z",
+   "all_lines": 18486,
+   "lines_without_voltage": 1094,
+   "lines": 9773,
+   "substations": 534
+  },
+  {
+   "region": "europe-carpathian",
+   "box": [
+    45,
+    18,
+    50,
+    32
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 4115637,
+   "seconds": 3.4,
+   "sha256": "89bc25cc6d8543ff93978a866a7a311e74c9fbd5de1a36f58b61a18577367a79",
+   "osm_base": "2026-12-24T15:20:12Z",
+   "all_lines": 23353,
+   "lines_without_voltage": 1637,
+   "lines": 1879,
+   "substations": 187
+  },
+  {
+   "region": "europe-italy-balkans",
+   "box": [
+    34,
+    9,
+    45,
+    21
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 3933193,
+   "seconds": 3.3,
+   "sha256": "955480cc04b887f3a49210f14b097d3df3cfa10162ca6ca2b7e586f3fb55a298",
+   "osm_base": "2026-12-24T15:20:12Z",
+   "all_lines": 16342,
+   "lines_without_voltage": 4214,
+   "lines": 2812,
+   "substations": 338
+  },
+  {
+   "region": "europe-greece-turkey-west",
+   "box": [
+    34,
+    21,
+    45,
+    32
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 3975679,
+   "seconds": 2.0,
+   "sha256": "92f0b0a96d141d4b9d741aaa68a5ba78211ea59f1368fc580601839ae758ebb2",
+   "osm_base": "2026-12-24T15:20:12Z",
+   "all_lines": 8673,
+   "lines_without_voltage": 1287,
+   "lines": 2103,
+   "substations": 235
+  },
+  {
+   "region": "gulf",
+   "box": [
+    12,
+    34,
+    34,
+    64
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 11867633,
+   "seconds": 2.4,
+   "sha256": "42c5a4b1c8172c78fde5d1eccc392264e41a129f3b52e70b9348e78757d8b150",
+   "osm_base": "2026-12-24T15:23:17Z",
+   "all_lines": 15361,
+   "lines_without_voltage": 2190,
+   "lines": 5959,
+   "substations": 865
+  },
+  {
+   "region": "turkey-caucasus-iran",
+   "box": [
+    34,
+    32,
+    45,
+    64
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 10845828,
+   "seconds": 2.5,
+   "sha256": "7ae61fca3e4e395c73fa32c4e34d192fc89acb994306416d2aaf0f3c2592c5a8",
+   "osm_base": "2026-12-24T15:24:21Z",
+   "all_lines": 20775,
+   "lines_without_voltage": 8250,
+   "lines": 3905,
+   "substations": 503
+  },
+  {
+   "region": "europe-austria-czechia",
+   "box": [
+    45,
+    12,
+    50,
+    18
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 2910831,
+   "seconds": 213.3,
+   "sha256": "3e21a7ac9e4ba9520ba04477f8fb0db76cce7813ab71da3f63398fcb6e693369",
+   "osm_base": "2026-12-24T15:24:21Z",
+   "all_lines": 14093,
+   "lines_without_voltage": 1223,
+   "lines": 2308,
+   "substations": 166
+  },
+  {
+   "region": "russia-north-west",
+   "box": [
+    56,
+    32,
+    90,
+    64
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 5699777,
+   "seconds": 2.5,
+   "sha256": "5b0e8b22416ea5ed49649e1e6befac491a9bf0ef7b350fe5654e19bd0d148ddd",
+   "osm_base": "2026-12-24T15:26:21Z",
+   "all_lines": 21957,
+   "lines_without_voltage": 6059,
+   "lines": 3496,
+   "substations": 296
+  },
+  {
+   "region": "asia-central-siberia",
+   "box": [
+    45,
+    64,
+    90,
+    98
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 9326596,
+   "seconds": 2.2,
+   "sha256": "d5b1f40a8dd54d621b59d57ab7e5c5116477a66f699eca647fdaab0a8c5edc38",
+   "osm_base": "2026-12-24T15:29:26Z",
+   "all_lines": 20454,
+   "lines_without_voltage": 9988,
+   "lines": 3021,
+   "substations": 486
+  },
+  {
+   "region": "ukraine-volga",
+   "box": [
+    45,
+    32,
+    56,
+    64
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 14855923,
+   "seconds": 6.8,
+   "sha256": "2df6cb1224463bb034bcd15a610cd213aeaa4697d8191c88c82ef4f96e9cfbc8",
+   "osm_base": "2026-12-24T15:33:31Z",
+   "all_lines": 55354,
+   "lines_without_voltage": 5958,
+   "lines": 6543,
+   "substations": 725
+  },
+  {
+   "region": "asia-india-north",
+   "box": [
+    24,
+    64,
+    45,
+    80
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 22993098,
+   "seconds": 4.1,
+   "sha256": "5eaa59af7ecd6aae533739d114b9314f2eb442bac0f791db3b721a4b34e3816d",
+   "osm_base": "2026-12-24T15:36:38Z",
+   "all_lines": 23667,
+   "lines_without_voltage": 5733,
+   "lines": 9993,
+   "substations": 1289
+  },
+  {
+   "region": "asia-himalaya-tibet",
+   "box": [
+    24,
+    80,
+    45,
+    98
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 17581813,
+   "seconds": 3.6,
+   "sha256": "f487ce0dd93716327bad0e39c6ba230189de9ae1884b79701a09635b040c8e4f",
+   "osm_base": "2026-12-24T15:36:38Z",
+   "all_lines": 21147,
+   "lines_without_voltage": 5003,
+   "lines": 7796,
+   "substations": 963
+  },
+  {
+   "region": "asia-north-east",
+   "box": [
+    45,
+    98,
+    90,
+    180
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 10832721,
+   "seconds": 2.3,
+   "sha256": "5aa2cf22b155733d3299bc5b9d8d2cc9a9bc92f2042ad243a681fbffecde4e6a",
+   "osm_base": "2026-12-24T15:38:39Z",
+   "all_lines": 13651,
+   "lines_without_voltage": 5559,
+   "lines": 3797,
+   "substations": 736
+  },
+  {
+   "region": "asia-india-south",
+   "box": [
+    -10,
+    64,
+    24,
+    98
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 31399802,
+   "seconds": 4.8,
+   "sha256": "909a23351efeb5cae4bceedac84c26f8b187e37a74f4ec9bfa87eb3b938d523a",
+   "osm_base": "2026-12-24T15:44:43Z",
+   "all_lines": 30280,
+   "lines_without_voltage": 1964,
+   "lines": 14074,
+   "substations": 2083
+  },
+  {
+   "region": "china-north-east",
+   "box": [
+    34,
+    117,
+    45,
+    125
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 16212308,
+   "seconds": 3.4,
+   "sha256": "d58e8b60b1b2a24215ecf5a354243eeefebbf5eda96d5ca3e8a3282702f3ac18",
+   "osm_base": "2026-12-24T15:48:48Z",
+   "all_lines": 27500,
+   "lines_without_voltage": 6863,
+   "lines": 11474,
+   "substations": 1050
+  },
+  {
+   "region": "china-north",
+   "box": [
+    34,
+    110,
+    45,
+    117
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 21285834,
+   "seconds": 3.8,
+   "sha256": "770c4fd4b2cb1c1dc1311c3e4e42c800f8494833be4f2e7801d8aec2718b138d",
+   "osm_base": "2026-12-24T15:52:48Z",
+   "all_lines": 42856,
+   "lines_without_voltage": 13782,
+   "lines": 15057,
+   "substations": 1438
+  },
+  {
+   "region": "china-south-east",
+   "box": [
+    24,
+    110,
+    34,
+    117
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 17637097,
+   "seconds": 4.0,
+   "sha256": "cc0bc3f34640c0f2214ea8e10733f8fe2626534b87264da511ba1bfdf85fb02a",
+   "osm_base": "2026-12-24T15:54:51Z",
+   "all_lines": 28374,
+   "lines_without_voltage": 6617,
+   "lines": 11770,
+   "substations": 1104
+  },
+  {
+   "region": "china-east",
+   "box": [
+    24,
+    117,
+    34,
+    125
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 16321288,
+   "seconds": 4.4,
+   "sha256": "1185f1d55667fe7363c671e9d739ee64ec6f8dd8a7976ef346cc79264d19720d",
+   "osm_base": "2026-12-24T15:54:51Z",
+   "all_lines": 29291,
+   "lines_without_voltage": 9309,
+   "lines": 14025,
+   "substations": 1204
+  },
+  {
+   "region": "china-south-west",
+   "box": [
+    24,
+    98,
+    34,
+    110
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 16019895,
+   "seconds": 4.4,
+   "sha256": "4e90571548be93bc10dd889e03ee6cb09cfc16d118ff543680759dbc5c20b9aa",
+   "osm_base": "2026-12-24T15:57:50Z",
+   "all_lines": 24698,
+   "lines_without_voltage": 7921,
+   "lines": 10617,
+   "substations": 847
+  },
+  {
+   "region": "korea-japan",
+   "box": [
+    24,
+    125,
+    45,
+    180
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 8690712,
+   "seconds": 3.5,
+   "sha256": "1a3bfe4d9b70ac50c0dee3fea52ec070b3a31bc6f0bcd1627b9c4fac41db62b9",
+   "osm_base": "2026-12-24T15:57:50Z",
+   "all_lines": 40044,
+   "lines_without_voltage": 6418,
+   "lines": 7033,
+   "substations": 630
+  },
+  {
+   "region": "asia-equator",
+   "box": [
+    -10,
+    98,
+    12,
+    180
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 5202536,
+   "seconds": 2.7,
+   "sha256": "b07fb22f6a96e6440695a0ce32c7add76b738d3e9ab9f58415892e904d1340f5",
+   "osm_base": "2026-12-24T15:57:50Z",
+   "all_lines": 13370,
+   "lines_without_voltage": 2027,
+   "lines": 3978,
+   "substations": 395
+  },
+  {
+   "region": "asia-south-east",
+   "box": [
+    12,
+    98,
+    24,
+    180
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 18184703,
+   "seconds": 4.5,
+   "sha256": "67e921c98235a0fd807fb33d92218e3249e8e8be04108a7d2cd73decc59618ef",
+   "osm_base": "2026-12-24T15:59:49Z",
+   "all_lines": 31942,
+   "lines_without_voltage": 3986,
+   "lines": 15363,
+   "substations": 1335
+  },
+  {
+   "region": "africa-north-west",
+   "box": [
+    12,
+    -30,
+    34,
+    34
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 8345165,
+   "seconds": 2.0,
+   "sha256": "e75d82eaaeb5d1e6c28d11805fc2cfb0dfbcfd43fd134875251d863f66b4fcb3",
+   "osm_base": "2026-12-24T16:01:51Z",
+   "all_lines": 9874,
+   "lines_without_voltage": 3456,
+   "lines": 2874,
+   "substations": 458
+  },
+  {
+   "region": "oceania",
+   "box": [
+    -60,
+    64,
+    -10,
+    180
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 6708386,
+   "seconds": 2.3,
+   "sha256": "81457d34c19b5de4b74a01b87d604dc38bcecacf3674b0cf8318d03ea95fcf1a",
+   "osm_base": "2026-12-24T16:04:50Z",
+   "all_lines": 22606,
+   "lines_without_voltage": 1499,
+   "lines": 5374,
+   "substations": 458
+  },
+  {
+   "region": "south-america-south",
+   "box": [
+    -60,
+    -90,
+    -15,
+    -30
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 17799940,
+   "seconds": 4.8,
+   "sha256": "1144a6831b9eeeda5170dcaef09f736f441dee7c95ed790c7660312edd31a313",
+   "osm_base": "2026-12-24T16:16:00Z",
+   "all_lines": 18019,
+   "lines_without_voltage": 1344,
+   "lines": 4367,
+   "substations": 766
+  },
+  {
+   "region": "pacific-south",
+   "box": [
+    -60,
+    -180,
+    12,
+    -90
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 546,
+   "seconds": 0.5,
+   "sha256": "d10300873649786d24210fc25f658d6f13ac8e2f8b103573f2519ff63a17165e",
+   "osm_base": "2026-12-24T16:16:00Z",
+   "all_lines": 23,
+   "lines_without_voltage": 23,
+   "lines": 0,
+   "substations": 0
+  },
+  {
+   "region": "south-america-north",
+   "box": [
+    -15,
+    -90,
+    12,
+    -30
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 13855284,
+   "seconds": 196.8,
+   "sha256": "bc21ebabfee269f44dcce81c12b17b16b756e2802c04a566e40293f3f948caed",
+   "osm_base": "2026-12-24T16:14:56Z",
+   "all_lines": 12263,
+   "lines_without_voltage": 1535,
+   "lines": 3452,
+   "substations": 567
+  },
+  {
+   "region": "caribbean-mexico",
+   "box": [
+    12,
+    -180,
+    26,
+    -30
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 6671676,
+   "seconds": 3.3,
+   "sha256": "b6e670d808cbf3cfb9d30c64a92c48a3d2cd18a4ebca27b4b9415e6a61f788bd",
+   "osm_base": "2026-12-24T16:18:04Z",
+   "all_lines": 13220,
+   "lines_without_voltage": 1472,
+   "lines": 3232,
+   "substations": 657
+  },
+  {
+   "region": "usa-south-west",
+   "box": [
+    26,
+    -180,
+    37,
+    -105
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 10675619,
+   "seconds": 2.9,
+   "sha256": "dbee7738489f1c2e76edaa03568fc7c7b428ddae8a229478aa7ca41d208e475e",
+   "osm_base": "2026-12-24T16:20:05Z",
+   "all_lines": 33221,
+   "lines_without_voltage": 3455,
+   "lines": 8837,
+   "substations": 734
+  },
+  {
+   "region": "usa-south-east",
+   "box": [
+    26,
+    -92,
+    37,
+    -30
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 17078167,
+   "seconds": 5.2,
+   "sha256": "0b9c1d1f7b4805c60215b8b759e00a03a743da428e8f932a590f1c6e0147fc6f",
+   "osm_base": "2026-12-24T16:20:05Z",
+   "all_lines": 50906,
+   "lines_without_voltage": 3753,
+   "lines": 13285,
+   "substations": 1981
+  },
+  {
+   "region": "usa-west",
+   "box": [
+    37,
+    -180,
+    49,
+    -105
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 15157465,
+   "seconds": 3.8,
+   "sha256": "c7443fe5232aaea1b6b0a9ee7dfabceef5475ba6a0e2d3f7b84b406340e5edbb",
+   "osm_base": "2026-12-24T16:20:05Z",
+   "all_lines": 31077,
+   "lines_without_voltage": 5790,
+   "lines": 9083,
+   "substations": 854
+  },
+  {
+   "region": "usa-texas",
+   "box": [
+    26,
+    -105,
+    37,
+    -92
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 9894221,
+   "seconds": 3.4,
+   "sha256": "496e23268a96be12ed43fa15ffd5736338575d377e6c3ff07180da3fbde5fd1e",
+   "osm_base": "2026-12-24T16:21:06Z",
+   "all_lines": 42919,
+   "lines_without_voltage": 2792,
+   "lines": 7021,
+   "substations": 930
+  },
+  {
+   "region": "usa-north-east",
+   "box": [
+    37,
+    -88,
+    49,
+    -30
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 24239316,
+   "seconds": 9.7,
+   "sha256": "cae36c74429aff906f678ac468ab6a2fb09aaa7239001f9fa3d7dd70e5c1eb40",
+   "osm_base": "2026-12-24T16:21:06Z",
+   "all_lines": 108250,
+   "lines_without_voltage": 9024,
+   "lines": 18942,
+   "substations": 2060
+  },
+  {
+   "region": "usa-plains",
+   "box": [
+    37,
+    -105,
+    49,
+    -88
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 14443978,
+   "seconds": 5.9,
+   "sha256": "adc482e8ab41b46cf5fd112bdb670360f9ca09a3c1d53b5edebb474c6af5e368",
+   "osm_base": "2026-12-24T16:23:06Z",
+   "all_lines": 51576,
+   "lines_without_voltage": 8824,
+   "lines": 8409,
+   "substations": 928
+  },
+  {
+   "region": "canada-east",
+   "box": [
+    49,
+    -100,
+    90,
+    -30
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 2504161,
+   "seconds": 2.1,
+   "sha256": "715c20b648f27e143407d1e881bf8473113e33119ca332d67a315f6eb02916a7",
+   "osm_base": "2026-12-24T16:23:06Z",
+   "all_lines": 2004,
+   "lines_without_voltage": 305,
+   "lines": 796,
+   "substations": 104
+  },
+  {
+   "region": "antarctica",
+   "box": [
+    -90,
+    -180,
+    -60,
+    180
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 546,
+   "seconds": 0.4,
+   "sha256": "6df796acf9a92e228acf3194c965a1898d4f0cfa581a5c924583bc0bbe61c02c",
+   "osm_base": "2026-12-24T16:27:13Z",
+   "all_lines": 73,
+   "lines_without_voltage": 73,
+   "lines": 0,
+   "substations": 0
+  },
+  {
+   "region": "canada-west",
+   "box": [
+    49,
+    -180,
+    90,
+    -100
+   ],
+   "url": "https://overpass-api.de/api/interpreter",
+   "bytes": 4678914,
+   "seconds": 2.3,
+   "sha256": "af98ff371f940c36f9859f51072822f123c520922557617563e915ab275c3cfb",
+   "osm_base": "2026-12-24T16:31:19Z",
+   "all_lines": 7604,
+   "lines_without_voltage": 2313,
+   "lines": 1821,
+   "substations": 342
+  }
+ ],
+ "failed": {
+  "china-north-west": "not fetched yet",
+  "africa-gulf-of-guinea": "not fetched yet",
+  "africa-central": "not fetched yet",
+  "africa-horn": "not fetched yet",
+  "africa-congo-angola": "not fetched yet",
+  "africa-lakes-mozambique": "not fetched yet",
+  "africa-southern": "not fetched yet"
+ },
+ "query": "[out:json][timeout:900][maxsize:1610612736];\nway[\"power\"~\"^(line|cable)$\"][\"voltage\"~\"(^|[;, ])(2[2-9][0-9]|[3-9][0-9][0-9]|1[0-9]{3})[0-9]{3}($|[;, ])\"](s,w,n,e);\nout tags geom qt;\nnwr[\"power\"=\"substation\"][\"voltage\"~\"(^|[;, ])(2[2-9][0-9]|[3-9][0-9][0-9]|1[0-9]{3})[0-9]{3}($|[;, ])\"](s,w,n,e);\nout tags center qt;\nway[\"power\"=\"line\"](s,w,n,e);\nout count;\nway[\"power\"=\"line\"][!\"voltage\"](s,w,n,e);\nout count;"
+}
