@@ -6,7 +6,7 @@ The code in this repository is under the PolyForm Noncommercial License 1.0.0 (s
 |---|---|---|
 | CTUIL (Central Transmission Utility of India) Annex-C declarations | `data/sources/ctuil/archive/`, `data/sources/ctuil/samples/` | Reuse terms not stated by CTUIL. Copies are kept only so the readiness figures can be traced to their page. Rights stay with CTUIL. Source: ctuil.in, Renewable Energy |
 | Global Energy Monitor (GEM) Global Integrated Power Tracker | `data/sources/gem/` | CC BY 4.0 unless GEM notes otherwise. Credit: Global Energy Monitor |
-| OpenStreetMap contributors | `data/sources/osm_power/`, `layers/substations_india/` | ODbL. © OpenStreetMap contributors |
+| OpenStreetMap contributors | `data/sources/osm_power/`, `layers/substations_india/`, `layers/grid/world_tiles/` | ODbL. © OpenStreetMap contributors |
 | Copernicus DEM GLO-30 | inputs to `layers/site_cells/` | Free, worldwide, commercial use allowed, with attribution and no-liability notice. Contains modified Copernicus data |
 | ECMWF real-time open data | weather layer | CC BY 4.0. Credit: ECMWF |
 | Energy-Charts (Fraunhofer ISE) | `data/sources/energy_charts/samples/` | Terms as published by Energy-Charts; credit Fraunhofer ISE |

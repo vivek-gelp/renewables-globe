@@ -11,6 +11,8 @@ test('mw formats MW and GW', () => {
 test('age label marks stale data', () => {
   assert.equal(ageLabel('2021-06-02', new Date('2026-12-10')), '5.5 years old');
   assert.equal(ageLabel('2026-12-01', new Date('2026-12-10')), '9 days old');
+  assert.equal(ageLabel('2026-12-24', new Date('2026-12-24T16:00:00Z')), 'today');
+  assert.equal(ageLabel('2026-12-24', new Date('2026-12-25T16:00:00Z')), '1 day old');
 });
 
 test('clear-sky is labelled as an upper bound', () => {

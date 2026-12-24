@@ -42,7 +42,7 @@ export function worldLayers() {
   return [
     { ...line, id: 'grid-world-lines', filter: ['!', ['has', 'cable']], paint },
     { ...line, id: 'grid-world-cables', filter: ['has', 'cable'], paint: { ...paint, 'line-dasharray': [3, 2] } },
-    { id: 'grid-world-subs', type: 'circle', source: 'grid-world', 'source-layer': 'substations', minzoom: 5,
+    { id: 'grid-world-subs', type: 'circle', source: 'grid-world', 'source-layer': 'substations', minzoom: 5.5,
       paint: { 'circle-color': '#0b1220', 'circle-stroke-color': kvColor('max_kv'), 'circle-stroke-width': 1.2,
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 9, 4] } },
   ];

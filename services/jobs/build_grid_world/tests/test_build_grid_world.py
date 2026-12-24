@@ -90,3 +90,9 @@ def test_publish_copies_only_tiles_that_match_their_hash(tmp_path):
     (src / "grid_world_1.pmtiles").write_bytes(b"changed")
     with pytest.raises(RuntimeError, match="sha256"):
         world_job.publish(str(out), src)
+
+
+def test_country_count_leaves_out_india_and_clipped_corners():
+    r = {"220-329": 0, "330-599": 0, "600+": 0, "substations": 0}
+    assert world_job.with_grid({"DEU": {**r, "330-599": 900}, "SGP": {**r, "substations": 8}, "LIE": {**r, "330-599": 7},
+                                "IND": {**r, "330-599": 232}}) == 2

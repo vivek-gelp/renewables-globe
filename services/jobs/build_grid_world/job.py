@@ -141,6 +141,14 @@ def tiles(lines, subs, dest: Path) -> None:
                         "--name=World power grid 220 kV and above", "--attribution=(c) OpenStreetMap contributors (ODbL)", *args], check=True)
 
 
+def with_grid(countries: dict[str, dict]) -> int:
+    """Countries and territories other than India with a grid on this layer: 20 km of line or one substation.
+
+    Less than that is a neighbour's line clipping a coarse outline.
+    """
+    return sum(r["substations"] > 0 or sum(r.values()) >= 20 for c, r in countries.items() if c != "IND" and c not in HIDDEN_COUNTRIES)
+
+
 def build(osm: str, out: str, min_lines: int = osm_power.MIN_WORLD_LINES, min_subs: int = osm_power.MIN_WORLD_SUBS) -> dict:
     files = sorted(Path(osm).glob("osm_power_world_*.jsonl.gz"))
     if not files:
@@ -165,8 +173,7 @@ def build(osm: str, out: str, min_lines: int = osm_power.MIN_WORLD_LINES, min_su
            "as_of": str(lines["as_of"].iloc[0]), "fetched_at": meta["fetched_at"], "min_kv": osm_power.MIN_KV, "backbone_kv": BACKBONE_KV,
            "lines": int(lines["osm_id"].nunique()), "cables": int(lines.loc[lines["kind"] == "cable", "osm_id"].nunique()),
            "substations": len(subs), "route_km": round(float(km.to_numpy().sum())),
-           "countries_with_grid": sum(sum(v for k, v in r.items() if k != "substations") >= 1 for c, r in countries.items()
-                                    if c != "IND" and c not in HIDDEN_COUNTRIES),
+           "countries_with_grid": with_grid(countries),
            "hidden_countries": sorted(HIDDEN_COUNTRIES), "report": report, "countries": countries,
            "tiles": {"file": dest.name, "bytes": dest.stat().st_size, "max_zoom": MAX_ZOOM, "sha256": digest},
            "extract": {"file": files[-1].name, "sha256": meta["sha256"], "osm_base": meta["osm_base"]}}
