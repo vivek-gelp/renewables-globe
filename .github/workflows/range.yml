@@ -1,0 +1,15 @@
+name: range-check
+on: { push: { branches: ['spike/range-check'] } }
+permissions: { contents: read }
+jobs:
+  range:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: The live site answers byte ranges on static data files
+        run: |
+          for f in readiness.json grid_lines.geojson plants.geojson; do
+            curl -s -D h -o b -H 'Range: bytes=100-299' "https://renewables-globe.vercel.app/data/$f"
+            head -20 h; s=$(stat -c %s b); echo "$f body $s"
+            grep -q ' 206' h && [ "$s" = 200 ]
+          done
