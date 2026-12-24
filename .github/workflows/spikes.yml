@@ -52,7 +52,7 @@ jobs:
           git push -f origin "$B"
 
   grid:
-    if: ${{ startsWith(github.ref_name, 'spike/grid') }}
+    if: ${{ startsWith(github.ref_name, 'spike/grid') && !startsWith(github.ref_name, 'spike/grid-world') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -70,6 +70,29 @@ jobs:
           git checkout -b "$B"
           git add -f spike_grid data/raw/osm || true
           git commit -m "Grid spike results from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"
+
+  grid_world:
+    # spike/grid-world-<n>: the whole world's 220 kV+ network, box by box (services/research/grid_world_spike)
+    if: ${{ startsWith(github.ref_name, 'spike/grid-world') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: python -m services.research.grid_world_spike --raw data/raw/osm_world --out spike_grid_world
+      - name: Commit results to a spike-results branch with no history, so a clone of main never needs it
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}"
+          git checkout --orphan "$B"
+          git rm -rfq --cached .
+          git add -f spike_grid_world
+          git commit -m "World grid extract from ${GITHUB_SHA::7}" || exit 0
           git push -f origin "$B"
 
   site_cells:
