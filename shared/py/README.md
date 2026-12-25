@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Small helpers used by many folders: stable ids, name normalisation, country codes.
+Small helpers used by many folders: stable ids, name normalisation, country codes, line simplification and compact line text.
 
 ## Inputs
 
@@ -18,7 +18,7 @@ Functions imported by sources, layers and features.
 
 ## Depends on
 
-Python standard library.
+Python standard library; numpy for `geo.py`.
 
 ## How it fails
 

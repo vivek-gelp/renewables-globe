@@ -52,7 +52,7 @@ jobs:
           git push -f origin "$B"
 
   grid:
-    if: ${{ startsWith(github.ref_name, 'spike/grid') }}
+    if: ${{ startsWith(github.ref_name, 'spike/grid') && !startsWith(github.ref_name, 'spike/grid-world') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -70,6 +70,41 @@ jobs:
           git checkout -b "$B"
           git add -f spike_grid data/raw/osm || true
           git commit -m "Grid spike results from ${GITHUB_SHA::7}" || exit 0
+          git push -f origin "$B"
+
+  grid_world:
+    # spike/grid-world-<n>: the whole world's 220 kV+ network, box by box (services/research/grid_world_spike)
+    # spike/grid-world-<n>-from-<m>: only the boxes that spike-results/grid-world-<m> lacks
+    if: ${{ startsWith(github.ref_name, 'spike/grid-world') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Fetch
+        run: |
+          RESUME=""
+          if [[ "$GITHUB_REF_NAME" == *-from-* ]]; then
+            git fetch -q --depth 1 origin "spike-results/grid-world-${GITHUB_REF_NAME##*-from-}"
+            mkdir -p "$RUNNER_TEMP/before" && git archive FETCH_HEAD spike_grid_world | tar -x -C "$RUNNER_TEMP/before"
+            RESUME="--resume $(ls "$RUNNER_TEMP"/before/spike_grid_world/*.jsonl.gz)"
+          fi
+          python -m services.research.grid_world_spike --raw data/raw/osm_world --out spike_grid_world $RESUME
+        timeout-minutes: 160  # shorter than the job, so the boxes fetched so far are still committed below
+      - name: Commit results to a spike-results branch with no history, so a clone of main never needs it
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "actions@users.noreply.github.com"
+          B="spike-results/${GITHUB_REF_NAME#spike/}"
+          git checkout --orphan "$B"
+          git rm -rfq --cached .
+          # data-only branch: tell Vercel not to build it (its Root Directory is apps/web), so no failed-preview mails
+          mkdir -p apps/web && printf '{"git":{"deploymentEnabled":false}}\n' > apps/web/vercel.json
+          git add -f spike_grid_world apps/web/vercel.json
+          git commit -m "World grid extract from ${GITHUB_SHA::7}" || exit 0
           git push -f origin "$B"
 
   site_cells:

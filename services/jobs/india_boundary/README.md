@@ -10,11 +10,11 @@ Point-in-polygon tests against the India point-of-view outlines, so served data 
 
 ## Outputs
 
-`inside_india(lat, lon)` and `inside_country(iso3, lat, lon)`, vectorised over arrays.
+`inside_india(lat, lon)` and `inside_country(iso3, lat, lon)`, vectorised over arrays; `bounds(iso3)` and `country_list()`.
 
 ## How to run and test
 
-Imported by build_globe and build_grid; tested in their tests (`test_inside_india_boundary`).
+Imported by build_globe, build_grid and build_grid_world; tested in their tests (`test_inside_india_boundary`).
 
 ## Depends on
 

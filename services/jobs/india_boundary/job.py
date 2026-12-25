@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -13,10 +13,28 @@ import numpy as np
 INDIA_BOUNDARY = Path(__file__).parents[3] / "apps/web/src/data/countries_ne_ind.json"
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=1)
+def _outlines() -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for f in json.loads(INDIA_BOUNDARY.read_text())["features"]:
+        out.setdefault(f["properties"].get("iso3"), f["geometry"])
+    return out
+
+
+def country_list() -> list[str]:
+    """ISO3 codes in the outline file."""
+    return sorted(c for c in _outlines() if c and c != "-99")
+
+
+def bounds(iso3: str) -> tuple[float, float, float, float]:
+    """(south, west, north, east) of a country's outline."""
+    p = np.concatenate(_rings(iso3))
+    return float(p[:, 1].min()), float(p[:, 0].min()), float(p[:, 1].max()), float(p[:, 0].max())
+
+
+@cache
 def _rings(iso3: str) -> tuple[np.ndarray, ...]:
-    doc = json.loads(INDIA_BOUNDARY.read_text())
-    geom = next(f["geometry"] for f in doc["features"] if f["properties"].get("iso3") == iso3)
+    geom = _outlines()[iso3]
     polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
     return tuple(np.asarray(ring, dtype=float) for poly in polys for ring in poly)
 

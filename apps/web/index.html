@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <a class="skip" href="#views">Skip to the panel</a>
+  <a class="skip" id="skip" href="#views">Skip to the panel</a>
   <div id="map" role="region" aria-label="Globe of renewable plants"></div>
   <aside id="panel" data-sheet="peek" aria-label="Renewables globe panel">
     <div class="head">
@@ -27,10 +27,19 @@
         <div id="stats"></div>
         <div class="legend" id="legend"></div>
         <label class="toggle"><input type="checkbox" id="only-live" /> Only solar and wind</label>
+        <section id="grid" aria-labelledby="grid-title" hidden>
+          <h2 id="grid-title">Power lines</h2>
+          <label class="toggle"><input type="checkbox" id="show-grid" checked /> Show power lines, 220 kV and above</label>
+          <div class="legend" id="grid-legend"></div>
+          <p class="note" id="grid-error" role="status" hidden></p>
+          <details>
+            <summary>What the lines cover</summary>
+            <p class="note" id="grid-note"></p>
+          </details>
+        </section>
         <h2>Estimated output now, top countries</h2>
         <ol class="top" id="top"></ol>
         <p class="note" id="method"></p>
-        <p class="note" id="grid-note" hidden></p>
         <details>
           <summary>Sources and licences</summary>
           <ul id="sources"></ul>

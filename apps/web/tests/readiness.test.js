@@ -8,7 +8,7 @@ test('status chips use plain words and escape unknown values', () => {
 });
 
 import { readFileSync } from 'node:fs';
-import { daysOld, judge, statusFor } from '../src/readiness.js';
+import { daysOld, headroomBar, judge, statesIn, statusFor } from '../src/readiness.js';
 
 test('browser readiness rule matches the Python rule on every reference case', () => {
   const cases = JSON.parse(readFileSync(new URL('./fixtures/readiness_cases.json', import.meta.url), 'utf8'));
@@ -67,4 +67,16 @@ test('a bus-section card says in visible text that hollow points are the whole s
   assert.match(historyNote({ display_name: 'Fatehgarh-III (Sec-II)', monthly_history: pts }), /planned phases/);
   assert.equal(historyNote({ display_name: 'Solapur PG', monthly_history: pts }), '');
   assert.equal(historyNote({ display_name: 'KPS-1 (400 kV Bus Section-I)', monthly_history: [] }), '');
+});
+
+test('the headroom bar puts the margin and the plant size on one scale', () => {
+  assert.equal(headroomBar(null, 50, 100, 'grey'), '');
+  assert.equal(headroomBar(10, 50, 0, 'red'), '');
+  assert.match(headroomBar(50, 20, 200, 'green'), /class="bar green".*width:25\.0%.*left:10\.0%/);
+  assert.match(headroomBar(-5, 900, 200, 'red'), /width:0\.0%.*left:100\.0%/);
+});
+
+test('the state filter lists each state of the latest declaration once', () => {
+  const substations = [['Tamil Nadu', true], ['Andhra Pradesh', true], ['Tamil Nadu', true], ['Gujarat', false], [null, true]].map(([state, in_latest]) => ({ state, in_latest }));
+  assert.deepEqual(statesIn({ substations }), ['Andhra Pradesh', 'Tamil Nadu']);
 });

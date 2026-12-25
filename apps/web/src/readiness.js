@@ -141,7 +141,7 @@ export function renderReadiness(el, doc, query = '', changes = null) {
       <div class="card-top">${statusChip(c.status)}<b>${escapeHtml(s.display_name)}</b>${watchButton(s.name, watched)}</div>
       <div class="fig">${c.margin_mw != null ? `${mw(c.margin_mw)} <span class="muted">${hourWord} margin</span>` : '<span class="muted">Margin not yet determined</span>'}${c.bays_free != null ? ` · ${c.bays_free} <span class="muted">free bays</span>` : ''} <span class="muted">· ${escapeHtml(s.state || '')}</span></div>
       ${headroomBar(c.margin_mw, req.mw, scaleMax, c.status)}
-      <details><summary>Why, history and source</summary>
+      <details data-key="${escapeHtml(s.name)}"><summary>Why, history and source</summary>
         <div class="sub">${escapeHtml(trendTxt)}${escapeHtml(sentence(c.reasons.join('; ')))}.</div>
         ${sparkline(historyFor(s, hour))}${historyNote(s)}
         <div class="sub"><a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL declaration of ${escapeHtml(c.as_of)}, page ${escapeHtml(c.source_page)}</a></div>
@@ -160,8 +160,8 @@ export function renderReadiness(el, doc, query = '', changes = null) {
     <p class="note" id="ss-count"><b>${fits}</b> of ${ranked.length} substations have room for ${escapeHtml(req.mw)} MW in ${hour === 'solar' ? 'solar' : 'non-solar'} hours, by the latest declaration. Bars share one scale; the black tick is your plant size. Indicative only: CTUIL decides on application.</p>
     <ul class="cards">${list}</ul>
     ${listed.length > shown.length ? `<p class="note">Showing the first ${shown.length} of ${listed.length}. Search or pick a state to see the rest.</p>` : ''}
-    ${(() => { const ch = renderChanges(changes, watched); return ch ? `<details${watched.length ? ' open' : ''}><summary>What changed in the latest declaration</summary>${ch}</details>` : ''; })()}
-    <details><summary>All-India margin since Dec 2023</summary>
+    ${(() => { const ch = renderChanges(changes, watched); return ch ? `<details data-key="#changes"${watched.length ? ' open' : ''}><summary>What changed in the latest declaration</summary>${ch}</details>` : ''; })()}
+    <details data-key="#national"><summary>All-India margin since Dec 2023</summary>
       <p class="note">Hollow points are CTUIL's monthly figures, before it split solar and non-solar hours in Aug 2026.</p>
       ${sparkline(nationalHistory(doc, hour), 300, 56)}
       <p class="note">Latest declarations:</p>
@@ -173,7 +173,15 @@ export function renderReadiness(el, doc, query = '', changes = null) {
     el.addEventListener('click', () => markVisit('/india'));
     el.addEventListener('input', () => markVisit('/india'));
   }
-  const rerender = () => renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+  // A re-render replaces the list: keep what the user had opened, and their place in it
+  const rerender = () => {
+    const open = new Map([...el.querySelectorAll('details[data-key]')].map((d) => [d.dataset.key, d.open]));
+    const scroller = el.closest('.views');
+    const top = scroller?.scrollTop;
+    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+    el.querySelectorAll('details[data-key]').forEach((d) => { if (open.has(d.dataset.key)) d.open = open.get(d.dataset.key); });
+    if (scroller) scroller.scrollTop = top;
+  };
   el.querySelectorAll('[data-hour]').forEach((b) => b.addEventListener('click', () => {
     req.hour = b.dataset.hour;
     rerender();
@@ -184,7 +192,7 @@ export function renderReadiness(el, doc, query = '', changes = null) {
     toggleWatched(name);
     markVisit('/india/watch');
     rerender();
-    [...el.querySelectorAll('[data-watch]')].find((x) => x.dataset.watch === name)?.focus();
+    [...el.querySelectorAll('[data-watch]')].find((x) => x.dataset.watch === name)?.focus({ preventScroll: true });
   }));
   const keepFocus = (id, fn) => (e) => {
     const pos = e.target.selectionStart;

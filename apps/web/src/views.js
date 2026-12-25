@@ -13,7 +13,7 @@ export function viewFromUrl(hash, search) {
 
 /** Next sheet height when the handle is pressed: peek -> half -> full -> peek. */
 export function nextSheet(current) {
-  return SHEET[(SHEET.indexOf(current) + 1) % SHEET.length] || 'half';
+  return SHEET[(SHEET.indexOf(current) + 1) % SHEET.length];
 }
 
 export function setupViews(doc = document, win = window) {
@@ -41,17 +41,24 @@ export function setupViews(doc = document, win = window) {
     if (focus) tab.focus();
     if (push && win.history?.replaceState) {
       const url = new URL(win.location.href);
-      url.hash = view === 'globe' ? '' : view;
+      // ?ss= alone opens India, so Globe has to be named while it is there
+      url.hash = view === 'globe' && !url.searchParams.get('ss') ? '' : view;
       win.history.replaceState(null, '', url);
     }
-    if (panel.dataset.sheet === 'peek' && push) setSheet('half');
+    if (panel.dataset.sheet === 'peek') setSheet('half');
     doc.getElementById('views').scrollTop = 0;
     win.__view = view;
     return true;
   }
 
+  // A tab the user picks wins over a link's tab that is still waiting for its data
+  function pick(view, opts) {
+    wanted = null;
+    show(view, opts);
+  }
+
   doc.querySelectorAll('[role="tab"]').forEach((t) => {
-    t.addEventListener('click', () => show(t.dataset.view));
+    t.addEventListener('click', () => pick(t.dataset.view));
     t.addEventListener('keydown', (e) => {
       const list = tabs();
       const i = list.indexOf(t);
@@ -62,18 +69,27 @@ export function setupViews(doc = document, win = window) {
       if (e.key === 'End') j = list.length - 1;
       if (j == null) return;
       e.preventDefault();
-      show(list[j].dataset.view, { focus: true });
+      pick(list[j].dataset.view, { focus: true });
     });
   });
   doc.getElementById('sheet-handle').addEventListener('click', () => setSheet(nextSheet(panel.dataset.sheet)));
-  win.addEventListener('hashchange', () => show(viewFromUrl(win.location.hash, ''), { push: false }));
+  // On a phone the panel's content is hidden while the sheet peeks, so the skip link opens it first
+  doc.getElementById('skip').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (panel.dataset.sheet === 'peek') setSheet('half');
+    doc.getElementById('views').focus();
+  });
+  win.addEventListener('hashchange', () => {
+    const view = viewFromUrl(win.location.hash, win.location.search);
+    wanted = show(view, { push: false }) ? null : view;
+  });
 
   return {
     show,
     /** Reveal a view's tab once its data is in; open it if the URL asked for it. */
     enable(view) {
       doc.getElementById(`tab-${view}`).hidden = false;
-      if (wanted === view) { wanted = null; show(view, { push: false }); if (panel.dataset.sheet === 'peek') setSheet('half'); }
+      if (wanted === view) { wanted = null; show(view, { push: false }); }
     },
   };
 }

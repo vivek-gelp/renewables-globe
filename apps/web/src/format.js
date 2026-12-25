@@ -18,9 +18,9 @@ export function mw(v) {
 }
 
 export function ageLabel(isoDate, now = new Date()) {
-  const days = Math.round((now - new Date(isoDate)) / 86400000);
+  const days = Math.floor((now - new Date(isoDate)) / 86400000);
   if (days < 1) return 'today';
-  if (days < 60) return `${days} days old`;
+  if (days < 60) return `${days} day${days === 1 ? '' : 's'} old`;
   const months = Math.round(days / 30.4);
   if (months < 24) return `${months} months old`;
   return `${(days / 365.25).toFixed(1)} years old`;

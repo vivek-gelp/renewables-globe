@@ -26,12 +26,16 @@
   --color-primitive-tech-biomass: #4d7a12;
   --color-primitive-tech-geothermal: #b0306a;
   --color-primitive-tech-hydro: #0e7c7b;
-  --color-primitive-tech-other: #5d6974;
+  --color-primitive-tech-other: #6d747a;
   --color-primitive-tech-solar: #c25e0c;
   --color-primitive-tech-storage: #7b3fbf;
   --color-primitive-tech-wind: #1f5fa6;
   --color-primitive-unknown-11: #3f4a54;
   --color-primitive-unknown-3: #e2e6ea;
+  --color-primitive-voltage-220: #3d55b8;
+  --color-primitive-voltage-330: #8f4700;
+  --color-primitive-voltage-600: #a3241b;
+  --color-primitive-voltage-lower: #6d747a;
   --color-status-full: #8e1c16;
   --color-status-full-surface: #f4d2cf;
   --color-status-room: #1e5e22;
@@ -48,8 +52,8 @@
   --color-text-muted: #3f4a54;
   --font-family-body: "IBM Plex Sans", system-ui, sans-serif;
   --font-family-numeric: "IBM Plex Mono", ui-monospace, monospace;
-  --font-size-body: 15px;
-  --font-size-figure: 22px;
+  --font-size-body: 16px;
+  --font-size-figure: 20px;
   --font-size-h1: 20px;
   --font-size-h2: 16px;
   --font-size-small: 13px;
