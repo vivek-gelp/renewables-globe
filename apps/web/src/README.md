@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The globe page: MapLibre globe, plant layer with the live estimate, power lines (India and world), India readiness panel, sources panel.
+The globe page: MapLibre globe, plant layer with the live estimate, power lines (India in `grid.js`, the rest of the world in `gridWorld.js`), and a panel with three views (`views.js`: Globe, India grid, Site screening as ARIA tabs with `#globe`/`#india`/`#site` links; bottom sheet on phones). The look follows `../DESIGN.md` (Steel Survey); `tokens.css` is generated from `../design/tokens.json`, do not edit it by hand.
 
 ## Inputs
 
@@ -14,7 +14,7 @@ The page in `index.html`; Vite bundles it into `dist/`.
 
 ## How to run and test
 
-`npm test` (pure modules: format, clearsky, weather, readiness, grid, gridWorld); `npm run smoke` screenshots the built page and fails on console errors.
+`npm test` (pure modules: format, clearsky, weather, readiness, grid, gridWorld, views); `npm run smoke` screenshots the built page and fails on console errors.
 
 ## Depends on
 

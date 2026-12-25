@@ -1,16 +1,17 @@
 // World power lines (220 kV and above, from services/jobs/build_grid_world): vector tiles in one file, read in
 // small byte ranges, so the page downloads only the area and zoom on screen. India has its own files (grid.js).
 import { PMTiles, Protocol } from 'pmtiles';
-import { KV_COLORS, kvColor } from './grid.js';
+import { KV_COLORS, SUBSTATION_FILL, kvColor } from './grid.js';
 
 export const BACKBONE_KV = 330; // drawn from the whole-globe view; 220-329 kV joins at REGIONAL_ZOOM
 export const REGIONAL_ZOOM = 4;
+export const SUBSTATION_ZOOM = 5.5; // earlier than this, substations bury the lines they sit on
 export const WORLD_LAYERS = ['grid-world-lines', 'grid-world-cables', 'grid-world-subs'];
 
 // Shared with the India lines, so the two sources read as one network
 export const backboneFirst = ['>=', ['get', 'voltage_kv'], ['step', ['zoom'], BACKBONE_KV, REGIONAL_ZOOM, 0]];
-export const lineOpacity = ['interpolate', ['linear'], ['zoom'], 0, 0.3, 3, 0.45, 5, 0.55];
-export const lineWidth = ['interpolate', ['linear'], ['zoom'], 0, 0.3, 3, 0.4, 8, ['step', ['get', 'voltage_kv'], 1, 400, 1.6, 600, 2.4]];
+export const lineOpacity = ['interpolate', ['linear'], ['zoom'], 0, 0.65, 3, 0.8, 5, 0.9];
+export const lineWidth = ['interpolate', ['linear'], ['zoom'], 0, 0.4, 3, 0.6, 8, ['step', ['get', 'voltage_kv'], 1, 400, 1.6, 600, 2.4]];
 
 const KV_LABELS = { 765: '600 kV and above', 400: '330 to 599 kV', 220: '220 to 329 kV' };
 export const kvLegend = () => KV_COLORS.map(([kv, c]) => `<span><i class="line" style="background:${c}"></i>${KV_LABELS[kv]}</span>`).join('')
@@ -42,9 +43,9 @@ export function worldLayers() {
   return [
     { ...line, id: 'grid-world-lines', filter: ['!', ['has', 'cable']], paint },
     { ...line, id: 'grid-world-cables', filter: ['has', 'cable'], paint: { ...paint, 'line-dasharray': [3, 2] } },
-    { id: 'grid-world-subs', type: 'circle', source: 'grid-world', 'source-layer': 'substations', minzoom: 5.5,
-      paint: { 'circle-color': '#0b1220', 'circle-stroke-color': kvColor('max_kv'), 'circle-stroke-width': 1.2,
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 9, 4] } },
+    { id: 'grid-world-subs', type: 'circle', source: 'grid-world', 'source-layer': 'substations', minzoom: SUBSTATION_ZOOM,
+      paint: { 'circle-color': SUBSTATION_FILL, 'circle-stroke-color': kvColor('max_kv'), 'circle-stroke-width': 1.2,
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], SUBSTATION_ZOOM, 2, 9, 4] } },
   ];
 }
 

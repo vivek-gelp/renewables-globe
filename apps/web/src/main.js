@@ -1,3 +1,8 @@
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import * as maplibregl from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import countries from './data/countries_ne_ind.json';
@@ -7,9 +12,11 @@ import { deepLinkQuery } from './watch.js';
 import { setupSite } from './siteLayer.js';
 import { markVisit, startAnalytics } from './analytics.js';
 import { startErrorTracking } from './errors.js';
+import { setupViews } from './views.js';
 
 startErrorTracking();
 startAnalytics();
+const views = setupViews();
 
 // Sources and licences: the base list from meta.json plus one line per optional layer (grid, CTUIL),
 // whichever loads first, so a late base render never drops a layer's line.
@@ -22,8 +29,8 @@ function addSource(key, html) {
   sourceLines.extra.set(key, html);
   renderSources();
 }
-import { kvColor, substationHtml } from './grid.js';
-import { FAILED_NOTE, WORLD_LAYERS, addWorldGrid, backboneFirst, gridNote, kvLegend, lineOpacity, lineWidth } from './gridWorld.js';
+import { SUBSTATION_FILL, kvColor, substationHtml } from './grid.js';
+import { FAILED_NOTE, WORLD_LAYERS, SUBSTATION_ZOOM, addWorldGrid, backboneFirst, gridNote, kvLegend, lineOpacity, lineWidth } from './gridWorld.js';
 import { estimateRow, weatherFor } from './weather.js';
 import { TECH_COLORS, ageLabel, escapeHtml, methodLabel, mw } from './format.js';
 
@@ -37,27 +44,44 @@ const map = new maplibregl.Map({
   container: 'map',
   center: [78, 22],
   zoom: 2.2,
-  attributionControl: { compact: true },
+  attributionControl: false,
   style: {
     version: 8,
     projection: { type: 'globe' },
-    sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] },
+    // Steel Survey (DESIGN.md): pale steel sky, survey-sheet land, grey-blue sea
+    sky: { 'sky-color': '#d2dae1', 'horizon-color': '#eef2f5', 'fog-color': '#d2dae1',
+      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 5, 0.6, 7, 0] },
     sources: {
       countries: { type: 'geojson', data: countries, attribution: 'Natural Earth (public domain), India boundary as per Survey of India' },
     },
     layers: [
-      { id: 'bg', type: 'background', paint: { 'background-color': '#071021' } },
-      { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': '#121a2b' } },
-      { id: 'borders', type: 'line', source: 'countries', paint: { 'line-color': '#26324a', 'line-width': 0.6 } },
+      { id: 'bg', type: 'background', paint: { 'background-color': '#c3ccd4' } },
+      { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': '#eef1f4' } },
+      { id: 'borders', type: 'line', source: 'countries', paint: { 'line-color': '#8d99a4', 'line-width': 0.7 } },
     ],
   },
 });
 window.__map = map; // for the smoke test
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+// Attribution: collapsed to its (i) button so it never covers the panel or the focus order; on a phone the
+// panel is a bottom sheet, so the credit sits top-left instead.
+const phoneMedia = window.matchMedia('(max-width: 640px)');
+const phone = phoneMedia.matches;
+map.addControl(new maplibregl.AttributionControl({ compact: true }), phone ? 'top-left' : 'bottom-right');
+// Centre the globe in the space the panel leaves free: beside it, or above the peeking sheet on a phone
+function clearOfPanel() {
+  const { offsetLeft, offsetWidth } = document.getElementById('panel');
+  map.setPadding(phoneMedia.matches ? { left: 0, bottom: 120 } : { left: offsetLeft + offsetWidth, bottom: 0 });
+}
+clearOfPanel();
+phoneMedia.addEventListener('change', clearOfPanel);
+const collapseAttribution = () => document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+map.once('load', collapseAttribution);
+map.once('idle', collapseAttribution);
 
 const CAP_SQRT = ['sqrt', ['coalesce', ['get', 'capacity_ac_mw'], 1]];
 const LIVE_SCALE = ['case', ['in', ['get', 'technology'], ['literal', ['solar', 'wind']]], 1, 0.45];
-const techMatch = ['match', ['get', 'technology'], ...Object.entries(TECH_COLORS).flat(), '#adb5bd'];
+const techMatch = ['match', ['get', 'technology'], ...Object.entries(TECH_COLORS).flat(), '#6d747a'];
 
 // Fill est_mw / est_cf on every solar and wind plant for the hour ending at validAt, from the
 // ECMWF factors when they cover this hour, else clear-sky (solar only). Rows are numbered in served
@@ -139,10 +163,10 @@ async function loadIndiaGrid() {
   map.addSource('grid-subs', { type: 'geojson', data: subs });
   map.addLayer({ id: 'grid-lines', type: 'line', source: 'grid-lines', filter: backboneFirst,
     paint: { 'line-color': kvColor('voltage_kv'), 'line-opacity': lineOpacity, 'line-width': lineWidth } }, underPlants());
-  map.addLayer({ id: 'grid-subs', type: 'circle', source: 'grid-subs', minzoom: 4,
-    paint: { 'circle-color': '#0b1220', 'circle-stroke-color': kvColor('max_kv'),
+  map.addLayer({ id: 'grid-subs', type: 'circle', source: 'grid-subs', minzoom: SUBSTATION_ZOOM,
+    paint: { 'circle-color': SUBSTATION_FILL, 'circle-stroke-color': kvColor('max_kv'),
       'circle-stroke-width': ['case', ['has', 'ctuil_name'], 2.2, 1.2],
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 9, ['case', ['has', 'ctuil_name'], 6, 4]] } });
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], SUBSTATION_ZOOM, 2, 9, ['case', ['has', 'ctuil_name'], 6, 4]] } });
   gridLayers.push('grid-lines', 'grid-subs');
   showGrid();
   const doc = await readinessReady;
@@ -191,7 +215,7 @@ async function load() {
       'circle-color': techMatch,
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['*', 0.3, CAP_SQRT], 6, ['*', 1.6, CAP_SQRT]],
       'circle-blur': 1,
-      'circle-opacity': ['*', 0.55, ['coalesce', ['get', 'est_cf'], 0]],
+      'circle-opacity': ['*', 0.3, ['coalesce', ['get', 'est_cf'], 0]],
     },
   });
   map.addLayer({
@@ -204,7 +228,7 @@ async function load() {
       'circle-radius': ['interpolate', ['linear'], ['zoom'],
         1, ['*', LIVE_SCALE, ['max', 0.8, ['*', 0.12, CAP_SQRT]]],
         8, ['*', LIVE_SCALE, ['max', 3, ['*', 0.9, CAP_SQRT]]]],
-      'circle-opacity': ['case', ['has', 'est_cf'], ['+', 0.25, ['*', 0.75, ['get', 'est_cf']]], 0.35],
+      'circle-opacity': ['case', ['has', 'est_cf'], ['+', 0.45, ['*', 0.55, ['get', 'est_cf']]], 0.5],
       'circle-stroke-width': 0,
     },
   });
@@ -231,7 +255,9 @@ async function load() {
   loadIndiaGrid().catch(() => {});
   loadWorldGrid().catch(() => {});
   document.getElementById('show-grid').addEventListener('change', showGrid);
-  setupSite(map, document.getElementById('site'), DATA, (html) => addSource('site', html)).catch(() => {});
+  const siteEl = document.getElementById('site');
+  setupSite(map, siteEl, DATA, (html) => addSource('site', html))
+    .then(() => { if (!siteEl.hidden) views.enable('site'); }).catch(() => {});
   map.once('idle', () => { window.__globeReady = true; });
 
   // keep it live: recompute when the hour turns
@@ -297,7 +323,7 @@ Promise.all([readinessReady, changesReady]).then(([doc, changes]) => {
   }
   const q = deepLinkQuery(window.location.search, doc);
   renderReadiness(el, doc, q, changes);
-  if (q) el.scrollIntoView({ block: 'start' });
+  views.enable('india');
 }).catch(() => {});
 
 map.on('load', load);

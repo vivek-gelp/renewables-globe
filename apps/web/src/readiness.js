@@ -103,56 +103,101 @@ export function rankCards(doc, req = request, query = '', today = new Date()) {
     .sort((a, b) => ORDER[a.c.status] - ORDER[b.c.status] || (b.c.margin_mw ?? -1) - (a.c.margin_mw ?? -1));
 }
 
+/** Headroom bar: margin on one scale for the whole list, with a tick at the plant size asked. */
+export function headroomBar(margin, requestedMw, scaleMax, status) {
+  if (margin == null || !(scaleMax > 0)) return '';
+  const pct = (v) => Math.max(0, Math.min(100, (v / scaleMax) * 100)).toFixed(1);
+  return `<div class="bar ${escapeHtml(status)}" role="img" aria-label="Margin ${escapeHtml(mw(margin))} against ${escapeHtml(mw(requestedMw))} asked"><span class="fill" style="width:${pct(margin)}%"></span><span class="tick" style="left:${pct(requestedMw)}%"></span></div>`;
+}
+
+/** States in the latest declaration, for the filter. */
+export function statesIn(doc) {
+  return [...new Set(doc.substations.filter((s) => s.in_latest).map((s) => s.state).filter(Boolean))].sort();
+}
+
+const sentence = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
+
+// filters the user set in the India view (state, only those with room)
+const filters = { state: '', fitOnly: false };
+
 export function renderReadiness(el, doc, query = '', changes = null) {
   const req = request;
   const watched = loadWatched();
   const hour = req.hour;
   const decls = doc.declarations;
   const trend = decls.map((d) => `<li><a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">${escapeHtml(d.as_of)}</a>`
-    + `<span>${d.total.margin_solar_mw != null ? `${mw(d.total.margin_solar_mw)} solar · ${mw(d.total.margin_nonsolar_mw)} non-solar` : `${mw(d.total.margin_mw)} (one margin, before solar/non-solar split)`}</span></li>`).join('');
-  const ranked = rankCards(doc, req, query);
+    + `<span class="num">${d.total.margin_solar_mw != null ? `${mw(d.total.margin_solar_mw)} solar · ${mw(d.total.margin_nonsolar_mw)} non-solar` : `${mw(d.total.margin_mw)} (one margin)`}</span></li>`).join('');
+  const ranked = rankCards(doc, req, query).filter((r) => !filters.state || r.s.state === filters.state);
   const fits = ranked.filter((r) => r.c.status === 'green').length;
+  const listed = filters.fitOnly ? ranked.filter((r) => r.c.status === 'green') : ranked;
   // watched substations first, so they are always in the list
-  const shown = [...ranked.filter((r) => watched.includes(r.s.name)), ...ranked.filter((r) => !watched.includes(r.s.name))];
-  const list = shown.slice(0, 80).map(({ s, c }) => {
+  const shown = [...listed.filter((r) => watched.includes(r.s.name)), ...listed.filter((r) => !watched.includes(r.s.name))].slice(0, 80);
+  const scaleMax = Math.max(req.mw, ...shown.map((r) => r.c.margin_mw ?? 0));
+  const hourWord = hour === 'solar' ? 'solar-hour' : 'non-solar-hour';
+  const list = shown.map(({ s, c }) => {
     const trendTxt = c.trend_mw_per_month != null && c.trend_mw_per_month < 0
-      ? ` · falling ${mw(-c.trend_mw_per_month)}/month${c.months_to_full != null ? `, full in ~${c.months_to_full} months at that rate` : ''}` : '';
-    return `<li class="card">${statusChip(c.status)} <b>${escapeHtml(s.display_name)}</b> <small>${escapeHtml(s.state || '')}</small> ${watchButton(s.name, watched)}
-      <div class="sub">${c.margin_mw != null ? `${mw(c.margin_mw)} ${hour === 'solar' ? 'solar-hour' : 'non-solar-hour'} margin` : 'Margin not yet determined'}${c.bays_free != null ? ` · ${c.bays_free} free bays` : ''}${trendTxt}</div>
-      <div class="sub">${c.reasons.map(escapeHtml).join('; ')} · <a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL ${escapeHtml(c.as_of)}, p.${c.source_page}</a></div>
-      ${sparkline(historyFor(s, hour))}${historyNote(s)}</li>`;
+      ? `Falling ${mw(-c.trend_mw_per_month)} a month${c.months_to_full != null ? `, full in about ${c.months_to_full} months at that rate` : ''}. ` : '';
+    return `<li class="card">
+      <div class="card-top">${statusChip(c.status)}<b>${escapeHtml(s.display_name)}</b>${watchButton(s.name, watched)}</div>
+      <div class="fig">${c.margin_mw != null ? `${mw(c.margin_mw)} <span class="muted">${hourWord} margin</span>` : '<span class="muted">Margin not yet determined</span>'}${c.bays_free != null ? ` · ${c.bays_free} <span class="muted">free bays</span>` : ''} <span class="muted">· ${escapeHtml(s.state || '')}</span></div>
+      ${headroomBar(c.margin_mw, req.mw, scaleMax, c.status)}
+      <details data-key="${escapeHtml(s.name)}"><summary>Why, history and source</summary>
+        <div class="sub">${escapeHtml(trendTxt)}${escapeHtml(sentence(c.reasons.join('; ')))}.</div>
+        ${sparkline(historyFor(s, hour))}${historyNote(s)}
+        <div class="sub"><a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">CTUIL declaration of ${escapeHtml(c.as_of)}, page ${escapeHtml(c.source_page)}</a></div>
+      </details></li>`;
   }).join('');
+  const states = statesIn(doc);
   el.innerHTML = `
-    <h2>India: ISTS connection margin</h2>
-    <p class="note">All-India margin since Dec 2023 (hollow points: monthly figures before CTUIL split solar and non-solar hours in Aug 2026):</p>
-    ${sparkline(nationalHistory(doc, hour), 300, 56)}
-    ${renderChanges(changes, watched)}
-    <p class="note">Latest declarations:</p>
-    <ol class="decls">${trend}</ol>
-    <div class="ask"><label>Plant size <input id="ss-mw" type="number" min="1" max="5000" step="1" value="${escapeHtml(req.mw)}" /> MW</label></div>
-    <div class="seg"><button data-hour="solar" class="${hour === 'solar' ? 'on' : ''}">Solar hours</button><button data-hour="nonsolar" class="${hour === 'nonsolar' ? 'on' : ''}">Non-solar hours</button></div>
-    <input id="ss-q" type="search" placeholder="Search substation or state" value="${escapeHtml(query)}" />
-    <p class="note" id="ss-count"><b>${fits}</b> of ${ranked.length} substations have room for ${escapeHtml(req.mw)} MW in ${hour === 'solar' ? 'solar' : 'non-solar'} hours, by the latest declaration. Indicative only: CTUIL decides on application.</p>
-    <ul class="cards">${list}</ul>`;
+    <h2>Connection margin at ISTS substations</h2>
+    <div class="ask">
+      <label for="ss-mw">Plant size (MW)</label><input id="ss-mw" type="number" inputmode="numeric" min="1" max="5000" step="1" value="${escapeHtml(req.mw)}" />
+      <label for="ss-state">State</label><select id="ss-state"><option value="">All states</option>${states.map((st) => `<option${st === filters.state ? ' selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
+      <label for="ss-q">Search</label><input id="ss-q" type="search" placeholder="Substation name" value="${escapeHtml(query)}" />
+    </div>
+    <div class="seg" role="group" aria-label="Hours"><button data-hour="solar" aria-pressed="${hour === 'solar'}">Solar hours</button><button data-hour="nonsolar" aria-pressed="${hour !== 'solar'}">Non-solar hours</button></div>
+    <label class="toggle"><input type="checkbox" id="ss-fit"${filters.fitOnly ? ' checked' : ''} /> Only substations with room</label>
+    <p class="note" id="ss-count"><b>${fits}</b> of ${ranked.length} substations have room for ${escapeHtml(req.mw)} MW in ${hour === 'solar' ? 'solar' : 'non-solar'} hours, by the latest declaration. Bars share one scale; the black tick is your plant size. Indicative only: CTUIL decides on application.</p>
+    <ul class="cards">${list}</ul>
+    ${listed.length > shown.length ? `<p class="note">Showing the first ${shown.length} of ${listed.length}. Search or pick a state to see the rest.</p>` : ''}
+    ${(() => { const ch = renderChanges(changes, watched); return ch ? `<details data-key="#changes"${watched.length ? ' open' : ''}><summary>What changed in the latest declaration</summary>${ch}</details>` : ''; })()}
+    <details data-key="#national"><summary>All-India margin since Dec 2023</summary>
+      <p class="note">Hollow points are CTUIL's monthly figures, before it split solar and non-solar hours in Aug 2026.</p>
+      ${sparkline(nationalHistory(doc, hour), 300, 56)}
+      <p class="note">Latest declarations:</p>
+      <ol class="decls">${trend}</ol>
+    </details>`;
   if (!el.dataset.counted) {
     // the first interaction with the India panel counts as a click into the readiness cards
     el.dataset.counted = '1';
     el.addEventListener('click', () => markVisit('/india'));
     el.addEventListener('input', () => markVisit('/india'));
   }
+  // A re-render replaces the list: keep what the user had opened, and their place in it
+  const rerender = () => {
+    const open = new Map([...el.querySelectorAll('details[data-key]')].map((d) => [d.dataset.key, d.open]));
+    const scroller = el.closest('.views');
+    const top = scroller?.scrollTop;
+    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+    el.querySelectorAll('details[data-key]').forEach((d) => { if (open.has(d.dataset.key)) d.open = open.get(d.dataset.key); });
+    if (scroller) scroller.scrollTop = top;
+  };
   el.querySelectorAll('[data-hour]').forEach((b) => b.addEventListener('click', () => {
     req.hour = b.dataset.hour;
-    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+    rerender();
+    el.querySelector(`[data-hour="${req.hour}"]`).focus();
   }));
   el.querySelectorAll('[data-watch]').forEach((b) => b.addEventListener('click', () => {
-    toggleWatched(b.dataset.watch);
+    const name = b.dataset.watch;
+    toggleWatched(name);
     markVisit('/india/watch');
-    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+    rerender();
+    [...el.querySelectorAll('[data-watch]')].find((x) => x.dataset.watch === name)?.focus({ preventScroll: true });
   }));
   const keepFocus = (id, fn) => (e) => {
     const pos = e.target.selectionStart;
     fn(e);
-    renderReadiness(el, doc, el.querySelector('#ss-q').value, changes);
+    rerender();
     const input = el.querySelector(id);
     input.focus();
     if (pos != null && input.type === 'search') input.setSelectionRange(pos, pos);
@@ -162,4 +207,6 @@ export function renderReadiness(el, doc, query = '', changes = null) {
     const v = Number(e.target.value);
     if (Number.isFinite(v) && v > 0 && v <= 5000) req.mw = v;
   }));
+  el.querySelector('#ss-state').addEventListener('change', keepFocus('#ss-state', (e) => { filters.state = e.target.value; }));
+  el.querySelector('#ss-fit').addEventListener('change', keepFocus('#ss-fit', (e) => { filters.fitOnly = e.target.checked; }));
 }
