@@ -15,4 +15,4 @@ jobs:
         run: |
           git config user.name "spike-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout --orphan look; git rm -rfq --cached .
-          git add -f shots apps/web/vercel.json; git commit -qm "Live globe, looked at after the world grid went live"; git push -f origin look:spike-results/live-look
+          git add -f shots apps/web/vercel.json; git commit -qm "Live globe, looked at after the Steel Survey look went live"; git push -f origin look:spike-results/live-look
