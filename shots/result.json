@@ -1,0 +1,110 @@
+[
+ {
+  "dev": "desktop",
+  "ok": true,
+  "ready_ms": 4411,
+  "opening_kb": 125,
+  "when": "Hour ending Dec 25, 2026, 2:00 AM (your time)",
+  "note": "307,044 lines and cables and 32,392 substations in 152 countries, from OpenStreetMap (2026-12-24, India 2026-12-10). Lines under 330 kV and substations appear as you zoom in. A gap can mean the line is not on OpenStreetMap yet, not that there is none. In India, substations with a thick outline open their CTUIL readiness card.",
+  "gridError": true
+ },
+ {
+  "dev": "desktop",
+  "name": "europe",
+  "world": 57,
+  "worldSubs": 0,
+  "india": 0
+ },
+ {
+  "dev": "desktop",
+  "name": "gulf",
+  "world": 22,
+  "worldSubs": 270,
+  "india": 0
+ },
+ {
+  "dev": "desktop",
+  "name": "india",
+  "world": 41,
+  "worldSubs": 0,
+  "india": 6391
+ },
+ {
+  "dev": "desktop",
+  "name": "pok",
+  "world": 4,
+  "worldSubs": 3,
+  "india": 14
+ },
+ {
+  "dev": "desktop",
+  "tab": [
+   "india",
+   80,
+   "half"
+  ]
+ },
+ {
+  "dev": "desktop",
+  "tileReqs": 34,
+  "codes": {
+   "206": 34
+  },
+  "total_kb": 422,
+  "errs": []
+ },
+ {
+  "dev": "phone",
+  "ok": true,
+  "ready_ms": 3777,
+  "opening_kb": 125,
+  "when": "Hour ending Dec 25, 2026, 2:00 AM (your time)",
+  "note": "307,044 lines and cables and 32,392 substations in 152 countries, from OpenStreetMap (2026-12-24, India 2026-12-10). Lines under 330 kV and substations appear as you zoom in. A gap can mean the line is not on OpenStreetMap yet, not that there is none. In India, substations with a thick outline open their CTUIL readiness card.",
+  "gridError": true
+ },
+ {
+  "dev": "phone",
+  "name": "europe",
+  "world": 25,
+  "worldSubs": 0,
+  "india": 0
+ },
+ {
+  "dev": "phone",
+  "name": "gulf",
+  "world": 11,
+  "worldSubs": 0,
+  "india": 0
+ },
+ {
+  "dev": "phone",
+  "name": "india",
+  "world": 12,
+  "worldSubs": 0,
+  "india": 2007
+ },
+ {
+  "dev": "phone",
+  "name": "pok",
+  "world": 0,
+  "worldSubs": 0,
+  "india": 51
+ },
+ {
+  "dev": "phone",
+  "tab": [
+   "india",
+   80,
+   "half"
+  ]
+ },
+ {
+  "dev": "phone",
+  "tileReqs": 23,
+  "codes": {
+   "206": 23
+  },
+  "total_kb": 265,
+  "errs": []
+ }
+]
