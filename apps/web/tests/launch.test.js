@@ -7,8 +7,8 @@ import { clientErrorHandler } from '../server/http.js';
 import { Readable } from 'node:stream';
 
 test('analytics runs only on the deployed site and counts a virtual page once', () => {
-  assert.equal(analyticsHost('renewables-globe.vercel.app'), true);
-  for (const h of ['localhost', '127.0.0.1', '[::1]', 'globe.localhost', '', 'renewables-globe-git-v11-vivek-gelps-projects.vercel.app']) assert.equal(analyticsHost(h), false);
+  for (const h of ['globe.shiroienergy.com', 'renewables-globe.vercel.app']) assert.equal(analyticsHost(h), true);
+  for (const h of ['localhost', '127.0.0.1', '[::1]', 'globe.localhost', 'shiroienergy.com', '', 'renewables-globe-git-v11-vivek-gelps-projects.vercel.app']) assert.equal(analyticsHost(h), false);
   assert.equal(markVisit('/india-test'), true);
   assert.equal(markVisit('/india-test'), false);
 });

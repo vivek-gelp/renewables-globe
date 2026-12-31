@@ -1,6 +1,6 @@
 # renewables-globe
 
-Free live globe of the world's renewable plants, and the paid India grid-readiness layer behind it. Live at https://renewables-globe.vercel.app, with an API and MCP server for other products (`docs/contracts/`).
+Free live globe of the world's renewable plants, and the paid India grid-readiness layer behind it. Live at https://globe.shiroienergy.com (the first address, https://renewables-globe.vercel.app, still works), with an API and MCP server for other products (`docs/contracts/`).
 
 Start with `docs/spec.md` (what version 1 is), then `CLAUDE.md` (folder rules, how to run and test). Every folder below has a README with the same eight headings.
 
