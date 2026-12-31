@@ -6,11 +6,14 @@ import { inject, pageview } from '@vercel/analytics';
 let started = false;
 const seen = new Set();
 
-// Production host only: previews, local and CI servers are not counted (previews would inflate visits).
-export const PRODUCTION_HOST = import.meta.env?.VITE_ANALYTICS_HOST || 'renewables-globe.vercel.app';
+// Production hosts only: previews, local and CI servers are not counted (previews would inflate visits).
+// Two public addresses open the same site: the Shiroi one, and the first one, kept for API users and old links.
+export const PRODUCTION_HOSTS = import.meta.env?.VITE_ANALYTICS_HOST
+  ? [import.meta.env.VITE_ANALYTICS_HOST]
+  : ['globe.shiroienergy.com', 'renewables-globe.vercel.app'];
 
-export function analyticsHost(hostname, production = PRODUCTION_HOST) {
-  return !!hostname && hostname.toLowerCase() === production;
+export function analyticsHost(hostname, production = PRODUCTION_HOSTS) {
+  return !!hostname && production.includes(hostname.toLowerCase());
 }
 
 export function startAnalytics(hostname = globalThis.location?.hostname) {
